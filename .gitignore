@@ -1,0 +1,8 @@
+.DS_Store
+*.pdf
+*.PNG
+*.png
+*.jpg
+*.jpeg
+*.webp
+.env
