@@ -3,18 +3,346 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>dion82</title>
+<title>Eurotrip 2026/27 — Roteiro passo a passo</title>
 <style>
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1a1446;color:#fff;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-  main{text-align:center;padding:24px}
-  h1{font-size:40px;margin:0 0 20px;letter-spacing:-.02em}
-  a{display:inline-block;background:#fff;color:#1a1446;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px}
+  :root{
+    --bg:#f6f4ef; --card:#fff; --ink:#1d1b2e; --muted:#6b6880; --line:#e4e0d6;
+    --flight:#3b3bd6; --train:#d9483b; --hotel:#1f8a5b; --todo:#c27c0e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  header{background:#1a1446;color:#fff;padding:40px 20px 32px}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header .wrap{padding:0}
+  h1{margin:0 0 6px;font-size:30px;letter-spacing:-.02em}
+  header p{margin:0;color:#c9c5ef}
+  .route{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;font-size:14px}
+  .route span{background:rgba(255,255,255,.12);padding:4px 10px;border-radius:999px}
+  .route b{opacity:.5;font-weight:400}
+  .stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:24px 0 8px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .stat strong{display:block;font-size:22px}
+  .stat small{color:var(--muted)}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:14px 0 4px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+  .progress{font-size:13px;color:var(--muted);margin:4px 0 0}
+  .bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
+  .bar div{height:100%;background:var(--hotel);width:0;transition:width .3s}
+  h2{font-size:20px;margin:36px 0 4px;letter-spacing:-.01em}
+  h2 + .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .day{display:grid;grid-template-columns:76px 1fr;gap:14px;position:relative}
+  .day:not(:last-child)::before{content:"";position:absolute;left:37px;top:58px;bottom:-6px;width:2px;background:var(--line)}
+  .date{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px;height:fit-content}
+  .date .d{font-size:24px;font-weight:700;line-height:1}
+  .date .m{font-size:12px;text-transform:uppercase;color:var(--muted)}
+  .date .w{font-size:12px;color:var(--muted)}
+  .steps{padding-bottom:18px}
+  .step{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+  .step.flight{border-left-color:var(--flight)}
+  .step.train{border-left-color:var(--train)}
+  .step.hotel{border-left-color:var(--hotel)}
+  .step.todo{border-left-color:var(--todo);background:#fff8ea}
+  .step input{margin-top:4px;width:18px;height:18px;accent-color:var(--hotel);flex:none}
+  .step.done{opacity:.5}
+  .step.done .t{text-decoration:line-through}
+  .t{font-weight:600}
+  .meta{font-size:14px;color:var(--muted)}
+  .tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;margin-right:6px;vertical-align:1px;color:#fff}
+  .tag.flight{background:var(--flight)} .tag.train{background:var(--train)}
+  .tag.hotel{background:var(--hotel)} .tag.todo{background:var(--todo)} .tag.free{background:#8a86a3}
+  .code{font-family:ui-monospace,Menlo,monospace;background:#efeefb;padding:0 5px;border-radius:4px}
+  .free-days{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:14px;color:var(--muted)}
+  .pend{background:#fff8ea;border:1px solid #f0d9a8;border-radius:12px;padding:6px 18px 10px}
+  .pend li{margin:6px 0}
+  footer{color:var(--muted);font-size:13px;padding:30px 0 50px}
+  @media (max-width:600px){.stats{grid-template-columns:repeat(2,1fr)} .day{grid-template-columns:60px 1fr} .day:not(:last-child)::before{left:29px}}
+  @media print{header{background:none;color:var(--ink)} header p,.route span{color:var(--ink)} .step input{display:none}}
 </style>
 </head>
 <body>
-<main>
-  <h1>dion82</h1>
-  <a href="/eurotrip2027/">Eurotrip 2026/27 — roteiro</a>
+<header>
+  <div class="wrap">
+    <h1>Eurotrip 2026/27 — Roteiro passo a passo</h1>
+    <p>26 dez 2026 → 17 jan 2027 · montado a partir das reservas (LATAM, trens e hotéis)</p>
+    <div class="route">
+      <span>São Paulo</span><b>→</b><span>Frankfurt</span><b>→</b><span>Munique</span><b>→</b><span>Innsbruck</span><b>→</b><span>Metzgerwirt (Au)</span><b>→</b><span>Munique</span><b>→</b><span>Berlim</span><b>→</b><span>Katowice</span><b>→</b><span>Auschwitz</span><b>→</b><span>Cracóvia</span><b>→</b><span>Zakopane</span><b>→</b><span>Banská Štiavnica</span><b>→</b><span>Budapeste</span><b>→</b><span>Katowice</span><b>→</b><span>Praga</span><b>→</b><span>Madri</span><b>→</b><span>São Paulo</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stats">
+    <div class="stat"><strong>22</strong><small>noites fora</small></div>
+    <div class="stat"><strong>3</strong><small>voos (2 reservas)</small></div>
+    <div class="stat"><strong>3</strong><small>trens noturnos</small></div>
+    <div class="stat"><strong>3</strong><small>hotéis reservados</small></div>
+    <div class="stat"><strong>2</strong><small>carros alugados</small></div>
+    <div class="stat"><strong>~1.200 km</strong><small>de carro (6–13/jan)</small></div>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--flight)"></i>Voo</span>
+    <span><i style="background:var(--train)"></i>Trem</span>
+    <span><i style="background:var(--hotel)"></i>Hospedagem</span>
+    <span><i style="background:var(--todo)"></i>Pendente / a definir</span>
+  </div>
+  <p class="progress">Marque cada passo conforme for concluindo (fica salvo neste navegador). <span id="count"></span></p>
+  <div class="bar"><div id="fill"></div></div>
+
+  <!-- ============ IDA ============ -->
+  <h2>1. Ida: São Paulo → Frankfurt</h2>
+  <p class="sub">Voo LATAM</p>
+
+  <div class="day">
+    <div class="date"><div class="d">26</div><div class="m">dez</div><div class="w">sáb</div></div>
+    <div class="steps">
+      <label class="step todo"><input type="checkbox"><div><span class="tag todo">Antes</span><span class="t">Completar documentação no app LATAM</span><div class="meta">O app mostra o aviso “Complete sua documentação”.</div></div></label>
+      <label class="step"><input type="checkbox"><div><span class="t">Chegar a Guarulhos (GRU) com ~3h de antecedência</span><div class="meta">Voo internacional às 23:30 — estar no aeroporto por volta das 20:30.</div></div></label>
+      <label class="step flight"><input type="checkbox"><div><span class="tag flight">Voo</span><span class="t">LA8070 · GRU 23:30 → FRA 15:25 (+1)</span><div class="meta">Voo direto São Paulo → Frankfurt.</div></div></label>
+    </div>
+  </div>
+
+  <!-- ============ MUNIQUE ============ -->
+  <h2>2. Alemanha: Frankfurt e Munique</h2>
+  <p class="sub">4 noites em Munique</p>
+
+  <div class="day">
+    <div class="date"><div class="d">27</div><div class="m">dez</div><div class="w">dom</div></div>
+    <div class="steps">
+      <label class="step"><input type="checkbox"><div><span class="t">Chegada em Frankfurt (FRA) às 15:25</span><div class="meta">Imigração e bagagem. Só 1h05 até a retirada do carro às 16:30 (tolerância até 16:59): se o voo atrasar, ligar para a Alamo: +49 69 69715290.</div></div></label>
+      <label class="step hotel"><input type="checkbox"><div><span class="tag hotel">Reservado</span><span class="t">Retirar o carro: Alamo, Aeroporto de Frankfurt (Terminal 1), às 16:30</span><div class="meta">Opel Corsa ou similar, automático. Tolerância de só 29 min e não pode retirar antes. Levar CNH física, passaporte e cartão de crédito físico.</div></div></label>
+      <label class="step"><input type="checkbox"><div><span class="tag free">Carro</span><span class="t">Frankfurt → Munique (~4h, ~400 km)</span><div class="meta">Chegada à noite. Autobahn: no inverno, contar mais tempo.</div></div></label>
+      <label class="step hotel"><input type="checkbox"><div><span class="tag hotel">Check-in</span><span class="t">ibis budget München Ost Messe</span><div class="meta">Bahnhofstrasse 4 · check-in a partir das 15:00 · saída 31/12 às 11:00</div></div></label>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="date"><div class="d">28–30</div><div class="m">dez</div><div class="w">seg–qua</div></div>
+    <div class="steps">
+      <div class="free-days"><span class="tag free">Livre</span>3 dias inteiros em Munique — programação a definir.</div>
+    </div>
+  </div>
+
+  <!-- ============ ÁUSTRIA ============ -->
+  <h2>3. Áustria: Innsbruck e Réveillon</h2>
+  <p class="sub">1 noite em Innsbruck + 1 noite no Metzgerwirt</p>
+
+  <div class="day">
+    <div class="date"><div class="d">31</div><div class="m">dez</div><div class="w">qui</div></div>
+    <div class="steps">
+      <label class="step hotel"><input type="checkbox"><div><span class="tag hotel">Check-out</span><span class="t">ibis budget München Ost Messe até 11:00</span></div></label>
+      <label class="step"><input type="checkbox"><div><span class="tag free">Carro</span><span class="t">Munique → Innsbruck (~2h)</span><div class="meta">Comprar a vinheta digital da Áustria antes de cruzar a fronteira.</div></div></label>
+      <label class="step hotel"><input type="checkbox"><div><span class="tag hotel">Check-in</span><span class="t">Holiday Inn Innsbruck by IHG</span><div class="meta">Bernhard-Hofel-Strasse 16 · check-in a partir das 15:00 · saída 01/01 às 12:00</div></div></label>
+      <div class="free-days">🎆 Réveillon em Innsbruck.</div>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="date"><div class="d">1</div><div class="m">jan</div><div class="w">sex</div></div>
+    <div class="steps">
+      <label class="step hotel"><input type="checkbox"><div><span class="tag hotel">Check-out</span><span class="t">Holiday Inn Innsbruck até 12:00</span></div></label>
+      <label class="step"><input type="checkbox"><div><span class="tag free">Carro</span><span class="t">Innsbruck → Metzgerwirt VIEH HELI</span><div class="meta">Endereço na reserva: “Au 17”. Confirmar a cidade para calcular o trajeto.</div></div></label>
+      <label class="step hotel"><input type="checkbox"><div><span class="tag hotel">Check-in</span><span class="t">Metzgerwirt VIEH HELI</span><div class="meta">Au 17 · check-in a partir das 13:30 · saída 02/01 às 11:00</div></div></label>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="date"><div class="d">2</div><div class="m">jan</div><div class="w">sáb</div></div>
+    <div class="steps">
+      <label class="step hotel"><input type="checkbox"><div><span class="tag hotel">Check-out</span><span class="t">Metzgerwirt VIEH HELI até 11:00</span></div></label>
+      <label class="step"><input type="checkbox"><div><span class="tag free">Carro</span><span class="t">Voltar para Munique (sair do Metzgerwirt com folga)</span><div class="meta">Abastecer antes de chegar à estação.</div></div></label>
+      <label class="step hotel"><input type="checkbox"><div><span class="tag hotel">Reservado</span><span class="t">Devolver o carro da Alamo: München Hbf, às 16:30</span><div class="meta">Bahnhofsplatz 5 (estação central de Munique). Devolver com o mesmo nível de combustível. Depois, ~6h40 livres até o trem das 23:12: usar o guarda-volumes da estação.</div></div></label>
+      <label class="step train"><input type="checkbox"><div><span class="tag train">Trem noturno</span><span class="t">München Hbf 23:12 → Berlin Hbf 06:29 (+1)</span><div class="meta">Duração 7h17m.</div></div></label>
+    </div>
+  </div>
+
+  <!-- ============ BERLIM ============ -->
+  <h2>4. Berlim</h2>
+  <p class="sub">2 noites</p>
+
+  <div class="day">
+    <div class="date"><div class="d">3</div><div class="m">jan</div><div class="w">dom</div></div>
+    <div class="steps">
+      <label class="step"><input type="checkbox"><div><span class="t">Chegada em Berlin Hbf às 06:29</span></div></label>
+      <label class="step todo"><input type="checkbox"><div><span class="tag todo">Sem reserva</span><span class="t">Hospedagem em Berlim (noites de 3 e 4/jan)</span><div class="meta">Nenhum hotel encontrado nos arquivos. Chegada cedo: verificar guarda-volumes ou early check-in.</div></div></label>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="date"><div class="d">4</div><div class="m">jan</div><div class="w">seg</div></div>
+    <div class="steps"><div class="free-days"><span class="tag free">Livre</span>Dia inteiro em Berlim.</div></div>
+  </div>
+
+  <div class="day">
+    <div class="date"><div class="d">5</div><div class="m">jan</div><div class="w">ter</div></div>
+    <div class="steps">
+      <div class="free-days"><span class="tag free">Livre</span>Dia em Berlim até a noite.</div>
+      <label class="step train"><input type="checkbox"><div><span class="tag train">Trem noturno</span><span class="t">Berlin Hbf 22:11 → Katowice 05:07 (+1)</span><div class="meta">Duração 6h56m.</div></div></label>
+    </div>
+  </div>
+
+  <!-- ============ POLÔNIA ============ -->
+  <h2>5. Road trip: Polônia, Eslováquia e Hungria</h2>
+  <p class="sub">Carro de 6/jan 06:00 a 13/jan 19:00 (retirada e devolução em Katowice) · ~1.200 km · 2 noites em Cracóvia, 2 em Zakopane, 1 em Banská Štiavnica, 2 em Budapeste</p>
+
+  <div class="day">
+    <div class="date"><div class="d">📋</div><div class="m">antes</div></div>
+    <div class="steps">
+      <label class="step hotel"><input type="checkbox" checked><div><span class="tag hotel">Reservado</span><span class="t">Auschwitz-Birkenau · 07/jan às 11:30 · visita guiada em inglês (3h45)</span><div class="meta">2 ingressos · levar documento com foto.</div></div></label>
+      <label class="step todo"><input type="checkbox"><div><span class="tag todo">Reservar</span><span class="t">Ingresso para a Fábrica de Schindler em 08/jan (primeiro horário da manhã)</span><div class="meta">Entrada limitada por horário. No dia 7 não cabe, por causa de Auschwitz às 11:30.</div></div></label>
+      <label class="step todo"><input type="checkbox"><div><span class="tag todo">Confirmar</span><span class="t">Carro Carwiz: autorização para Eslováquia e Hungria + pneus de inverno</span><div class="meta">Normalmente há taxa de fronteira. Levar correntes para Zakopane.</div></div></label>
+      <label class="step todo"><input type="checkbox"><div><span class="tag todo">Comprar</span><span class="t">Vinhetas eletrônicas da Eslováquia e da Hungria</span><div class="meta">Compra online antes de cruzar a fronteira. A rodovia A4 Katowice–Cracóvia tem pedágio.</div></div></label>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="date"><div class="d">6</div><div class="m">jan</div><div class="w">qua</div></div>
+    <div class="steps">
+      <label class="step"><input type="checkbox"><div><span class="t">Chegada à estação de Katowice às 05:07</span></div></label>
+      <label class="step todo"><input type="checkbox"><div><span class="tag todo">Atenção</span><span class="t">Táxi/Bolt da estação até o aeroporto (~35 km, ~40 min)</span><div class="meta">O carro é retirado no aeroporto, não na estação. Sair às 05:15 para chegar antes das 06:00. Se o trem atrasar, ligar para a Carwiz: +48 666 011 100.</div></div></label>
+      <label class="step hotel"><input type="checkbox"><div><span class="tag hotel">Reservado</span><span class="t">Retirar o carro: Carwiz, Aeroporto de Katowice (KTW), às 06:00</span><div class="meta">Toyota Corolla SW híbrido ou similar. Caução a partir de € 1.200 no cartão de crédito. Tolerância de 29 min (até 06:29).</div></div></label>
+      <label class="step"><input type="checkbox"><div><span class="t">Katowice → Cracóvia (~1h15)</span><div class="meta">Pedir check-in antecipado ou deixar as malas no hotel. Descansar da noite no trem.</div></div></label>
+      <label class="step todo"><input type="checkbox"><div><span class="tag todo">Sem reserva</span><span class="t">Hospedagem em Cracóvia (noites de 6 e 7/jan)</span><div class="meta">Base para Auschwitz e Schindler. De preferência com estacionamento.</div></div></label>
+      <label class="step"><input type="checkbox"><div><span class="t">Tarde leve: Rynek Główny, Cidade Velha e Wawel por fora</span><div class="meta">06/jan é feriado (Dia de Reis): alguns museus podem estar fechados.</div></div></label>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="date"><div class="d">7</div><div class="m">jan</div><div class="w">qui</div></div>
+    <div class="steps">
+      <label class="step"><input type="checkbox"><div><span class="t">Manhã: Kazimierz (bairro judeu) e café da manhã sem pressa</span></div></label>
+      <label class="step"><input type="checkbox"><div><span class="t">Cracóvia → Oświęcim (~1h15)</span><div class="meta">Sair até as 09:45 para chegar ~45 min antes. Comer algo antes: são quase 4h de visita.</div></div></label>
+      <label class="step flight"><input type="checkbox"><div><span class="tag flight">Ingresso</span><span class="t">Auschwitz I + Birkenau · 11:30 · visita guiada em inglês (3h45)</span><div class="meta">2 ingressos · termina por volta das 15:15. Só bolsas pequenas são permitidas.</div></div></label>
+      <label class="step"><input type="checkbox"><div><span class="t">Volta para Cracóvia (~1h15) e jantar</span></div></label>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="date"><div class="d">8</div><div class="m">jan</div><div class="w">sex</div></div>
+    <div class="steps">
+      <label class="step"><input type="checkbox"><div><span class="t">Fábrica de Oskar Schindler (primeiro horário, ~1h30)</span><div class="meta">Fica em Zabłocie, já na saída para o sul.</div></div></label>
+      <label class="step"><input type="checkbox"><div><span class="t">Cracóvia → Zakopane (~2h; pode levar 3h no inverno)</span></div></label>
+      <label class="step"><input type="checkbox"><div><span class="t">⛷️ Esqui à tarde</span><div class="meta">Algumas estações têm esqui noturno.</div></div></label>
+      <label class="step todo"><input type="checkbox"><div><span class="tag todo">Sem reserva</span><span class="t">Hospedagem em Zakopane (noites de 8 e 9/jan)</span></div></label>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="date"><div class="d">9</div><div class="m">jan</div><div class="w">sáb</div></div>
+    <div class="steps">
+      <label class="step"><input type="checkbox"><div><span class="t">⛷️ Esqui o dia inteiro</span><div class="meta">Białka Tatrzańska (~30 min, melhor para iniciante/intermediário) ou Kasprowy Wierch (mais difícil; reservar teleférico). Aluguel de equipamento na estação.</div></div></label>
+      <label class="step"><input type="checkbox"><div><span class="t">Noite na rua Krupówki</span></div></label>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="date"><div class="d">10</div><div class="m">jan</div><div class="w">dom</div></div>
+    <div class="steps">
+      <label class="step"><input type="checkbox"><div><span class="t">Zakopane → Štrbské Pleso, Eslováquia (~1h15)</span><div class="meta">Lago congelado nos Altos Tatras. Parada de ~1h, café.</div></div></label>
+      <label class="step"><input type="checkbox"><div><span class="t">Štrbské Pleso → Vlkolínec (~1h)</span><div class="meta">Vilarejo de casas de madeira (UNESCO), perto de Ružomberok. Parada curta + almoço.</div></div></label>
+      <label class="step"><input type="checkbox"><div><span class="t">Vlkolínec → Banská Štiavnica (~1h45)</span><div class="meta">Passa pela serra de Donovaly, que costuma ter neve: dirigir de dia.</div></div></label>
+      <label class="step"><input type="checkbox"><div><span class="t">Banská Štiavnica à noite</span><div class="meta">Cidade histórica de mineração (UNESCO): castelos, ladeiras e casas coloridas.</div></div></label>
+      <label class="step todo"><input type="checkbox"><div><span class="tag todo">Sem reserva</span><span class="t">Hospedagem em Banská Štiavnica (noite de 10/jan)</span></div></label>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="date"><div class="d">11</div><div class="m">jan</div><div class="w">seg</div></div>
+    <div class="steps">
+      <label class="step"><input type="checkbox"><div><span class="t">Manhã em Banská Štiavnica</span><div class="meta">Castelo Velho e Castelo Novo.</div></div></label>
+      <label class="step"><input type="checkbox"><div><span class="t">Banská Štiavnica → Budapeste (~2h30)</span><div class="meta">Chegada por volta do almoço.</div></div></label>
+      <label class="step todo"><input type="checkbox"><div><span class="tag todo">Sem reserva</span><span class="t">Hospedagem em Budapeste (noites de 11 e 12/jan)</span><div class="meta">De preferência com estacionamento.</div></div></label>
+      <label class="step"><input type="checkbox"><div><span class="t">Tarde: Parlamento e Danúbio iluminado à noite</span></div></label>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="date"><div class="d">12</div><div class="m">jan</div><div class="w">ter</div></div>
+    <div class="steps">
+      <label class="step"><input type="checkbox"><div><span class="t">Castelo de Buda e Bastião dos Pescadores</span></div></label>
+      <label class="step"><input type="checkbox"><div><span class="t">Banhos termais (Széchenyi)</span></div></label>
+      <label class="step"><input type="checkbox"><div><span class="t">Grande Sinagoga e bares em ruínas</span></div></label>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="date"><div class="d">13</div><div class="m">jan</div><div class="w">qua</div></div>
+    <div class="steps">
+      <label class="step"><input type="checkbox"><div><span class="t">Manhã livre em Budapeste</span></div></label>
+      <label class="step"><input type="checkbox"><div><span class="t">Budapeste → Katowice (~6h)</span><div class="meta">Sair até as 11:00 para ter folga.</div></div></label>
+      <label class="step"><input type="checkbox"><div><span class="tag free">Carro</span><span class="t">Devolver o carro da Carwiz no Aeroporto de Katowice até 19:30</span><div class="meta">Tanque no mesmo nível da retirada. Depois, táxi/Bolt até a estação de Katowice (~40 min) para o trem das 21:59.</div></div></label>
+      <label class="step train"><input type="checkbox"><div><span class="tag train">Trem noturno</span><span class="t">Katowice 21:59 → Praha hlavní nádraží 07:36 (+1)</span><div class="meta">Duração 9h37m.</div></div></label>
+    </div>
+  </div>
+
+  <!-- ============ PRAGA ============ -->
+  <h2>6. Praga</h2>
+  <p class="sub">2 noites</p>
+
+  <div class="day">
+    <div class="date"><div class="d">14</div><div class="m">jan</div><div class="w">qui</div></div>
+    <div class="steps">
+      <label class="step"><input type="checkbox"><div><span class="t">Chegada em Praha hl. n. às 07:36</span></div></label>
+      <label class="step todo"><input type="checkbox"><div><span class="tag todo">Sem reserva</span><span class="t">Hospedagem em Praga (noites de 14 e 15/jan)</span><div class="meta">Nenhum hotel encontrado nos arquivos.</div></div></label>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="date"><div class="d">15</div><div class="m">jan</div><div class="w">sex</div></div>
+    <div class="steps"><div class="free-days"><span class="tag free">Livre</span>Dia inteiro em Praga.</div></div>
+  </div>
+
+  <!-- ============ VOLTA ============ -->
+  <h2>7. Volta: Praga → Madri → São Paulo</h2>
+  <p class="sub">Voo LATAM</p>
+
+  <div class="day">
+    <div class="date"><div class="d">16</div><div class="m">jan</div><div class="w">sáb</div></div>
+    <div class="steps">
+      <label class="step"><input type="checkbox"><div><span class="t">Ir ao aeroporto de Praga (PRG) até ~13:40</span><div class="meta">Voo europeu às 15:40.</div></div></label>
+      <label class="step flight"><input type="checkbox"><div><span class="tag flight">Voo</span><span class="t">LA1648 · PRG 15:40 → MAD 18:45</span><div class="meta">Operado pela Iberia.</div></div></label>
+      <label class="step"><input type="checkbox"><div><span class="t">Troca de avião em Madri — espera de 4h</span></div></label>
+      <label class="step flight"><input type="checkbox"><div><span class="tag flight">Voo</span><span class="t">LA8065 · MAD 22:45 → GRU 05:20 (+1)</span></div></label>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="date"><div class="d">17</div><div class="m">jan</div><div class="w">dom</div></div>
+    <div class="steps">
+      <label class="step"><input type="checkbox"><div><span class="t">Chegada em São Paulo (GRU) às 05:20 🏠</span></div></label>
+    </div>
+  </div>
+
+  <!-- ============ PENDÊNCIAS ============ -->
+  <h2>Pendências encontradas</h2>
+  <p class="sub">O que ainda não aparece nas reservas</p>
+  <div class="pend">
+    <ul>
+      <li><b>Documentação LATAM</b>.</li>
+      <li><b>Permissão Internacional para Dirigir (PID)</b>: o voucher da Carwiz diz que é <b>obrigatória na Polônia</b>. Tirar no Detran antes de viajar. Levar também a CNH física (a digital não é aceita).</li>
+      <li><b>Carro da Alamo</b>: comprar a vinheta da Áustria; perguntar no balcão se pode entrar na Áustria (31/12–02/01).</li>
+      <li><b>Hospedagem</b>: Berlim (2 noites), Cracóvia (2), Zakopane (2), Banská Štiavnica (1), Budapeste (2), Praga (2).</li>
+      <li><b>Road trip</b>: ingresso da Fábrica de Schindler (08/jan); autorização do carro para Eslováquia e Hungria; vinhetas eletrônicas da Eslováquia e da Hungria.</li>
+      <li><b>Endereço do Metzgerwirt VIEH HELI</b>: a reserva mostra apenas “Au 17” — confirmar a cidade.</li>
+      <li>Os trens noturnos não mostram tipo de acomodação (assento, couchette ou cabine) — conferir nos bilhetes.</li>
+    </ul>
+  </div>
+
+  <footer>Horários conforme mostrados nos apps; confira o status dos voos antes de cada embarque.</footer>
 </main>
+
+<script>
+  const boxes=[...document.querySelectorAll('.step input')];
+  const KEY='eurotrip2027-roteiro-v6';
+  const saved=JSON.parse(localStorage.getItem(KEY)||'[]');
+  function update(){
+    const done=boxes.filter(b=>b.checked).length;
+    boxes.forEach(b=>b.closest('.step').classList.toggle('done',b.checked));
+    document.getElementById('count').textContent=`${done} de ${boxes.length} concluídos.`;
+    document.getElementById('fill').style.width=(done/boxes.length*100)+'%';
+    localStorage.setItem(KEY,JSON.stringify(boxes.map(b=>b.checked)));
+  }
+  boxes.forEach((b,i)=>{if(i<saved.length)b.checked=!!saved[i];b.addEventListener('change',update)});
+  update();
+</script>
 </body>
 </html>

@@ -12,8 +12,8 @@ Site estático publicado em https://dion82.com.
 - A VPS também roda outros projetos (luvialab, magrina, n8n, traefik): não mexer neles.
 
 ## Estrutura
-- `index.html` — página inicial.
-- `eurotrip2027/index.html` — versão PÚBLICA do roteiro da viagem.
+- `index.html` — roteiro PÚBLICO da Eurotrip (página principal).
+- `eurotrip2027/index.html` — só redireciona para `/` (link antigo).
 
 ## Regras
 - O site é público. Nunca publicar códigos de reserva, vouchers, números de pedido, valores pagos, CPF ou documentos.
