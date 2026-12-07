@@ -6,8 +6,12 @@ import Anthropic from "@anthropic-ai/sdk";
 const SITE = process.env.SITE_HTML || "/site/index.html";
 const DOCS = process.env.SITE_DOCS || "/site/docs";
 const BASE = "https://dion82.com";
-const hasKey = !!process.env.ANTHROPIC_API_KEY;
-const client = hasKey ? new Anthropic() : null;
+const KEY = (process.env.ANTHROPIC_API_KEY || "").trim();
+const hasKey = KEY.length > 40;
+// Chaves clássicas (sk-ant-api...) vão no x-api-key; chaves de usuário (sk-ant-usr...) como token Bearer.
+const mk = bearer => bearer ? new Anthropic({ apiKey: null, authToken: KEY }) : new Anthropic({ apiKey: KEY, authToken: null });
+let useBearer = !KEY.startsWith("sk-ant-api");
+let client = hasKey ? mk(useBearer) : null;
 
 let cache = { mtime: 0, text: "" };
 function siteText() {
@@ -84,6 +88,7 @@ http.createServer(async (req, res) => {
     send({ done: true });
   } catch (e) {
     console.error(e?.status, e?.message);
+    if (e?.status === 401) { useBearer = !useBearer; client = mk(useBearer); console.error("trocando modo de autenticação; bearer =", useBearer); }
     send({ error: "Falha ao consultar a IA. Tente de novo." });
   }
   res.end();
