@@ -23,3 +23,6 @@ Site estático publicado em https://dion82.com.
 
 ## Atualização (07/12/2026)
 Por decisão do usuário, o site público agora é a versão COMPLETA (com códigos) e os PDFs de bilhetes/vouchers ficam em `docs/`. Para atualizar: copiar `../eurotrip2027/roteiro.html` para `index.html` (manter a meta robots noindex) e os PDFs de `../eurotrip2027/docs/`.
+
+## Lista "O que fazer" (aba #oque)
+API `/api/todo` (GET/POST, PUT/DELETE `/api/todo/<id>`) em `api/server.mjs`, aberta a qualquer um (limite 300 alterações/h por IP). Dados em `/docker/dion82/data/todo.json` na VPS (volume `/data` do container chat). A lista também entra no contexto do Chat.
