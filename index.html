@@ -71,21 +71,83 @@
   .phr{width:100%;border-collapse:collapse;font-size:14px}.phr td,.phr th{border-bottom:1px solid var(--line);padding:7px 4px;text-align:left;vertical-align:top}
   .phr td.say{cursor:pointer}.phr td.say:hover{background:#efeefb}
   .phrwrap{overflow-x:auto}
+  .tabs{flex-wrap:wrap}.tabs button{padding:7px 12px}
+  .clocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:16px 0}
+  .clk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+  .clk .c{font-size:12px;color:var(--muted)}.clk .h{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}.clk .tp{font-size:15px}
+  .mic{font-size:17px!important;padding:12px 16px!important}.mic.rec{background:#d9483b!important;animation:pl 1s infinite}
+  @keyframes pl{50%{opacity:.6}}
+
+  /* ===== visual v2 ===== */
+  :root{--bg:#f3f1fb;--card:rgba(255,255,255,.86);--line:rgba(60,50,120,.12);--ink:#17142f;--muted:#6b6880;--acc:#6c4cff;--acc2:#ff5c8a;--shadow:0 6px 24px -10px rgba(40,20,120,.25)}
+  @media (prefers-color-scheme:dark){:root{--bg:#0e0c1d;--card:rgba(30,27,56,.85);--line:rgba(255,255,255,.09);--ink:#efedff;--muted:#a19dc4;--shadow:0 6px 24px -10px rgba(0,0,0,.6)}
+    .step.todo,.pend{background:rgba(194,124,14,.12)!important;border-color:rgba(194,124,14,.35)!important}.code{background:rgba(255,255,255,.1)}
+    .tool input,.tool select,.tool textarea{background:#17142f!important;color:var(--ink)!important}.out{background:rgba(255,255,255,.06)!important}.tabs button{color:var(--ink)}}
+  body{font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);background-image:radial-gradient(circle at 10% 0,rgba(108,76,255,.10),transparent 40%),radial-gradient(circle at 90% 30%,rgba(255,92,138,.08),transparent 40%);background-attachment:fixed}
+  header{position:relative;overflow:hidden;padding:56px 20px 44px;background:linear-gradient(120deg,#1a1446,#3b1d7a,#6c2a8f,#1a3a7a);background-size:300% 300%;animation:aur 18s ease infinite}
+  @keyframes aur{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+  header .wrap{position:relative;z-index:2}
+  #snow{position:absolute;inset:0;z-index:1;pointer-events:none}
+  h1{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(30px,6vw,50px);line-height:1.05}
+  h2{font-family:Fraunces,Georgia,serif;font-size:24px}
+  .count{display:flex;gap:10px;margin:22px 0 4px;flex-wrap:wrap}
+  .count div{background:rgba(255,255,255,.12);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:8px 14px;text-align:center;min-width:70px}
+  .count b{display:block;font-size:28px;font-variant-numeric:tabular-nums;line-height:1.1}.count small{font-size:11px;opacity:.75;text-transform:uppercase;letter-spacing:.08em}
+  .count .msg{min-width:auto;display:flex;align-items:center;font-weight:600}
+  .route{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.route::-webkit-scrollbar{display:none}
+  .route span{white-space:nowrap;transition:.3s;animation:pop .5s backwards}.route span:hover{background:rgba(255,255,255,.3);transform:translateY(-2px)}
+  @keyframes pop{from{opacity:0;transform:translateY(8px)}}
+  .tabs{background:rgba(243,241,251,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:0;box-shadow:0 1px 0 var(--line)}
+  @media (prefers-color-scheme:dark){.tabs{background:rgba(14,12,29,.7)}}
+  .tabs button{transition:.25s;background:transparent;border-color:transparent}
+  .tabs button:hover{background:var(--card)}
+  .tabs button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 6px 16px -6px var(--acc)}
+  @media (max-width:640px){
+    .tabs{position:fixed;top:auto;bottom:0;left:0;right:0;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -1px 0 var(--line)}
+    .tabs button{flex:none;font-size:13px}
+    body{padding-bottom:80px}}
+  main.wrap{animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}}
+  .stat,.date,.step,.tool,.clk,.free-days,.pend{border-radius:16px;box-shadow:var(--shadow);border-color:var(--line);background:var(--card);backdrop-filter:blur(8px)}
+  .step{transition:transform .2s,box-shadow .2s,opacity .3s}
+  .step:hover{transform:translateX(3px);box-shadow:0 10px 28px -12px rgba(40,20,120,.4)}
+  .step input{accent-color:var(--acc);transition:transform .2s}.step input:checked{transform:scale(1.25)}
+  .stat strong{background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:26px}
+  .bar{height:10px;border-radius:99px}.bar div{background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:99px}
+  .date{background:linear-gradient(160deg,var(--card),rgba(108,76,255,.08))}
+  .day.today .date{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border:0}
+  .day.today .date .m,.day.today .date .w{color:#fff}
+  .day.today .date::after{content:"HOJE";display:block;font-size:10px;font-weight:700;letter-spacing:.1em;margin-top:4px}
+  .day.past{opacity:.55}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
+  .clk{transition:transform .2s}.clk:hover{transform:translateY(-4px)}
+  .clk .h{background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tool{transition:transform .2s}.tool:hover{transform:translateY(-2px)}
+  .tool button.act,.tool a.act{border-radius:12px;transition:transform .15s,filter .2s}.tool button.act:active,.tool a.act:active{transform:scale(.95)}
+  .fab{position:fixed;right:18px;bottom:24px;z-index:6;width:48px;height:48px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-size:20px;box-shadow:0 10px 24px -8px var(--acc);cursor:pointer;opacity:0;pointer-events:none;transition:.3s}
+  .fab.show{opacity:1;pointer-events:auto}
+  @media (max-width:640px){.fab{bottom:86px}}
+  .burst{position:fixed;pointer-events:none;z-index:9;font-size:18px;animation:burst .8s ease-out forwards}
+  @keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <header>
   <div class="wrap">
     <h1>Eurotrip 2026/27 — Roteiro passo a passo</h1>
     <p>26 dez 2026 → 17 jan 2027 · montado a partir das reservas (LATAM, trens e hotéis)</p>
+    <div class="count" id="count"></div>
     <div class="route">
       <span>São Paulo</span><b>→</b><span>Frankfurt</span><b>→</b><span>Munique</span><b>→</b><span>Innsbruck</span><b>→</b><span>Hallstatt</span><b>→</b><span>Munique</span><b>→</b><span>Berlim</span><b>→</b><span>Katowice</span><b>→</b><span>Auschwitz</span><b>→</b><span>Cracóvia</span><b>→</b><span>Zakopane</span><b>→</b><span>Banská Štiavnica</span><b>→</b><span>Budapeste</span><b>→</b><span>Katowice</span><b>→</b><span>Praga</span><b>→</b><span>Madri</span><b>→</b><span>São Paulo</span>
     </div>
   </div>
 </header>
-<nav class="tabs"><button data-tab="roteiro" class="on">🗺️ Roteiro</button><button data-tab="hoteis">🏨 Hotéis</button><button data-tab="moedas">💶 Moedas</button><button data-tab="tradutor">💬 Tradutor</button></nav>
+<nav class="tabs"><button data-tab="roteiro" class="on">🗺️ Roteiro</button><button data-tab="hoteis">🏨 Hotéis</button><button data-tab="carros">🚗 Carros</button><button data-tab="trens">🚆 Trens</button><button data-tab="moedas">💶 Moedas</button><button data-tab="tradutor">💬 Tradutor</button></nav>
 
 <main class="wrap">
+<div class="clocks"><div class="clk" data-tz="America/Sao_Paulo" data-ll="-23.55,-46.63"><div class="c">🇧🇷 Brasil · São Paulo</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Berlin" data-ll="52.52,13.41"><div class="c">🇩🇪 Alemanha · Berlim</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Vienna" data-ll="47.56,13.65"><div class="c">🇦🇹 Áustria · Hallstatt</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Warsaw" data-ll="50.06,19.94"><div class="c">🇵🇱 Polônia · Cracóvia</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Bratislava" data-ll="48.45,18.91"><div class="c">🇸🇰 Eslováquia · B. Štiavnica</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Budapest" data-ll="47.5,19.04"><div class="c">🇭🇺 Hungria · Budapeste</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Prague" data-ll="50.08,14.44"><div class="c">🇨🇿 Tchéquia · Praga</div><div class="h">--:--</div><div class="tp">…</div></div></div>
   <div class="stats">
     <div class="stat"><strong>22</strong><small>noites fora</small></div>
     <div class="stat"><strong>3</strong><small>voos (2 reservas)</small></div>
@@ -339,7 +401,7 @@
       <li><b>Carro da Alamo</b>: comprar a vinheta da Áustria; perguntar no balcão se pode entrar na Áustria (31/12–02/01).</li>
       <li><b>Hospedagem</b>: Cracóvia (2 noites), Zakopane (2), Banská Štiavnica (1), Budapeste (2).</li>
       <li><b>Road trip</b>: ingresso da Fábrica de Schindler (08/jan); autorização do carro para Eslováquia e Hungria; vinhetas eletrônicas da Eslováquia e da Hungria.</li>
-      <li>Os trens noturnos não mostram tipo de acomodação (assento, couchette ou cabine) — conferir nos bilhetes.</li>
+      <li>Trens noturnos: os três são de <b>assento</b> (sem leito). Levar travesseiro de pescoço e algo quente.</li>
     </ul>
   </div>
 
@@ -367,6 +429,19 @@
   <div class="tool"><span class="tag todo">Sem reserva</span><ul><li>Cracóvia (6–8 jan)</li><li>Zakopane (8–10 jan)</li><li>Banská Štiavnica (10–11 jan)</li><li>Budapeste (11–13 jan)</li></ul></div>
 </main>
 
+<main class="wrap" id="tab-carros" hidden>
+  <h2>Aluguel de carros</h2><p class="muted">Bilhetes originais: guardados no celular (PDF/app DB Navigator). Códigos não ficam no site público.</p>
+  <div class="tool"><span class="tag hotel">27 dez → 2 jan</span><h3 style="margin:6px 0 4px">Alamo · Opel Corsa (automático) ou similar</h3><div><b>Retirada:</b> Aeroporto de Frankfurt (FRA), Terminal 1 · 27/12 às 16:30</div><div><b>Devolução:</b> München Hbf, Bahnhofsplatz 5 · 02/01 às 16:30</div><div>Tolerância de 29 min; não dá para retirar antes. Levar CNH, passaporte e cartão de crédito físico.</div><div>Devolver com o mesmo nível de combustível.</div></div>
+  <div class="tool"><span class="tag hotel">6 → 13 jan</span><h3 style="margin:6px 0 4px">Carwiz · Toyota Corolla SW híbrido ou similar</h3><div><b>Retirada:</b> Aeroporto de Katowice (KTW) · 06/01 às 06:00 (tolerância até 06:29)</div><div><b>Devolução:</b> Aeroporto de Katowice (KTW) · 13/01 até 19:30</div><div>Caução a partir de € 1.200 no cartão de crédito · PID obrigatória na Polônia.</div><div>Pedir permissão para Eslováquia e Hungria e pneus de inverno.</div><div>Telefone Carwiz: <a href="tel:+48666011100">+48 666 011 100</a></div></div>
+</main>
+
+<main class="wrap" id="tab-trens" hidden>
+  <h2>Trens</h2><p class="muted">Bilhetes originais: guardados no celular (PDF/app DB Navigator). Códigos não ficam no site público.</p>
+  <div class="tool"><span class="tag train">2 → 3 jan · noturno</span><h3 style="margin:6px 0 4px">ICE 906 · München Hbf → Berlin Hbf</h3><div><b>Sai</b> 02/01 às 23:12 · plataforma 17</div><div><b>Chega</b> 03/01 às 06:29 · plataforma 5</div><div>2 pessoas · 2ª classe · sem lugar marcado (sentar onde houver vaga)</div><div>Bilhete só vale neste trem; não pode cancelar. Mostrar passaporte com o bilhete.</div></div>
+  <div class="tool"><span class="tag train">5 → 6 jan · noturno</span><h3 style="margin:6px 0 4px">EC 431 · Berlin Hbf → Katowice</h3><div><b>Sai</b> 05/01 às 22:11 · plataforma 11</div><div><b>Chega</b> 06/01 às 05:07</div><div><b>Vagão 16 · lugares 62 e 68</b> (janela + meio, vagão aberto)</div><div>Via Frankfurt (Oder), Poznań, Wrocław. Não pode cancelar. Mostrar passaporte.</div></div>
+  <div class="tool"><span class="tag train">13 → 14 jan · noturno</span><h3 style="margin:6px 0 4px">EN 417 · Katowice → Praha hl.n.</h3><div><b>Sai</b> 13/01 às 21:59</div><div><b>Chega</b> 14/01 às 07:36</div><div><b>Vagão 344 · lugares 65 e 66</b> (assentos, não leito)</div><div>Via Bohumín, Přerov, Pardubice. Cancelável até 24:00 do dia 12/01 (taxa € 3/pessoa).</div></div>
+</main>
+
 <main class="wrap" id="tab-moedas" hidden>
   <div class="tool">
     <h2 style="margin-top:0">Conversor de moedas</h2>
@@ -390,6 +465,12 @@
     <textarea id="tin" rows="3" placeholder="Escreva em português…"></textarea>
     <button class="act" id="tgo">Traduzir</button><button class="act" id="tsay" style="background:var(--flight)">🔊 Ouvir</button><button class="act" id="trev" style="background:#8a86a3">↩︎ Para português</button>
     <div class="out" id="tout"></div>
+    <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
+      <b>🎙️ Conversa por voz</b>
+      <p class="muted">Toque, fale e ele traduz em texto e em áudio. Funciona no Chrome (Android) e no Safari (iPhone); precisa de internet e de permitir o microfone.</p>
+      <button class="act mic" id="micPt">🎤 Eu falo (português)</button><button class="act mic" id="micFx" style="background:var(--flight)">🎤 Eles falam (<span id="micLn">Polonês</span>)</button>
+      <div class="muted" id="micSt"></div>
+    </div>
     <p class="muted">Precisa de internet. "Para português" traduz o texto do campo a partir do idioma escolhido.</p>
   </div>
   <div class="tool">
@@ -484,6 +565,76 @@
 </script>
 <script>
 document.querySelectorAll('.cp').forEach(function(b){b.onclick=function(){navigator.clipboard.writeText(b.dataset.a).then(function(){b.textContent='✓ Copiado';setTimeout(function(){b.textContent='📋 Copiar endereço'},1500)})}});
+</script>
+<script>
+(function(){
+  // relógios + temperatura
+  var cs=document.querySelectorAll('.clk');
+  function tick(){cs.forEach(function(c){c.querySelector('.h').textContent=new Date().toLocaleTimeString('pt-BR',{timeZone:c.dataset.tz,hour:'2-digit',minute:'2-digit'})})}
+  tick();setInterval(tick,15000);
+  var la=[],lo=[];cs.forEach(function(c){var p=c.dataset.ll.split(',');la.push(p[0]);lo.push(p[1])});
+  fetch('https://api.open-meteo.com/v1/forecast?latitude='+la+'&longitude='+lo+'&current=temperature_2m,weather_code&daily=temperature_2m_min,temperature_2m_max&forecast_days=1&timezone=auto').then(function(r){return r.json()}).then(function(j){
+    if(!Array.isArray(j))j=[j];
+    function ic(w){return w==0?'☀️':w<3?'🌤️':w<4?'☁️':w<50?'🌫️':w<70?'🌧️':w<80?'❄️':w<90?'🌦️':'⛈️'}
+    j.forEach(function(d,i){cs[i].querySelector('.tp').textContent=ic(d.current.weather_code)+' '+Math.round(d.current.temperature_2m)+'°C · '+Math.round(d.daily.temperature_2m_min[0])+'°/'+Math.round(d.daily.temperature_2m_max[0])+'°'});
+  }).catch(function(){cs.forEach(function(c){c.querySelector('.tp').textContent='sem conexão'})});
+
+  // voz
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition,st=document.getElementById('micSt'),sel=document.getElementById('tlang');
+  var names={pl:'Polonês',sk:'Eslovaco',hu:'Húngaro',cs:'Tcheco',de:'Alemão',en:'Inglês'};
+  function upd(){document.getElementById('micLn').textContent=names[sel.value.split('|')[0]]}
+  sel.addEventListener('change',upd);upd();
+  function speak(t,l){if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=.9;speechSynthesis.speak(u)}
+  function listen(btn,fromRec,from,to,toRec){
+    if(!SR){st.textContent='Este navegador não suporta reconhecimento de voz. Use o Chrome (Android) ou Safari (iPhone).';return}
+    var r=new SR();r.lang=fromRec;r.interimResults=false;r.maxAlternatives=1;
+    btn.classList.add('rec');st.textContent='Ouvindo…';
+    r.onresult=function(e){
+      var txt=e.results[0][0].transcript;document.getElementById('tin').value=txt;st.textContent='Entendi: “'+txt+'” — traduzindo…';
+      fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(txt)+'&langpair='+from+'|'+to).then(function(x){return x.json()}).then(function(j){
+        var o=j.responseData.translatedText;var out=document.getElementById('tout');out.textContent=o;st.textContent='“'+txt+'”';speak(o,toRec);
+      }).catch(function(){st.textContent='Sem conexão para traduzir.'});
+    };
+    r.onerror=function(e){st.textContent=e.error==='not-allowed'?'Microfone bloqueado: permita o acesso nas configurações do navegador.':'Não entendi, tente de novo.'};
+    r.onend=function(){btn.classList.remove('rec')};
+    r.start();
+  }
+  document.getElementById('micPt').onclick=function(){var v=sel.value.split('|');listen(this,'pt-BR','pt',v[0],v[1])};
+  document.getElementById('micFx').onclick=function(){var v=sel.value.split('|');listen(this,v[1],v[0],'pt','pt-BR')};
+})();
+</script>
+<button class="fab" id="fab" aria-label="Voltar ao topo">↑</button>
+<script>
+(function(){
+  // neve no topo
+  var h=document.querySelector('header'),cv=document.createElement('canvas');cv.id='snow';h.prepend(cv);
+  var cx=cv.getContext('2d'),fl=[];function rs(){cv.width=h.offsetWidth;cv.height=h.offsetHeight}rs();addEventListener('resize',rs);
+  for(var i=0;i<70;i++)fl.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2.2+.6,s:Math.random()*.6+.2,d:Math.random()*6});
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)(function f(){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(255,255,255,.8)';fl.forEach(function(p){p.y+=p.s;p.d+=.01;p.x+=Math.sin(p.d)*.3;if(p.y>cv.height){p.y=-4;p.x=Math.random()*cv.width}cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()});requestAnimationFrame(f)})();
+  // contagem regressiva
+  var start=new Date('2026-12-26T23:30:00-03:00'),end=new Date('2027-01-17T05:20:00-03:00'),ce=document.getElementById('count');
+  function cd(){var n=new Date(),t=start-n;
+    if(t>0){var d=Math.floor(t/864e5),hh=Math.floor(t/36e5)%24,m=Math.floor(t/6e4)%60;ce.innerHTML='<div><b>'+d+'</b><small>dias</small></div><div><b>'+hh+'</b><small>horas</small></div><div><b>'+m+'</b><small>min</small></div><div class="msg">para o embarque ✈️</div>'}
+    else if(n<end){var k=Math.floor((n-start)/864e5)+1;ce.innerHTML='<div><b>'+k+'</b><small>dia</small></div><div class="msg">de 22 · boa viagem! 🌍</div>'}
+    else ce.innerHTML='<div class="msg">Viagem concluída 💜</div>'}
+  cd();setInterval(cd,30000);
+  // destacar hoje / dias passados
+  var mo={dez:11,jan:0},hoje=new Date();hoje.setHours(0,0,0,0);var td;
+  document.querySelectorAll('.day').forEach(function(d){var dd=d.querySelector('.date .d'),mm=d.querySelector('.date .m');if(!dd||!mm)return;var M=mo[mm.textContent.trim().toLowerCase()];if(M==null)return;
+    var dt=new Date(M==11?2026:2027,M,+dd.textContent);if(+dt==+hoje){d.classList.add('today');td=d}else if(dt<hoje)d.classList.add('past')});
+  if(td&&!location.hash)setTimeout(function(){td.scrollIntoView({behavior:'smooth',block:'center'})},600);
+  // animação ao rolar
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
+  document.querySelectorAll('.day,.tool,.clk,.stat').forEach(function(el){el.classList.add('reveal');io.observe(el)});
+  // estrelinhas ao marcar
+  document.addEventListener('change',function(e){if(e.target.type!=='checkbox'||!e.target.checked)return;var r=e.target.getBoundingClientRect();
+    for(var i=0;i<8;i++){var s=document.createElement('span');s.className='burst';s.textContent=['✨','⭐','💜','🎉'][i%4];s.style.left=r.left+'px';s.style.top=r.top+'px';var a=i/8*6.28;s.style.setProperty('--x',Math.cos(a)*50+'px');s.style.setProperty('--y',Math.sin(a)*50+'px');document.body.appendChild(s);setTimeout(s.remove.bind(s),800)}});
+  // botão topo
+  var fab=document.getElementById('fab');addEventListener('scroll',function(){fab.classList.toggle('show',scrollY>600)});fab.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+  // reanimar ao trocar de aba
+  document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){var m=document.getElementById('tab-'+b.dataset.tab)||document.querySelector('main.wrap:not([id])');m.style.animation='none';m.offsetHeight;m.style.animation='';m.querySelectorAll('.reveal').forEach(function(x){x.classList.add('in')})})});
+  addEventListener('hashchange',function(){var b=document.querySelector('.tabs button[data-tab="'+location.hash.slice(1)+'"]');if(b)b.click()});
+})();
 </script>
 </body>
 </html>
