@@ -19,3 +19,7 @@ Site estático publicado em https://dion82.com.
 - O site é público. Nunca publicar códigos de reserva, vouchers, números de pedido, valores pagos, CPF ou documentos.
 - A versão completa do roteiro fica fora deste repositório, em `../eurotrip2027/roteiro.html`. Para atualizar o site, copiar de lá removendo esses dados e conferir com grep antes do commit.
 - Não commitar PDFs nem imagens de reservas (bloqueados no `.gitignore`).
+
+
+## Atualização (07/12/2026)
+Por decisão do usuário, o site público agora é a versão COMPLETA (com códigos) e os PDFs de bilhetes/vouchers ficam em `docs/`. Para atualizar: copiar `../eurotrip2027/roteiro.html` para `index.html` (manter a meta robots noindex) e os PDFs de `../eurotrip2027/docs/`.
