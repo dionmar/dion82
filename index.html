@@ -57,6 +57,20 @@
   footer{color:var(--muted);font-size:13px;padding:30px 0 50px}
   @media (max-width:600px){.stats{grid-template-columns:repeat(2,1fr)} .day{grid-template-columns:60px 1fr} .day:not(:last-child)::before{left:29px}}
   @media print{header{background:none;color:var(--ink)} header p,.route span{color:var(--ink)} .step input{display:none}}
+  .tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;justify-content:center;background:var(--bg);padding:10px;border-bottom:1px solid var(--line)}
+  .tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer}
+  .tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tool{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+  .cur{display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;margin:8px 0}
+  .cur label{font-weight:600}.cur small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+  .tool input,.tool select,.tool textarea{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;width:100%;box-sizing:border-box;background:#fff;color:var(--ink)}
+  .cur input{font-size:20px}
+  .tool .muted{color:var(--muted);font-size:13px}
+  .tool button.act{font:inherit;padding:9px 14px;border-radius:8px;border:0;background:var(--hotel);color:#fff;font-weight:600;cursor:pointer;margin:6px 6px 0 0}
+  .out{min-height:48px;padding:12px;border-radius:8px;background:#f3f1ea;margin-top:8px;font-size:18px}
+  .phr{width:100%;border-collapse:collapse;font-size:14px}.phr td,.phr th{border-bottom:1px solid var(--line);padding:7px 4px;text-align:left;vertical-align:top}
+  .phr td.say{cursor:pointer}.phr td.say:hover{background:#efeefb}
+  .phrwrap{overflow-x:auto}
 </style>
 </head>
 <body>
@@ -69,6 +83,7 @@
     </div>
   </div>
 </header>
+<nav class="tabs"><button data-tab="roteiro" class="on">🗺️ Roteiro</button><button data-tab="moedas">💶 Moedas</button><button data-tab="tradutor">💬 Tradutor</button></nav>
 
 <main class="wrap">
   <div class="stats">
@@ -331,6 +346,38 @@
   <footer>Horários conforme mostrados nos apps; confira o status dos voos antes de cada embarque.</footer>
 </main>
 
+<main class="wrap" id="tab-moedas" hidden>
+  <div class="tool">
+    <h2 style="margin-top:0">Conversor de moedas</h2>
+    <p class="muted">Digite um valor em qualquer campo; os outros se atualizam.</p>
+    <div class="cur"><label>🇪🇺 Euro<small>EUR · Alemanha, Áustria, Eslováquia</small></label><input type="number" inputmode="decimal" data-c="EUR"></div>
+    <div class="cur"><label>🇵🇱 Złoty<small>PLN · Polônia</small></label><input type="number" inputmode="decimal" data-c="PLN"></div>
+    <div class="cur"><label>🇭🇺 Florim<small>HUF · Hungria</small></label><input type="number" inputmode="decimal" data-c="HUF"></div>
+    <div class="cur"><label>🇨🇿 Coroa<small>CZK · Rep. Tcheca</small></label><input type="number" inputmode="decimal" data-c="CZK"></div>
+    <div class="cur"><label>🇧🇷 Real<small>BRL · referência</small></label><input type="number" inputmode="decimal" data-c="BRL"></div>
+    <p class="muted" id="rateinfo">Carregando cotações…</p>
+    <p class="muted">Dica: no cartão, quando perguntarem, escolha pagar na <b>moeda local</b> (evita câmbio ruim).</p>
+  </div>
+</main>
+
+<main class="wrap" id="tab-tradutor" hidden>
+  <div class="tool">
+    <h2 style="margin-top:0">Tradutor</h2>
+    <div class="cur"><label>Traduzir para</label><select id="tlang">
+      <option value="pl|pl-PL">Polonês</option><option value="sk|sk-SK">Eslovaco</option><option value="hu|hu-HU">Húngaro</option><option value="cs|cs-CZ">Tcheco</option><option value="de|de-DE">Alemão</option><option value="en|en-US">Inglês</option>
+    </select></div>
+    <textarea id="tin" rows="3" placeholder="Escreva em português…"></textarea>
+    <button class="act" id="tgo">Traduzir</button><button class="act" id="tsay" style="background:var(--flight)">🔊 Ouvir</button><button class="act" id="trev" style="background:#8a86a3">↩︎ Para português</button>
+    <div class="out" id="tout"></div>
+    <p class="muted">Precisa de internet. "Para português" traduz o texto do campo a partir do idioma escolhido.</p>
+  </div>
+  <div class="tool">
+    <h2 style="margin-top:0">Frases rápidas</h2>
+    <p class="muted">Funciona offline. Toque numa frase para ouvir a pronúncia.</p>
+    <div class="phrwrap"><table class="phr" id="phr"></table></div>
+  </div>
+</main>
+
 <script>
   const boxes=[...document.querySelectorAll('.step input')];
   const KEY='eurotrip2027-roteiro-v6';
@@ -344,6 +391,75 @@
   }
   boxes.forEach((b,i)=>{if(i<saved.length)b.checked=!!saved[i];b.addEventListener('change',update)});
   update();
+</script>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tabs button');
+  function show(t){
+    if(!document.getElementById('tab-'+t))t='roteiro';
+    tabs.forEach(function(b){b.classList.toggle('on',b.dataset.tab===t)});
+    document.querySelectorAll('main.wrap').forEach(function(m){m.hidden=(m.id||'tab-roteiro')!=='tab-'+t});
+  }
+  tabs.forEach(function(b){b.onclick=function(){history.replaceState(null,'','#'+b.dataset.tab);show(b.dataset.tab);scrollTo(0,0)}});
+  show(location.hash.slice(1)||'roteiro');
+
+  // ---- moedas ----
+  var rates={EUR:1,PLN:4.25,HUF:395,CZK:25,BRL:6.3}, src='aproximadas (offline)';
+  try{var c=JSON.parse(localStorage.getItem('fx-rates'));if(c){rates=c.r;src='salvas em '+c.d}}catch(e){}
+  var ins=document.querySelectorAll('[data-c]'), info=document.getElementById('rateinfo');
+  function fmt(v,c){return (Math.round(v*(c==='HUF'?1:100))/(c==='HUF'?1:100)).toString()}
+  function conv(from){
+    var v=parseFloat(from.value); var eur=isNaN(v)?NaN:v/rates[from.dataset.c];
+    ins.forEach(function(i){if(i!==from)i.value=isNaN(eur)?'':fmt(eur*rates[i.dataset.c],i.dataset.c)});
+  }
+  function showInfo(){info.textContent='1 EUR = '+rates.PLN.toFixed(2)+' PLN · '+rates.HUF.toFixed(0)+' HUF · '+rates.CZK.toFixed(2)+' CZK · '+rates.BRL.toFixed(2)+' BRL — cotações '+src+'.'}
+  ins.forEach(function(i){i.oninput=function(){conv(i)}});
+  showInfo();
+  fetch('https://api.frankfurter.app/latest?from=EUR&to=PLN,HUF,CZK,BRL').then(function(r){return r.json()}).then(function(j){
+    rates={EUR:1,PLN:j.rates.PLN,HUF:j.rates.HUF,CZK:j.rates.CZK,BRL:j.rates.BRL};src='do BCE de '+j.date;
+    localStorage.setItem('fx-rates',JSON.stringify({r:rates,d:j.date}));showInfo();
+    var f=[].find.call(ins,function(i){return i.value});if(f)conv(f);
+  }).catch(function(){});
+
+  // ---- tradutor ----
+  var sel=document.getElementById('tlang'),tin=document.getElementById('tin'),tout=document.getElementById('tout'),outLang='';
+  function say(text,lang){if(!window.speechSynthesis||!text)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=.85;speechSynthesis.speak(u)}
+  function tr(from,to){
+    var q=tin.value.trim();if(!q)return;tout.textContent='Traduzindo…';
+    fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(q)+'&langpair='+from+'|'+to).then(function(r){return r.json()}).then(function(j){
+      tout.textContent=j.responseData.translatedText;outLang=to;
+    }).catch(function(){tout.textContent='Sem conexão. Use as frases rápidas abaixo.'});
+  }
+  document.getElementById('tgo').onclick=function(){tr('pt',sel.value.split('|')[0])};
+  document.getElementById('trev').onclick=function(){tr(sel.value.split('|')[0],'pt')};
+  document.getElementById('tsay').onclick=function(){say(tout.textContent,outLang==='pt'?'pt-BR':sel.value.split('|')[1])};
+
+  var L=[['Polonês','pl-PL'],['Eslovaco','sk-SK'],['Húngaro','hu-HU'],['Tcheco','cs-CZ'],['Alemão','de-DE']];
+  var P=[
+    ['Olá / Bom dia','Dzień dobry','Dobrý deň','Jó napot','Dobrý den','Guten Tag'],
+    ['Tchau','Do widzenia','Dovidenia','Viszontlátásra','Na shledanou','Auf Wiedersehen'],
+    ['Obrigado','Dziękuję','Ďakujem','Köszönöm','Děkuji','Danke'],
+    ['Por favor','Proszę','Prosím','Kérem','Prosím','Bitte'],
+    ['Sim / Não','Tak / Nie','Áno / Nie','Igen / Nem','Ano / Ne','Ja / Nein'],
+    ['Desculpe','Przepraszam','Prepáčte','Elnézést','Promiňte','Entschuldigung'],
+    ['Fala inglês?','Czy mówi pan po angielsku?','Hovoríte po anglicky?','Beszél angolul?','Mluvíte anglicky?','Sprechen Sie Englisch?'],
+    ['Quanto custa?','Ile to kosztuje?','Koľko to stojí?','Mennyibe kerül?','Kolik to stojí?','Was kostet das?'],
+    ['Posso pagar com cartão?','Czy mogę zapłacić kartą?','Môžem platiť kartou?','Fizethetek kártyával?','Můžu platit kartou?','Kann ich mit Karte zahlen?'],
+    ['A conta, por favor','Poproszę rachunek','Účet, prosím','A számlát, kérem','Účet, prosím','Die Rechnung, bitte'],
+    ['Onde fica o banheiro?','Gdzie jest toaleta?','Kde je toaleta?','Hol van a mosdó?','Kde je toaleta?','Wo ist die Toilette?'],
+    ['Água','Woda','Voda','Víz','Voda','Wasser'],
+    ['Cerveja','Piwo','Pivo','Sör','Pivo','Bier'],
+    ['Saúde! (brinde)','Na zdrowie!','Na zdravie!','Egészségedre!','Na zdraví!','Prost!'],
+    ['Posto de gasolina','Stacja benzynowa','Čerpacia stanica','Benzinkút','Čerpací stanice','Tankstelle'],
+    ['Estacionamento','Parking','Parkovisko','Parkoló','Parkoviště','Parkplatz'],
+    ['Estação de trem','Dworzec kolejowy','Železničná stanica','Vasútállomás','Nádraží','Bahnhof'],
+    ['Socorro!','Pomocy!','Pomoc!','Segítség!','Pomoc!','Hilfe!']
+  ];
+  var t=document.getElementById('phr'),h='<tr><th>Português</th>'+L.map(function(l){return '<th>'+l[0]+'</th>'}).join('')+'</tr>';
+  P.forEach(function(r){h+='<tr><td><b>'+r[0]+'</b></td>'+r.slice(1).map(function(x,i){return '<td class="say" data-l="'+L[i][1]+'">'+x+'</td>'}).join('')+'</tr>'});
+  t.innerHTML=h;
+  t.onclick=function(e){var d=e.target.closest('td.say');if(d)say(d.textContent,d.dataset.l)};
+})();
 </script>
 </body>
 </html>
