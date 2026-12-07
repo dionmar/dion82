@@ -142,6 +142,8 @@
   .xmas{display:inline-block;margin-top:10px;font-size:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:4px 12px;border-radius:999px}
   @media (max-width:900px){header{padding-bottom:150px!important}.sky{width:1000px;height:133px;right:auto;animation:pan 40s ease-in-out infinite alternate}}
   @keyframes pan{to{transform:translateX(calc(100vw - 1000px))}}
+  .hgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}.hgrid div{background:rgba(108,76,255,.07);border-radius:10px;padding:8px 10px;font-size:14px}.hgrid small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+  .hinfo{margin:6px 0 8px;padding-left:18px;font-size:14px}.hinfo li{margin:3px 0}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <meta name="robots" content="noindex,nofollow">
@@ -156,7 +158,7 @@
     <div class="xmas">🎄 Natal na estrada · Réveillon nos Alpes · Ano novo pela Europa Central ✨</div>
     <div class="count" id="count"></div>
     <div class="route">
-      <span>São Paulo</span><b>→</b><span>Frankfurt</span><b>→</b><span>Munique</span><b>→</b><span>Innsbruck</span><b>→</b><span>Hallstatt</span><b>→</b><span>Munique</span><b>→</b><span>Berlim</span><b>→</b><span>Katowice</span><b>→</b><span>Auschwitz</span><b>→</b><span>Cracóvia</span><b>→</b><span>Zakopane</span><b>→</b><span>Banská Štiavnica</span><b>→</b><span>Budapeste</span><b>→</b><span>Katowice</span><b>→</b><span>Praga</span><b>→</b><span>Madri</span><b>→</b><span>São Paulo</span>
+      <span>São Paulo</span><b>→</b><span>Frankfurt</span><b>→</b><span>Munique</span><b>→</b><span>Innsbruck</span><b>→</b><span>Hallstatt / Bad Goisern</span><b>→</b><span>Munique</span><b>→</b><span>Berlim</span><b>→</b><span>Katowice</span><b>→</b><span>Auschwitz</span><b>→</b><span>Cracóvia</span><b>→</b><span>Zakopane</span><b>→</b><span>Banská Štiavnica</span><b>→</b><span>Budapeste</span><b>→</b><span>Katowice</span><b>→</b><span>Praga</span><b>→</b><span>Madri</span><b>→</b><span>São Paulo</span>
     </div>
   </div>
 </header>
@@ -217,7 +219,7 @@
 
   <!-- ============ ÁUSTRIA ============ -->
   <h2>3. Áustria: Innsbruck e Réveillon</h2>
-  <p class="sub">1 noite em Innsbruck + 1 noite em Hallstatt (Metzgerwirt)</p>
+  <p class="sub">1 noite em Innsbruck + 1 noite em Bad Goisern, no lago de Hallstatt (Metzgerwirt)</p>
 
   <div class="day">
     <div class="date"><div class="d">31</div><div class="m">dez</div><div class="w">qui</div></div>
@@ -233,8 +235,8 @@
     <div class="date"><div class="d">1</div><div class="m">jan</div><div class="w">sex</div></div>
     <div class="steps">
       <label class="step hotel"><input type="checkbox"><div><span class="tag hotel">Check-out</span><span class="t">Holiday Inn Innsbruck até 12:00</span></div></label>
-      <label class="step"><input type="checkbox"><div><span class="tag free">Carro</span><span class="t">Innsbruck → Metzgerwirt VIEH HELI</span><div class="meta">Au 17, Hallstatt. Innsbruck → Hallstatt ~3h; estrada pode ter neve: sair cedo.</div></div></label>
-      <label class="step hotel"><input type="checkbox"><div><span class="tag hotel">Check-in</span><span class="t">Metzgerwirt VIEH HELI</span><div class="meta">Au 17, Hallstatt · check-in a partir das 13:30 · saída 02/01 às 11:00</div></div></label>
+      <label class="step"><input type="checkbox"><div><span class="tag free">Carro</span><span class="t">Innsbruck → Metzgerwirt VIEH HELI</span><div class="meta">Au 17, Bad Goisern (lago de Hallstatt). Innsbruck → Bad Goisern ~2h45; estrada pode ter neve: sair cedo.</div></div></label>
+      <label class="step hotel"><input type="checkbox"><div><span class="tag hotel">Check-in</span><span class="t">Metzgerwirt VIEH HELI</span><div class="meta">Au 17, Bad Goisern · check-in a partir das 13:30 (recepção até 20h) · café da manhã incluído · saída 02/01 às 11:00</div></div></label>
     </div>
   </div>
 
@@ -427,8 +429,36 @@
 <main class="wrap" id="tab-hoteis" hidden>
   <h2>Hotéis</h2>
   <p class="muted">Endereço no idioma local, para mostrar ao taxista ou colar no GPS.</p>
-  <div class="tool"><span class="tag hotel">27–31 dez</span> <span class="muted">Munique</span>
-    <h3 style="margin:6px 0 2px">ibis budget München Ost Messe</h3><div style="font-size:18px">Bahnhofstraße 4, 85609 Aschheim-Dornach, Deutschland</div>
+  <div class="tool hcard"><span class="tag hotel">27–31 dez · 4 noites</span> <span class="muted">🇩🇪 Munique</span>
+    <h3 style="margin:6px 0 2px">ibis budget München Ost Messe</h3><div style="font-size:18px">Bahnhofstraße 4, München, Deutschland</div>
+    <div class="hgrid"><div><small>Check-in</small>27/12 a partir das 15:00</div><div><small>Check-out</small>31/12 até 11:00</div><div><small>Quarto</small>Quarto standard com cama de casal + beliche</div><div><small>Refeição</small>Sem café da manhã</div></div>
+    <ul class="hinfo"><li>Toalhas e roupa de cama podem ter custo adicional</li><li>Estacionamento coberto pago · guarda-volumes pago</li><li>Sem valores pendentes no voucher</li><li>Cancelamento grátis até 26/12 às 20:00 (Brasília)</li></ul>
+    <div class="muted"><a href="tel:+4989435493420">📞 +49 89 435493420</a> · <a href="mailto:h5626@accor.com">✉️ h5626@accor.com</a></div><div class="muted">Reserva Decolar <span class="code">299570365900 · hotel QVRDFZJT</span></div>
+    <a class="act" style="display:inline-block;text-decoration:none" href="https://www.google.com/maps/search/?api=1&query=ibis%20budget%20M%C3%BCnchen%20Ost%20Messe" target="_blank" rel="noopener">📍 Mapa</a> <button class="act cp" style="background:#8a86a3" data-a="Bahnhofstraße 4, München, Deutschland">📋 Copiar endereço</button> <a class="act" style="display:inline-block;text-decoration:none;background:var(--flight)" href="docs/hotel-munique-ibis.pdf" target="_blank">📄 Voucher</a></div>
+  <div class="tool hcard"><span class="tag hotel">31 dez–1 jan · Réveillon</span> <span class="muted">🇦🇹 Innsbruck</span>
+    <h3 style="margin:6px 0 2px">Holiday Inn Innsbruck</h3><div style="font-size:18px">Bernhard-Höfel-Straße 16, 6020 Innsbruck, Österreich</div>
+    <div class="hgrid"><div><small>Check-in</small>31/12 a partir das 15:00</div><div><small>Check-out</small>01/01 até 12:00</div><div><small>Quarto</small>Quarto premium acessível · 2 camas de solteiro + sofá-cama</div><div><small>Refeição</small>Sem café da manhã (pago à parte)</div></div>
+    <ul class="hinfo"><li>Recepção 24h · sauna e academia</li><li>Estacionamento pago · guarda-volumes pago</li><li>Pagamento pendente + imposto municipal no hotel</li><li><b>Não permite cancelamento nem alteração</b></li></ul>
+    <div class="muted"><a href="tel:+43512344333">📞 +43 512 344333</a></div><div class="muted">Reserva Decolar <span class="code">629924366100</span></div>
+    <a class="act" style="display:inline-block;text-decoration:none" href="https://www.google.com/maps/search/?api=1&query=Holiday%20Inn%20Innsbruck%20Bernhard-H%C3%B6fel-Stra%C3%9Fe%2016" target="_blank" rel="noopener">📍 Mapa</a> <button class="act cp" style="background:#8a86a3" data-a="Bernhard-Höfel-Straße 16, 6020 Innsbruck, Österreich">📋 Copiar endereço</button> <a class="act" style="display:inline-block;text-decoration:none;background:var(--flight)" href="docs/hotel-innsbruck-holiday-inn.pdf" target="_blank">📄 Voucher</a></div>
+  <div class="tool hcard"><span class="tag hotel">1–2 jan</span> <span class="muted">🇦🇹 Bad Goisern (lago de Hallstatt)</span>
+    <h3 style="margin:6px 0 2px">Metzgerwirt VIEH HELI</h3><div style="font-size:18px">Au 17, 4822 Bad Goisern am Hallstättersee, Österreich</div>
+    <div class="hgrid"><div><small>Check-in</small>01/01 a partir das 13:30</div><div><small>Check-out</small>02/01 até 11:00</div><div><small>Quarto</small>Quarto casal standard (1 cama de casal)</div><div><small>Refeição</small>☕ Café da manhã incluído</div></div>
+    <ul class="hinfo"><li>Recepção só das 7h às 20h: avisar se chegar depois das 20h (reserva cai às 20:00 sem aviso)</li><li>Pedem contato 24h antes da chegada</li><li>Estacionamento grátis · carregador para carro elétrico</li><li>A ~15 min de carro de Hallstatt</li><li>Pagamento pendente + taxa de turismo € 2/pessoa/noite</li><li>Cancelamento grátis até 31/12 às 19:59 (Brasília)</li></ul>
+    <div class="muted"><a href="tel:+4361352141010">📞 +43 6135 2141010</a> · <a href="tel:+436641129718">📞 +43 664 1129718</a></div><div class="muted">Reserva Decolar <span class="code">530305366100</span></div>
+    <a class="act" style="display:inline-block;text-decoration:none" href="https://www.google.com/maps/search/?api=1&query=Metzgerwirt%20Au%2017%20Bad%20Goisern" target="_blank" rel="noopener">📍 Mapa</a> <button class="act cp" style="background:#8a86a3" data-a="Au 17, 4822 Bad Goisern am Hallstättersee, Österreich">📋 Copiar endereço</button> <a class="act" style="display:inline-block;text-decoration:none;background:var(--flight)" href="docs/hotel-bad-goisern-metzgerwirt.pdf" target="_blank">📄 Voucher</a></div>
+  <div class="tool hcard"><span class="tag hotel">3–5 jan · 2 noites</span> <span class="muted">🇩🇪 Berlim</span>
+    <h3 style="margin:6px 0 2px">The Social Hub Berlin</h3><div style="font-size:18px">Alexanderstraße 40, 10179 Berlin, Deutschland</div>
+    <div class="hgrid"><div><small>Check-in</small>03/01 a partir das 15:00 (chegada 06:29: deixar malas)</div><div><small>Check-out</small>05/01 até 12:00</div><div><small>Quarto</small>Standard Queen</div><div><small>Refeição</small>Sem café da manhã</div></div>
+    <ul class="hinfo"><li>Recepção 24h · lanchonete · sala de jogos</li><li>Perto da Alexanderplatz</li><li>Pagamento pendente + imposto municipal no hotel</li><li><b>Não permite cancelamento nem alteração</b></li></ul>
+    <div class="muted"><a href="tel:+493031198339">📞 +49 30 31198339</a> · <a href="mailto:berlin@thesocialhub.co">✉️ berlin@thesocialhub.co</a></div><div class="muted">Reserva Decolar <span class="code">446845366500</span></div>
+    <a class="act" style="display:inline-block;text-decoration:none" href="https://www.google.com/maps/search/?api=1&query=The%20Social%20Hub%20Berlin%20Alexanderstra%C3%9Fe%2040" target="_blank" rel="noopener">📍 Mapa</a> <button class="act cp" style="background:#8a86a3" data-a="Alexanderstraße 40, 10179 Berlin, Deutschland">📋 Copiar endereço</button> <a class="act" style="display:inline-block;text-decoration:none;background:var(--flight)" href="docs/hotel-berlim-social-hub.pdf" target="_blank">📄 Voucher</a></div>
+  <div class="tool hcard"><span class="tag hotel">14–16 jan · 2 noites</span> <span class="muted">🇨🇿 Praga</span>
+    <h3 style="margin:6px 0 2px">Hotel Adler</h3><div style="font-size:18px">V Jirchárích 13, 110 00 Praha 1, Česko</div>
+    <div class="hgrid"><div><small>Check-in</small>14/01 a partir das 15:00 (chegada 07:36: deixar malas)</div><div><small>Check-out</small>16/01 até 11:00</div><div><small>Quarto</small>Quarto clássico · 2 camas de solteiro</div><div><small>Refeição</small>Sem café da manhã (pago à parte)</div></div>
+    <ul class="hinfo"><li>Chegar até 17:00 do dia 14 (senão vira no-show)</li><li>Recepção 24h · estacionamento limitado</li><li>Pagamento pendente + taxa de € 0,60/pessoa/noite</li><li>Cancelamento grátis até 08/01 às 14:00 (Brasília)</li></ul>
+    <div class="muted"><a href="tel:+420730896595">📞 +420 730 896 595</a> · <a href="tel:+420222765710">📞 +420 222 765 710</a></div><div class="muted">Reserva Decolar <span class="code">837347366600</span></div>
+    <a class="act" style="display:inline-block;text-decoration:none" href="https://www.google.com/maps/search/?api=1&query=Hotel%20Adler%20V%20Jirch%C3%A1r%C3%ADch%2013%20Praha" target="_blank" rel="noopener">📍 Mapa</a> <button class="act cp" style="background:#8a86a3" data-a="V Jirchárích 13, 110 00 Praha 1, Česko">📋 Copiar endereço</button> <a class="act" style="display:inline-block;text-decoration:none;background:var(--flight)" href="docs/hotel-praga-adler.pdf" target="_blank">📄 Voucher</a></div>
     <a class="act" style="display:inline-block;text-decoration:none" href="https://www.google.com/maps/search/?api=1&query=ibis%20budget%20M%C3%BCnchen%20Ost%20Messe%20Bahnhofstra%C3%9Fe%204" target="_blank" rel="noopener">📍 Abrir no mapa</a> <button class="act cp" style="background:#8a86a3" data-a="Bahnhofstraße 4, 85609 Aschheim-Dornach, Deutschland">📋 Copiar endereço</button></div>
   <div class="tool"><span class="tag hotel">31 dez–1 jan</span> <span class="muted">Innsbruck</span>
     <h3 style="margin:6px 0 2px">Holiday Inn Innsbruck</h3><div style="font-size:18px">Bernhard-Höfel-Straße 16, 6020 Innsbruck, Österreich</div>
