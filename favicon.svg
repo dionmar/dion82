@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6c4cff"/><stop offset="1" stop-color="#ff5c8a"/></linearGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffe3ee"/></linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#g)"/>
+  <path d="M6 50 L20 34 L28 42 L38 28 L58 50 Z" fill="#fff" opacity=".22"/>
+  <path d="M38 28 L33 35 L36 34 L38 37 L41 33 L43 34 Z" fill="#fff" opacity=".7"/>
+  <path d="M10 44 C 22 30, 38 22, 52 16" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="1 4.5" stroke-linecap="round" opacity=".85"/>
+  <g transform="translate(46 18) rotate(-28)">
+    <path d="M-11 0 L9 -1.6 C12 -1.6 13 -.6 13 0 C13 .6 12 1.6 9 1.6 L-11 0Z" fill="url(#s)"/>
+    <path d="M1 -1 L-4 -9 L-1 -9 L6 -1Z M1 1 L-4 9 L-1 9 L6 1Z M-9 -.5 L-12 -5 L-10 -5 L-6 -.5Z M-9 .5 L-12 5 L-10 5 L-6 .5Z" fill="url(#s)"/>
+  </g>
+  <g fill="#fff"><circle cx="14" cy="14" r="1.6"/><circle cx="24" cy="9" r="1"/><circle cx="54" cy="40" r="1.2"/></g>
+  <text x="32" y="60" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="10" fill="#fff" letter-spacing=".5">26·27</text>
+</svg>
