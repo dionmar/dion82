@@ -83,7 +83,7 @@
     </div>
   </div>
 </header>
-<nav class="tabs"><button data-tab="roteiro" class="on">🗺️ Roteiro</button><button data-tab="moedas">💶 Moedas</button><button data-tab="tradutor">💬 Tradutor</button></nav>
+<nav class="tabs"><button data-tab="roteiro" class="on">🗺️ Roteiro</button><button data-tab="hoteis">🏨 Hotéis</button><button data-tab="moedas">💶 Moedas</button><button data-tab="tradutor">💬 Tradutor</button></nav>
 
 <main class="wrap">
   <div class="stats">
@@ -346,6 +346,24 @@
   <footer>Horários conforme mostrados nos apps; confira o status dos voos antes de cada embarque.</footer>
 </main>
 
+<main class="wrap" id="tab-hoteis" hidden>
+  <h2>Hotéis</h2>
+  <p class="muted">Endereço no idioma local, para mostrar ao taxista ou colar no GPS.</p>
+  <div class="tool"><span class="tag hotel">27–31 dez</span> <span class="muted">Munique</span>
+    <h3 style="margin:6px 0 2px">ibis budget München Ost Messe</h3><div style="font-size:18px">Bahnhofstraße 4, 85609 Aschheim-Dornach, Deutschland</div>
+    <a class="act" style="display:inline-block;text-decoration:none" href="https://www.google.com/maps/search/?api=1&query=ibis%20budget%20M%C3%BCnchen%20Ost%20Messe%20Bahnhofstra%C3%9Fe%204" target="_blank" rel="noopener">📍 Abrir no mapa</a> <button class="act cp" style="background:#8a86a3" data-a="Bahnhofstraße 4, 85609 Aschheim-Dornach, Deutschland">📋 Copiar endereço</button></div>
+  <div class="tool"><span class="tag hotel">31 dez–1 jan</span> <span class="muted">Innsbruck</span>
+    <h3 style="margin:6px 0 2px">Holiday Inn Innsbruck</h3><div style="font-size:18px">Bernhard-Höfel-Straße 16, 6020 Innsbruck, Österreich</div>
+    <a class="act" style="display:inline-block;text-decoration:none" href="https://www.google.com/maps/search/?api=1&query=Holiday%20Inn%20Innsbruck%20Bernhard-H%C3%B6fel-Stra%C3%9Fe%2016" target="_blank" rel="noopener">📍 Abrir no mapa</a> <button class="act cp" style="background:#8a86a3" data-a="Bernhard-Höfel-Straße 16, 6020 Innsbruck, Österreich">📋 Copiar endereço</button></div>
+  <div class="tool"><span class="tag hotel">1–2 jan</span> <span class="muted">Áustria (Au)</span>
+    <h3 style="margin:6px 0 2px">Metzgerwirt VIEH HELI</h3><div style="font-size:18px">Au 17, Österreich (confirmar cidade)</div>
+    <a class="act" style="display:inline-block;text-decoration:none" href="https://www.google.com/maps/search/?api=1&query=Metzgerwirt%20Au%2017%20Austria" target="_blank" rel="noopener">📍 Abrir no mapa</a> <button class="act cp" style="background:#8a86a3" data-a="Au 17, Österreich (confirmar cidade)">📋 Copiar endereço</button></div>
+  <div class="tool"><span class="tag hotel">14–16 jan</span> <span class="muted">Praga</span>
+    <h3 style="margin:6px 0 2px">Hotel Adler</h3><div style="font-size:18px">V Jirchárích 13, 110 00 Praha 1, Česko</div>
+    <a class="act" style="display:inline-block;text-decoration:none" href="https://www.google.com/maps/search/?api=1&query=Hotel%20Adler%20V%20Jirch%C3%A1r%C3%ADch%2013%20Praha" target="_blank" rel="noopener">📍 Abrir no mapa</a> <button class="act cp" style="background:#8a86a3" data-a="V Jirchárích 13, 110 00 Praha 1, Česko">📋 Copiar endereço</button></div>
+  <div class="tool"><span class="tag todo">Sem reserva</span><ul><li>Berlim (3–5 jan)</li><li>Cracóvia (6–8 jan)</li><li>Zakopane (8–10 jan)</li><li>Banská Štiavnica (10–11 jan)</li><li>Budapeste (11–13 jan)</li></ul></div>
+</main>
+
 <main class="wrap" id="tab-moedas" hidden>
   <div class="tool">
     <h2 style="margin-top:0">Conversor de moedas</h2>
@@ -415,7 +433,7 @@
   function showInfo(){info.textContent='1 EUR = '+rates.PLN.toFixed(2)+' PLN · '+rates.HUF.toFixed(0)+' HUF · '+rates.CZK.toFixed(2)+' CZK · '+rates.BRL.toFixed(2)+' BRL — cotações '+src+'.'}
   ins.forEach(function(i){i.oninput=function(){conv(i)}});
   showInfo();
-  fetch('https://api.frankfurter.app/latest?from=EUR&to=PLN,HUF,CZK,BRL').then(function(r){return r.json()}).then(function(j){
+  fetch('https://api.frankfurter.dev/v1/latest?base=EUR&symbols=PLN,HUF,CZK,BRL').then(function(r){return r.json()}).then(function(j){
     rates={EUR:1,PLN:j.rates.PLN,HUF:j.rates.HUF,CZK:j.rates.CZK,BRL:j.rates.BRL};src='do BCE de '+j.date;
     localStorage.setItem('fx-rates',JSON.stringify({r:rates,d:j.date}));showInfo();
     var f=[].find.call(ins,function(i){return i.value});if(f)conv(f);
@@ -460,6 +478,9 @@
   t.innerHTML=h;
   t.onclick=function(e){var d=e.target.closest('td.say');if(d)say(d.textContent,d.dataset.l)};
 })();
+</script>
+<script>
+document.querySelectorAll('.cp').forEach(function(b){b.onclick=function(){navigator.clipboard.writeText(b.dataset.a).then(function(){b.textContent='✓ Copiado';setTimeout(function(){b.textContent='📋 Copiar endereço'},1500)})}});
 </script>
 </body>
 </html>
