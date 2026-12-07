@@ -33,22 +33,72 @@ function siteText() {
   return cache.text;
 }
 
+// ===== Lista colaborativa "O que fazer" =====
+const TODO = process.env.TODO_FILE || "/data/todo.json";
+let todos = [];
+try { todos = JSON.parse(fs.readFileSync(TODO, "utf8")); } catch {}
+const saveTodos = () => { try { fs.writeFileSync(TODO + ".tmp", JSON.stringify(todos)); fs.renameSync(TODO + ".tmp", TODO); } catch (e) { console.error("todo save", e.message); } };
+const COUNTRIES = ["de", "at", "pl", "sk", "hu", "cz"];
+const CATS = ["passeio", "restaurante", "lugar", "compras", "outro"];
+const str = (v, n) => (typeof v === "string" ? v.trim().slice(0, n) : "");
+function cleanTodo(b, old = {}) {
+  const t = { ...old };
+  if (b.country !== undefined) t.country = COUNTRIES.includes(b.country) ? b.country : old.country || "de";
+  if (b.cat !== undefined) t.cat = CATS.includes(b.cat) ? b.cat : "outro";
+  for (const [k, n] of [["title", 120], ["city", 60], ["note", 500], ["link", 400], ["by", 40]]) if (b[k] !== undefined) t[k] = str(b[k], n);
+  if (t.link && !/^https?:\/\//.test(t.link)) t.link = "";
+  if (b.done !== undefined) t.done = !!b.done;
+  return t;
+}
+function todoText() {
+  if (!todos.length) return "";
+  return "\n\n### ABA oque (lista colaborativa O QUE FAZER, ${BASE}/#oque)\n" + todos.map(t =>
+    `- [${t.country}] ${t.cat}: ${t.title}${t.city ? " (" + t.city + ")" : ""}${t.note ? " — " + t.note : ""}${t.link ? " " + t.link : ""}${t.done ? " [feito]" : ""}`).join("\n");
+}
+
 const SYSTEM_RULES = `Você é o assistente de viagem da Eurotrip 2026/27 (dois viajantes brasileiros).
 Responda sempre em português do Brasil, de forma curta e direta (é lido no celular e às vezes em voz alta).
 Use o ROTEIRO abaixo como fonte principal: horários, endereços, reservas, códigos, trens, carros, hotéis, passeios.
 Quando a resposta vier de uma aba ou de um arquivo, inclua o link em markdown, por exemplo [Hotéis](${BASE}/#hoteis) ou [Bilhete](${BASE}/docs/trem-berlim-katowice.pdf).
-Abas: roteiro, hoteis, carros, trens, passeios, moedas, tradutor, chat (link ${BASE}/#nome).
+Abas: roteiro, oque (lista "O que fazer" por país, editável por todos), hoteis, carros, trens, passeios, moedas, tradutor, chat (link ${BASE}/#nome).
 Se algo não estiver no roteiro, diga isso claramente e então dê uma dica geral útil, sem inventar reservas, horários ou códigos.
 Para perguntas fora da viagem (clima geral, cultura, comida, idioma), pode responder com conhecimento geral.`;
 
 const hits = new Map();
-function limited(ip) {
+function limited(ip, max = 60) {
   const now = Date.now(), arr = (hits.get(ip) || []).filter(t => now - t < 3600e3);
   arr.push(now); hits.set(ip, arr);
-  return arr.length > 60;
+  return arr.length > max;
+}
+
+async function readJson(req) {
+  let body = "";
+  for await (const c of req) { body += c; if (body.length > 20e3) throw new Error("big"); }
+  return JSON.parse(body || "{}");
 }
 
 http.createServer(async (req, res) => {
+  const ipOf = () => req.headers["x-forwarded-for"]?.split(",")[0] || req.socket.remoteAddress;
+  const m = req.url.match(/^\/api\/todo(?:\/([a-z0-9]+))?$/);
+  if (m) {
+    const json = (code, o) => { res.writeHead(code, { "content-type": "application/json", "cache-control": "no-store" }); res.end(JSON.stringify(o)); };
+    if (req.method === "GET") return json(200, todos);
+    if (limited("w:" + ipOf(), 300)) return json(429, { error: "muitas alterações" });
+    let b; try { b = await readJson(req); } catch { return json(400, { error: "json" }); }
+    const id = m[1];
+    if (req.method === "POST" && !id) {
+      const t = cleanTodo({ country: "de", cat: "outro", ...b });
+      if (!t.title) return json(400, { error: "título obrigatório" });
+      if (todos.length >= 2000) return json(400, { error: "lista cheia" });
+      t.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); t.ts = Date.now();
+      todos.push(t); saveTodos(); return json(200, t);
+    }
+    const i = todos.findIndex(t => t.id === id);
+    if (i < 0) return json(404, { error: "não encontrado" });
+    if (req.method === "PUT") { todos[i] = cleanTodo(b, todos[i]); if (!todos[i].title) return json(400, { error: "título" }); saveTodos(); return json(200, todos[i]); }
+    if (req.method === "DELETE") { todos.splice(i, 1); saveTodos(); return json(200, { ok: true }); }
+    return json(405, {});
+  }
   if (req.url === "/api/health") {
     res.writeHead(200, { "content-type": "application/json" });
     return res.end(JSON.stringify({ ai: hasKey }));
@@ -77,7 +127,7 @@ http.createServer(async (req, res) => {
       fallbacks: "default",
       output_config: { effort: "low" },
       system: [
-        { type: "text", text: SYSTEM_RULES + "\n\n===== ROTEIRO (conteúdo do site) =====\n" + siteText(), cache_control: { type: "ephemeral" } },
+        { type: "text", text: SYSTEM_RULES + "\n\n===== ROTEIRO (conteúdo do site) =====\n" + siteText() + todoText(), cache_control: { type: "ephemeral" } },
         { type: "text", text: `Agora (horário de Brasília): ${now}.` },
       ],
       messages: msgs,

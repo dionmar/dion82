@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<meta name="robots" content="noindex,nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eurotrip 2026/27 — Roteiro passo a passo</title>
@@ -152,9 +153,12 @@
   .msg.typing::after{content:"●●●";letter-spacing:2px;opacity:.5;animation:blink 1s infinite alternate}
   .chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.chips button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 10px;cursor:pointer}
   .chatin{display:flex;gap:6px;align-items:center}.chatin input{flex:1}.chatin .act{margin:0!important}
+  .ctry{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.ctry button{font:inherit;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:999px;padding:7px 12px;cursor:pointer;white-space:nowrap}.ctry button.on{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;border-color:transparent}
+  .todof{display:grid;gap:8px;grid-template-columns:1fr 1fr}.todof .full{grid-column:1/-1}.todof input,.todof select,.todof textarea{font:inherit;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:inherit;width:100%;box-sizing:border-box}
+  .todoi{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.todoi:first-child{border-top:0}.todoi.done .tt{text-decoration:line-through;opacity:.55}.todoi .tt{font-weight:600}.todoi .bx{display:flex;gap:4px;margin-left:auto}.todoi .bx button{border:0;background:none;font-size:17px;cursor:pointer;padding:2px 4px}
+  .todocat{font-size:12px;opacity:.75;margin:14px 0 2px;text-transform:uppercase;letter-spacing:.05em}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<meta name="robots" content="noindex,nofollow">
 </head>
 <body>
 <header>
@@ -170,7 +174,7 @@
     </div>
   </div>
 </header>
-<nav class="tabs"><button data-tab="roteiro" class="on">🗺️ Roteiro</button><button data-tab="chat">🤖 Chat</button><button data-tab="hoteis">🏨 Hotéis</button><button data-tab="carros">🚗 Carros</button><button data-tab="trens">🚆 Trens</button><button data-tab="passeios">🎟️ Passeios</button><button data-tab="moedas">💶 Moedas</button><button data-tab="tradutor">💬 Tradutor</button></nav>
+<nav class="tabs"><button data-tab="roteiro" class="on">🗺️ Roteiro</button><button data-tab="oque">📌 O que fazer</button><button data-tab="chat">🤖 Chat</button><button data-tab="hoteis">🏨 Hotéis</button><button data-tab="carros">🚗 Carros</button><button data-tab="trens">🚆 Trens</button><button data-tab="passeios">🎟️ Passeios</button><button data-tab="moedas">💶 Moedas</button><button data-tab="tradutor">💬 Tradutor</button></nav>
 
 <main class="wrap">
 <div class="clocks"><div class="clk" data-tz="America/Sao_Paulo" data-ll="-23.55,-46.63"><div class="c">🇧🇷 Brasil · São Paulo</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Berlin" data-ll="52.52,13.41"><div class="c">🇩🇪 Alemanha · Berlim</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Vienna" data-ll="47.56,13.65"><div class="c">🇦🇹 Áustria · Hallstatt</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Warsaw" data-ll="50.06,19.94"><div class="c">🇵🇱 Polônia · Cracóvia</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Bratislava" data-ll="48.45,18.91"><div class="c">🇸🇰 Eslováquia · B. Štiavnica</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Budapest" data-ll="47.5,19.04"><div class="c">🇭🇺 Hungria · Budapeste</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Prague" data-ll="50.08,14.44"><div class="c">🇨🇿 Tchéquia · Praga</div><div class="h">--:--</div><div class="tp">…</div></div></div>
@@ -472,13 +476,13 @@
 </main>
 
 <main class="wrap" id="tab-carros" hidden>
-  <h2>Aluguel de carros</h2><p class="muted">Bilhetes e vouchers originais: botões abaixo .</p>
+  <h2>Aluguel de carros</h2><p class="muted">Bilhetes e vouchers originais: botões abaixo (só nesta versão local).</p>
   <div class="tool"><span class="tag hotel">27 dez → 2 jan</span><h3 style="margin:6px 0 4px">Alamo · Opel Corsa (automático) ou similar</h3><div><b>Retirada:</b> Aeroporto de Frankfurt (FRA), Terminal 1 · 27/12 às 16:30</div><div><b>Devolução:</b> München Hbf, Bahnhofsplatz 5 · 02/01 às 16:30</div><div>Tolerância de 29 min; não dá para retirar antes. Levar CNH, passaporte e cartão de crédito físico.</div><div>Devolver com o mesmo nível de combustível.</div><div class="muted" style="margin-top:6px">Rentcars <span class="code">9ELHDE7</span> · voucher <span class="code">1397503276COUNT</span> · pago € 266,61</div><a class="act" style="display:inline-block;text-decoration:none" href="docs/carro-alamo-alemanha.pdf" target="_blank">📄 Abrir bilhete/voucher</a></div>
   <div class="tool"><span class="tag hotel">6 → 13 jan</span><h3 style="margin:6px 0 4px">Carwiz · Toyota Corolla SW híbrido ou similar</h3><div><b>Retirada:</b> Aeroporto de Katowice (KTW) · 06/01 às 06:00 (tolerância até 06:29)</div><div><b>Devolução:</b> Aeroporto de Katowice (KTW) · 13/01 até 19:30</div><div>Caução a partir de € 1.200 no cartão de crédito · PID obrigatória na Polônia.</div><div>Pedir permissão para Eslováquia e Hungria e pneus de inverno.</div><div>Telefone Carwiz: <a href="tel:+48666011100">+48 666 011 100</a></div><div class="muted" style="margin-top:6px">Rentcars <span class="code">Q55GN3G</span> · voucher <span class="code">26-KTW01-1476_20</span> · pago € 89,86</div><a class="act" style="display:inline-block;text-decoration:none" href="docs/carro-carwiz-polonia.pdf" target="_blank">📄 Abrir bilhete/voucher</a></div>
 </main>
 
 <main class="wrap" id="tab-trens" hidden>
-  <h2>Trens</h2><p class="muted">Bilhetes e vouchers originais: botões abaixo .</p>
+  <h2>Trens</h2><p class="muted">Bilhetes e vouchers originais: botões abaixo (só nesta versão local).</p>
   <div class="tool"><span class="tag train">2 → 3 jan · noturno</span><h3 style="margin:6px 0 4px">ICE 906 · München Hbf → Berlin Hbf</h3><div><b>Sai</b> 02/01 às 23:12 · plataforma 17</div><div><b>Chega</b> 03/01 às 06:29 · plataforma 5</div><div>2 pessoas · 2ª classe · sem lugar marcado (sentar onde houver vaga)</div><div>Bilhete só vale neste trem; não pode cancelar. Mostrar passaporte com o bilhete.</div><div class="muted" style="margin-top:6px">Pedido DB <span class="code">232656656967</span> · ticket <span class="code">0KLT9FDC</span> · € 99,98</div><a class="act" style="display:inline-block;text-decoration:none" href="docs/trem-munique-berlim.pdf" target="_blank">📄 Abrir bilhete/voucher</a></div>
   <div class="tool"><span class="tag train">5 → 6 jan · noturno</span><h3 style="margin:6px 0 4px">EC 431 · Berlin Hbf → Katowice</h3><div><b>Sai</b> 05/01 às 22:11 · plataforma 11</div><div><b>Chega</b> 06/01 às 05:07</div><div><b>Vagão 16 · lugares 62 e 68</b> (janela + meio, vagão aberto)</div><div>Via Frankfurt (Oder), Poznań, Wrocław. Não pode cancelar. Mostrar passaporte.</div><div class="muted" style="margin-top:6px">Pedido DB <span class="code">816873075870</span> · ticket <span class="code">FAN30E3K</span> · reserva <span class="code">512588521495</span> · € 79,98</div><a class="act" style="display:inline-block;text-decoration:none" href="docs/trem-berlim-katowice.pdf" target="_blank">📄 Abrir bilhete/voucher</a></div>
   <div class="tool"><span class="tag train">13 → 14 jan · noturno</span><h3 style="margin:6px 0 4px">EN 417 · Katowice → Praha hl.n.</h3><div><b>Sai</b> 13/01 às 21:59</div><div><b>Chega</b> 14/01 às 07:36</div><div><b>Vagão 344 · lugares 65 e 66</b> (assentos, não leito)</div><div>Via Bohumín, Přerov, Pardubice. Cancelável até 24:00 do dia 12/01 (taxa € 3/pessoa).</div><div class="muted" style="margin-top:6px">České dráhy · transação <span class="code">E4UX96</span> · doc. <span class="code">53-3712-698</span> · 1.246 Kč (€ 50)</div><a class="act" style="display:inline-block;text-decoration:none" href="docs/trem-katowice-praga.pdf" target="_blank">📄 Abrir bilhete/voucher</a></div>
@@ -499,6 +503,24 @@
     <li><b>Banhos Széchenyi</b> · Budapeste · 12/01 (opcional)</li>
     <li><b>Mina de Sal de Wieliczka</b> · 08/01 (opcional)</li></ul>
     <p class="muted">Quando comprar, me mande o voucher que eu coloco aqui.</p></div>
+</main>
+
+<main class="wrap" id="tab-oque" hidden>
+  <h2>📌 O que fazer</h2>
+  <p class="muted">Lista aberta: qualquer pessoa com o link pode incluir, editar ou excluir dicas de passeios, restaurantes e lugares.</p>
+  <div class="ctry" id="ctry"></div>
+  <div class="tool">
+    <form class="todof" id="todof">
+      <input class="full" id="tdTitle" placeholder="O que fazer? (ex.: Comer pierogi no Przystanek)" maxlength="120" required>
+      <select id="tdCat"><option value="passeio">🎟️ Passeio</option><option value="restaurante">🍽️ Restaurante</option><option value="lugar">📍 Lugar</option><option value="compras">🛍️ Compras</option><option value="outro">✨ Outro</option></select>
+      <input id="tdCity" placeholder="Cidade" maxlength="60">
+      <textarea class="full" id="tdNote" rows="2" placeholder="Observação (horário, preço, dica...)" maxlength="500"></textarea>
+      <input id="tdLink" placeholder="Link (opcional)" maxlength="400" inputmode="url">
+      <input id="tdBy" placeholder="Seu nome (opcional)" maxlength="40">
+      <div class="full"><button class="act" id="tdSave" type="submit">➕ Adicionar</button><button class="act" id="tdCancel" type="button" style="background:#888" hidden>Cancelar</button> <span class="muted" id="tdMsg"></span></div>
+    </form>
+  </div>
+  <div class="tool" id="tdList"><p class="muted">Carregando…</p></div>
 </main>
 
 <main class="wrap" id="tab-chat" hidden>
@@ -574,6 +596,40 @@
   }
   tabs.forEach(function(b){b.onclick=function(){history.replaceState(null,'','#'+b.dataset.tab);show(b.dataset.tab);scrollTo(0,0)}});
   show(location.hash.slice(1)||'roteiro');
+
+
+  // ---- o que fazer (lista colaborativa) ----
+  (function(){
+    var C=[['de','🇩🇪 Alemanha'],['at','🇦🇹 Áustria'],['pl','🇵🇱 Polônia'],['sk','🇸🇰 Eslováquia'],['hu','🇭🇺 Hungria'],['cz','🇨🇿 Tchéquia']];
+    var CAT={passeio:'🎟️ Passeios',restaurante:'🍽️ Restaurantes',lugar:'📍 Lugares',compras:'🛍️ Compras',outro:'✨ Outros'};
+    var cur=localStorage.getItem('todo-ctry')||'de', items=[], editing=null;
+    var $=function(id){return document.getElementById(id)};
+    var bar=$('ctry'), list=$('tdList'), msg=$('tdMsg');
+    function esc(t){return String(t||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    function drawBar(){bar.innerHTML=C.map(function(c){var n=items.filter(function(i){return i.country===c[0]}).length;return '<button data-c="'+c[0]+'" class="'+(c[0]===cur?'on':'')+'">'+c[1]+(n?' · '+n:'')+'</button>'}).join('');
+      bar.querySelectorAll('button').forEach(function(b){b.onclick=function(){cur=b.dataset.c;localStorage.setItem('todo-ctry',cur);draw()}})}
+    function draw(){drawBar();
+      var mine=items.filter(function(i){return i.country===cur});
+      if(!mine.length){list.innerHTML='<p class="muted">Nada ainda neste país. Adicione a primeira dica acima! ✨</p>';return}
+      var h='';Object.keys(CAT).forEach(function(k){var g=mine.filter(function(i){return i.cat===k});if(!g.length)return;
+        h+='<div class="todocat">'+CAT[k]+'</div>'+g.map(function(i){return '<div class="todoi'+(i.done?' done':'')+'"><input type="checkbox" data-a="done" data-id="'+i.id+'"'+(i.done?' checked':'')+'><div><div class="tt">'+esc(i.title)+(i.city?' <span class="muted" style="font-weight:400">· '+esc(i.city)+'</span>':'')+'</div>'+(i.note?'<div class="muted">'+esc(i.note)+'</div>':'')+(i.link?'<a href="'+esc(i.link)+'" target="_blank" rel="noopener nofollow">🔗 abrir link</a> ':'')+(i.by?'<span class="muted" style="font-size:12px">por '+esc(i.by)+'</span>':'')+'</div><div class="bx"><a title="Mapa" style="font-size:17px;text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(i.title+' '+(i.city||''))+'">📍</a><button data-a="edit" data-id="'+i.id+'" title="Editar">✏️</button><button data-a="del" data-id="'+i.id+'" title="Excluir">🗑️</button></div></div>'}).join('')});
+      list.innerHTML=h}
+    function api(method,path,body){return fetch('/api/todo'+(path||''),{method:method,headers:{'content-type':'application/json'},body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||r.status);return j})})}
+    function load(){api('GET').then(function(j){items=j;localStorage.setItem('todo-cache',JSON.stringify(j));draw()}).catch(function(){try{items=JSON.parse(localStorage.getItem('todo-cache'))||[]}catch(e){}draw();list.insertAdjacentHTML('afterbegin','<p class="muted">⚠️ Sem conexão: mostrando a última versão salva.</p>')})}
+    function reset(){editing=null;$('todof').reset();$('tdSave').textContent='➕ Adicionar';$('tdCancel').hidden=true;$('tdBy').value=localStorage.getItem('todo-by')||''}
+    $('todof').onsubmit=function(e){e.preventDefault();
+      var b={country:cur,cat:$('tdCat').value,title:$('tdTitle').value,city:$('tdCity').value,note:$('tdNote').value,link:$('tdLink').value,by:$('tdBy').value};
+      if(b.link&&!/^https?:\/\//.test(b.link))b.link='https://'+b.link;
+      localStorage.setItem('todo-by',b.by);msg.textContent='Salvando…';
+      (editing?api('PUT','/'+editing,b):api('POST','',b)).then(function(){msg.textContent='✅ Salvo';reset();load()}).catch(function(er){msg.textContent='❌ '+er.message})};
+    $('tdCancel').onclick=reset;
+    list.onclick=function(e){var t=e.target.closest('[data-a]');if(!t)return;var id=t.dataset.id,it=items.find(function(i){return i.id===id});if(!it)return;
+      if(t.dataset.a==='done'){api('PUT','/'+id,{done:t.checked}).then(load)}
+      else if(t.dataset.a==='del'){if(confirm('Excluir "'+it.title+'"?'))api('DELETE','/'+id).then(load)}
+      else{editing=id;$('tdTitle').value=it.title;$('tdCat').value=it.cat;$('tdCity').value=it.city||'';$('tdNote').value=it.note||'';$('tdLink').value=it.link||'';$('tdBy').value=it.by||'';$('tdSave').textContent='💾 Salvar alteração';$('tdCancel').hidden=false;$('todof').scrollIntoView({behavior:'smooth',block:'center'});$('tdTitle').focus()}};
+    reset();load();
+    document.querySelector('.tabs button[data-tab="oque"]').addEventListener('click',load);
+  })();
 
   // ---- moedas ----
   var rates={EUR:1,PLN:4.25,HUF:395,CZK:25,BRL:6.3}, src='aproximadas (offline)';
