@@ -144,6 +144,14 @@
   @keyframes pan{to{transform:translateX(calc(100vw - 1000px))}}
   .hgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}.hgrid div{background:rgba(108,76,255,.07);border-radius:10px;padding:8px 10px;font-size:14px}.hgrid small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
   .hinfo{margin:6px 0 8px;padding-left:18px;font-size:14px}.hinfo li{margin:3px 0}
+  .chatlog{max-height:55vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin:10px 0;padding:4px}
+  .msg{padding:10px 14px;border-radius:16px;max-width:85%;white-space:pre-wrap;line-height:1.45;animation:pop .25s}
+  .msg.u{align-self:flex-end;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-bottom-right-radius:4px}
+  .msg.a{align-self:flex-start;background:rgba(108,76,255,.08);border-bottom-left-radius:4px}
+  .msg.a a{color:var(--acc);font-weight:600}
+  .msg.typing::after{content:"●●●";letter-spacing:2px;opacity:.5;animation:blink 1s infinite alternate}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.chips button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 10px;cursor:pointer}
+  .chatin{display:flex;gap:6px;align-items:center}.chatin input{flex:1}.chatin .act{margin:0!important}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <meta name="robots" content="noindex,nofollow">
@@ -162,7 +170,7 @@
     </div>
   </div>
 </header>
-<nav class="tabs"><button data-tab="roteiro" class="on">🗺️ Roteiro</button><button data-tab="hoteis">🏨 Hotéis</button><button data-tab="carros">🚗 Carros</button><button data-tab="trens">🚆 Trens</button><button data-tab="passeios">🎟️ Passeios</button><button data-tab="moedas">💶 Moedas</button><button data-tab="tradutor">💬 Tradutor</button></nav>
+<nav class="tabs"><button data-tab="roteiro" class="on">🗺️ Roteiro</button><button data-tab="chat">🤖 Chat</button><button data-tab="hoteis">🏨 Hotéis</button><button data-tab="carros">🚗 Carros</button><button data-tab="trens">🚆 Trens</button><button data-tab="passeios">🎟️ Passeios</button><button data-tab="moedas">💶 Moedas</button><button data-tab="tradutor">💬 Tradutor</button></nav>
 
 <main class="wrap">
 <div class="clocks"><div class="clk" data-tz="America/Sao_Paulo" data-ll="-23.55,-46.63"><div class="c">🇧🇷 Brasil · São Paulo</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Berlin" data-ll="52.52,13.41"><div class="c">🇩🇪 Alemanha · Berlim</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Vienna" data-ll="47.56,13.65"><div class="c">🇦🇹 Áustria · Hallstatt</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Warsaw" data-ll="50.06,19.94"><div class="c">🇵🇱 Polônia · Cracóvia</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Bratislava" data-ll="48.45,18.91"><div class="c">🇸🇰 Eslováquia · B. Štiavnica</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Budapest" data-ll="47.5,19.04"><div class="c">🇭🇺 Hungria · Budapeste</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Prague" data-ll="50.08,14.44"><div class="c">🇨🇿 Tchéquia · Praga</div><div class="h">--:--</div><div class="tp">…</div></div></div>
@@ -493,6 +501,17 @@
     <p class="muted">Quando comprar, me mande o voucher que eu coloco aqui.</p></div>
 </main>
 
+<main class="wrap" id="tab-chat" hidden>
+  <div class="tool chatbox">
+    <h2 style="margin-top:0">🤖 Pergunte sobre a viagem</h2>
+    <p class="muted" id="chatMode">Escreva ou toque no microfone e fale.</p>
+    <div id="chatLog" class="chatlog"></div>
+    <div class="chips" id="chips"></div>
+    <div class="chatin"><button class="act mic" id="chatMic" title="Falar">🎤</button><input id="chatQ" placeholder="Ex.: que horas sai o trem para Katowice?"><button class="act" id="chatSend">➤</button></div>
+    <label class="muted"><input type="checkbox" id="chatTts" checked style="width:auto"> 🔊 Ler respostas em voz alta</label>
+  </div>
+</main>
+
 <main class="wrap" id="tab-moedas" hidden>
   <div class="tool">
     <h2 style="margin-top:0">Conversor de moedas</h2>
@@ -685,6 +704,44 @@ document.querySelectorAll('.cp').forEach(function(b){b.onclick=function(){naviga
   // reanimar ao trocar de aba
   document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){var m=document.getElementById('tab-'+b.dataset.tab)||document.querySelector('main.wrap:not([id])');m.style.animation='none';m.offsetHeight;m.style.animation='';m.querySelectorAll('.reveal').forEach(function(x){x.classList.add('in')})})});
   addEventListener('hashchange',function(){var b=document.querySelector('.tabs button[data-tab="'+location.hash.slice(1)+'"]');if(b)b.click()});
+})();
+</script>
+<script>
+(function(){
+  var log=document.getElementById('chatLog'),q=document.getElementById('chatQ'),mode=document.getElementById('chatMode'),tts=document.getElementById('chatTts');
+  var hist=[],ai=false;
+  fetch('/api/health').then(function(r){return r.json()}).then(function(j){ai=j.ai;mode.textContent=ai?'IA conectada: pergunte qualquer coisa da viagem, por texto ou voz.':'Modo offline: busca nas informações do roteiro.'}).catch(function(){mode.textContent='Modo offline: busca nas informações do roteiro.'});
+  function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+  function md(s){return esc(s).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|#[a-z]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')}
+  function add(cls,html){var d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+  function speak(t){if(!tts.checked||!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/[*#]/g,''));u.lang='pt-BR';speechSynthesis.speak(u)}
+  // busca local (sem IA)
+  function local(text){
+    var w=text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').split(/\W+/).filter(function(x){return x.length>3});
+    var items=[];document.querySelectorAll('.step, .tool.hcard, #tab-carros .tool, #tab-trens .tool').forEach(function(el){
+      var t=el.innerText.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''),s=0;w.forEach(function(x){if(t.indexOf(x)>=0)s++});
+      if(s){var m=el.closest('main'),tab=m&&m.id?m.id.replace('tab-',''):'roteiro';var day=el.closest('.day');var dt=day?day.querySelector('.date').innerText.replace(/\n/g,' ')+': ':'';items.push({s:s,t:dt+el.innerText.replace(/\s+/g,' ').slice(0,260),tab:tab,a:[].map.call(el.querySelectorAll('a[href]'),function(a){return '['+a.innerText.trim()+']('+a.href+')'}).join(' ')})}});
+    items.sort(function(a,b){return b.s-a.s});
+    if(!items.length)return 'Não encontrei isso no roteiro. Tente outras palavras (ex.: "trem Berlim", "hotel Praga", "carro Katowice").';
+    return items.slice(0,3).map(function(i){return '• '+i.t+' ['+i.tab+'](#'+i.tab+') '+i.a}).join('\n\n');
+  }
+  function ask(text){
+    text=text.trim();if(!text)return;q.value='';add('u',esc(text));hist.push({role:'user',content:text});
+    var b=add('a typing','');
+    if(!ai){var r=local(text);b.classList.remove('typing');b.innerHTML=md(r);hist.push({role:'assistant',content:r});speak(r.split('\n')[0]);return}
+    var acc='';
+    fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:hist})}).then(function(res){
+      if(!res.ok)throw res.status;var rd=res.body.getReader(),dec=new TextDecoder(),buf='';
+      return (function pump(){return rd.read().then(function(x){if(x.done)return;buf+=dec.decode(x.value,{stream:true});var parts=buf.split('\n\n');buf=parts.pop();
+        parts.forEach(function(p){if(p.indexOf('data: ')!==0)return;var o=JSON.parse(p.slice(6));if(o.t){acc+=o.t;b.classList.remove('typing');b.innerHTML=md(acc);log.scrollTop=log.scrollHeight}if(o.error){acc+=o.error;b.innerHTML=md(acc)}});return pump()})})();
+    }).then(function(){hist.push({role:'assistant',content:acc});speak(acc)}).catch(function(){var r=local(text);b.classList.remove('typing');b.innerHTML=md('(sem IA agora, resultado da busca)\n\n'+r);hist.push({role:'assistant',content:r})});
+  }
+  document.getElementById('chatSend').onclick=function(){ask(q.value)};
+  q.addEventListener('keydown',function(e){if(e.key==='Enter')ask(q.value)});
+  ['Qual o próximo passo de hoje?','Que horas sai o trem para Katowice?','Endereço do hotel em Praga','Onde devolvo o carro na Polônia?','Que horas é Auschwitz?'].forEach(function(t){var c=document.createElement('button');c.textContent=t;c.onclick=function(){ask(t)};document.getElementById('chips').appendChild(c)});
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=document.getElementById('chatMic');
+  mic.onclick=function(){if(!SR){mode.textContent='Seu navegador não suporta voz. Use Chrome (Android) ou Safari (iPhone).';return}
+    var r=new SR();r.lang='pt-BR';mic.classList.add('rec');r.onresult=function(e){ask(e.results[0][0].transcript)};r.onerror=function(e){if(e.error==='not-allowed')mode.textContent='Permita o microfone nas configurações do navegador.'};r.onend=function(){mic.classList.remove('rec')};r.start()};
 })();
 </script>
 </body>

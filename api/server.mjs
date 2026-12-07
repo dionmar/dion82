@@ -1,0 +1,90 @@
+// Chat da viagem: responde perguntas usando o conteúdo do site (index.html) como base.
+import http from "node:http";
+import fs from "node:fs";
+import Anthropic from "@anthropic-ai/sdk";
+
+const SITE = process.env.SITE_HTML || "/site/index.html";
+const DOCS = process.env.SITE_DOCS || "/site/docs";
+const BASE = "https://dion82.com";
+const hasKey = !!process.env.ANTHROPIC_API_KEY;
+const client = hasKey ? new Anthropic() : null;
+
+let cache = { mtime: 0, text: "" };
+function siteText() {
+  const st = fs.statSync(SITE);
+  if (st.mtimeMs === cache.mtime) return cache.text;
+  let h = fs.readFileSync(SITE, "utf8");
+  h = h.replace(/<(script|style|svg)[\s\S]*?<\/\1>/gi, " ");
+  h = h.replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (_, u, t) => {
+    const url = u.startsWith("http") ? u : `${BASE}/${u.replace(/^\//, "")}`;
+    return ` [${t.replace(/<[^>]+>/g, "").trim()}](${url}) `;
+  });
+  h = h.replace(/<main class="wrap" id="tab-([a-z]+)"/g, "\n\n### ABA $1 ($BASE/#$1)\n<x");
+  h = h.replace(/\$BASE/g, BASE);
+  h = h.replace(/<(h2|h3)[^>]*>/gi, "\n## ").replace(/<(div class="day"|label|li|tr|p)[^>]*>/gi, "\n");
+  h = h.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n");
+  let docs = "";
+  try { docs = fs.readdirSync(DOCS).filter(f => f.endsWith(".pdf")).map(f => `- ${BASE}/docs/${f}`).join("\n"); } catch {}
+  cache = { mtime: st.mtimeMs, text: h.trim() + "\n\n### ARQUIVOS (PDFs)\n" + docs };
+  return cache.text;
+}
+
+const SYSTEM_RULES = `Você é o assistente de viagem da Eurotrip 2026/27 (dois viajantes brasileiros).
+Responda sempre em português do Brasil, de forma curta e direta (é lido no celular e às vezes em voz alta).
+Use o ROTEIRO abaixo como fonte principal: horários, endereços, reservas, códigos, trens, carros, hotéis, passeios.
+Quando a resposta vier de uma aba ou de um arquivo, inclua o link em markdown, por exemplo [Hotéis](${BASE}/#hoteis) ou [Bilhete](${BASE}/docs/trem-berlim-katowice.pdf).
+Abas: roteiro, hoteis, carros, trens, passeios, moedas, tradutor, chat (link ${BASE}/#nome).
+Se algo não estiver no roteiro, diga isso claramente e então dê uma dica geral útil, sem inventar reservas, horários ou códigos.
+Para perguntas fora da viagem (clima geral, cultura, comida, idioma), pode responder com conhecimento geral.`;
+
+const hits = new Map();
+function limited(ip) {
+  const now = Date.now(), arr = (hits.get(ip) || []).filter(t => now - t < 3600e3);
+  arr.push(now); hits.set(ip, arr);
+  return arr.length > 60;
+}
+
+http.createServer(async (req, res) => {
+  if (req.url === "/api/health") {
+    res.writeHead(200, { "content-type": "application/json" });
+    return res.end(JSON.stringify({ ai: hasKey }));
+  }
+  if (req.url !== "/api/chat" || req.method !== "POST") { res.writeHead(404); return res.end(); }
+  const ip = req.headers["x-forwarded-for"]?.split(",")[0] || req.socket.remoteAddress;
+  if (limited(ip)) { res.writeHead(429); return res.end("Muitas perguntas nesta hora, tente mais tarde."); }
+  if (!hasKey) { res.writeHead(503); return res.end("IA não configurada"); }
+  let body = "";
+  for await (const c of req) { body += c; if (body.length > 100e3) { res.writeHead(413); return res.end(); } }
+  let msgs;
+  try { msgs = JSON.parse(body).messages; } catch { res.writeHead(400); return res.end(); }
+  msgs = (Array.isArray(msgs) ? msgs : []).slice(-20)
+    .filter(m => (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.trim())
+    .map(m => ({ role: m.role, content: m.content.slice(0, 4000) }));
+  if (!msgs.length || msgs[msgs.length - 1].role !== "user") { res.writeHead(400); return res.end(); }
+
+  res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-cache", "x-accel-buffering": "no" });
+  const send = o => res.write(`data: ${JSON.stringify(o)}\n\n`);
+  const now = new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" });
+  try {
+    const stream = client.beta.messages.stream({
+      model: "claude-opus-5-5",
+      max_tokens: 4000,
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default",
+      output_config: { effort: "low" },
+      system: [
+        { type: "text", text: SYSTEM_RULES + "\n\n===== ROTEIRO (conteúdo do site) =====\n" + siteText(), cache_control: { type: "ephemeral" } },
+        { type: "text", text: `Agora (horário de Brasília): ${now}.` },
+      ],
+      messages: msgs,
+    });
+    stream.on("text", t => send({ t }));
+    const final = await stream.finalMessage();
+    if (final.stop_reason === "refusal") send({ t: "\n\nNão consigo responder isso." });
+    send({ done: true });
+  } catch (e) {
+    console.error(e?.status, e?.message);
+    send({ error: "Falha ao consultar a IA. Tente de novo." });
+  }
+  res.end();
+}).listen(3000, () => console.log("chat on 3000, ai:", hasKey));
