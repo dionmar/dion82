@@ -60,7 +60,7 @@ const SYSTEM_RULES = `Você é o assistente de viagem da Eurotrip 2026/27 (dois 
 Responda sempre em português do Brasil, de forma curta e direta (é lido no celular e às vezes em voz alta).
 Use o ROTEIRO abaixo como fonte principal: horários, endereços, reservas, códigos, trens, carros, hotéis, passeios.
 Quando a resposta vier de uma aba ou de um arquivo, inclua o link em markdown, por exemplo [Hotéis](${BASE}/#hoteis) ou [Bilhete](${BASE}/docs/trem-berlim-katowice.pdf).
-Abas: roteiro, oque (lista "O que fazer" por país, editável por todos), hoteis, carros, trens, passeios, moedas, tradutor, chat (link ${BASE}/#nome).
+Abas: roteiro, mapa, kit (checklist de mala, vinhetas, emergência, frases, quiz), diario, oque (lista "O que fazer" por país, editável por todos), hoteis, carros, trens, passeios, moedas, tradutor, chat (link ${BASE}/#nome).
 Se algo não estiver no roteiro, diga isso claramente e então dê uma dica geral útil, sem inventar reservas, horários ou códigos.
 Para perguntas fora da viagem (clima geral, cultura, comida, idioma), pode responder com conhecimento geral.`;
 
@@ -71,14 +71,65 @@ function limited(ip, max = 60) {
   return arr.length > max;
 }
 
-async function readJson(req) {
+// ===== Diário de viagem (texto + foto) =====
+const DIARY = process.env.DIARY_FILE || "/data/diary.json";
+const IMGDIR = process.env.DIARY_IMG || "/data/diary";
+try { fs.mkdirSync(IMGDIR, { recursive: true }); } catch {}
+let diary = [];
+try { diary = JSON.parse(fs.readFileSync(DIARY, "utf8")); } catch {}
+const saveDiary = () => { try { fs.writeFileSync(DIARY + ".tmp", JSON.stringify(diary)); fs.renameSync(DIARY + ".tmp", DIARY); } catch (e) { console.error("diary save", e.message); } };
+function diaryText() {
+  if (!diary.length) return "";
+  return "\n\n### ABA diario (diário de viagem, ${BASE}/#diario)\n" + diary.map(d => `- ${d.day}${d.place ? " · " + d.place : ""}: ${d.text}${d.by ? " (" + d.by + ")" : ""}`).join("\n");
+}
+function saveImg(id, dataUrl) {
+  const m = /^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$/.exec(dataUrl || "");
+  if (!m) return "";
+  const buf = Buffer.from(m[2], "base64");
+  if (buf.length > 1.5e6) return "";
+  const f = `${id}.${m[1] === "jpeg" ? "jpg" : m[1]}`;
+  fs.writeFileSync(`${IMGDIR}/${f}`, buf); return f;
+}
+
+async function readJson(req, max = 20e3) {
   let body = "";
-  for await (const c of req) { body += c; if (body.length > 20e3) throw new Error("big"); }
+  for await (const c of req) { body += c; if (body.length > max) throw new Error("big"); }
   return JSON.parse(body || "{}");
 }
 
 http.createServer(async (req, res) => {
   const ipOf = () => req.headers["x-forwarded-for"]?.split(",")[0] || req.socket.remoteAddress;
+  const dm = req.url.match(/^\/api\/diary(?:\/(img\/)?([a-z0-9]+(?:\.(?:jpg|png|webp))?))?$/);
+  if (dm) {
+    const json = (code, o) => { res.writeHead(code, { "content-type": "application/json", "cache-control": "no-store" }); res.end(JSON.stringify(o)); };
+    if (dm[1]) {
+      if (!/^[a-z0-9]+\.(jpg|png|webp)$/.test(dm[2] || "")) { res.writeHead(404); return res.end(); }
+      try { const b = fs.readFileSync(`${IMGDIR}/${dm[2]}`); res.writeHead(200, { "content-type": "image/" + (dm[2].endsWith("jpg") ? "jpeg" : dm[2].split(".")[1]), "cache-control": "public, max-age=31536000, immutable" }); return res.end(b); }
+      catch { res.writeHead(404); return res.end(); }
+    }
+    if (req.method === "GET") return json(200, diary);
+    if (limited("d:" + ipOf(), 200)) return json(429, { error: "muitas alterações" });
+    let b; try { b = await readJson(req, 2.2e6); } catch { return json(400, { error: "arquivo grande demais" }); }
+    const clean = (o, old = {}) => {
+      const t = { ...old };
+      for (const [k, n] of [["day", 10], ["place", 60], ["text", 3000], ["by", 40]]) if (o[k] !== undefined) t[k] = str(o[k], n);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(t.day || "")) t.day = new Date().toISOString().slice(0, 10);
+      return t;
+    };
+    const id = dm[2];
+    if (req.method === "POST" && !id) {
+      if (diary.length >= 1000) return json(400, { error: "diário cheio" });
+      const t = clean(b); t.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); t.ts = Date.now();
+      if (b.img) { try { t.img = saveImg(t.id, b.img); } catch {} }
+      if (!t.text && !t.img) return json(400, { error: "escreva algo ou envie uma foto" });
+      diary.push(t); saveDiary(); return json(200, t);
+    }
+    const i = diary.findIndex(t => t.id === id);
+    if (i < 0) return json(404, { error: "não encontrado" });
+    if (req.method === "PUT") { diary[i] = clean(b, diary[i]); if (b.img) { try { diary[i].img = saveImg(diary[i].id + Date.now().toString(36), b.img) || diary[i].img; } catch {} } saveDiary(); return json(200, diary[i]); }
+    if (req.method === "DELETE") { const [d] = diary.splice(i, 1); if (d.img) try { fs.unlinkSync(`${IMGDIR}/${d.img}`); } catch {} saveDiary(); return json(200, { ok: true }); }
+    return json(405, {});
+  }
   const m = req.url.match(/^\/api\/todo(?:\/([a-z0-9]+))?$/);
   if (m) {
     const json = (code, o) => { res.writeHead(code, { "content-type": "application/json", "cache-control": "no-store" }); res.end(JSON.stringify(o)); };
@@ -127,7 +178,7 @@ http.createServer(async (req, res) => {
       fallbacks: "default",
       output_config: { effort: "low" },
       system: [
-        { type: "text", text: SYSTEM_RULES + "\n\n===== ROTEIRO (conteúdo do site) =====\n" + siteText() + todoText(), cache_control: { type: "ephemeral" } },
+        { type: "text", text: SYSTEM_RULES + "\n\n===== ROTEIRO (conteúdo do site) =====\n" + siteText() + todoText() + diaryText(), cache_control: { type: "ephemeral" } },
         { type: "text", text: `Agora (horário de Brasília): ${now}.` },
       ],
       messages: msgs,

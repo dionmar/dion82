@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#6c4cff">
@@ -169,6 +170,29 @@
   @keyframes spray{from{transform:translate(0,0);opacity:.9}to{transform:translate(22px,-10px);opacity:0}}
   @media (prefers-reduced-motion:reduce){.santa{animation:none;left:auto;right:20px;bottom:120px}}
   @media (max-width:900px){.santa{width:64px;height:64px}}
+
+  #map{height:62vh;min-height:360px;border-radius:14px;border:1px solid var(--line);z-index:0}
+  .leg{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin:8px 0}.leg i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:4px}
+  .mk{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35);border:2px solid var(--acc)}
+  .stoplist{display:grid;gap:6px;margin-top:10px}.stoplist button{text-align:left;font:inherit;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:10px;padding:8px 10px;cursor:pointer}
+  .kitnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.kitnav a{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:inherit;background:var(--card);font-size:14px}
+  .pack label{display:flex;gap:8px;align-items:center;padding:5px 0}.pack label.ok span{text-decoration:line-through;opacity:.5}
+  .packbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0 10px}.packbar div{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .3s}
+  .vin{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.vin .tool{margin:0}
+  .sos{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.sos a.big{display:block;text-align:center;font-size:28px;font-weight:800;text-decoration:none;color:#fff;background:#d6142b;border-radius:14px;padding:14px}
+  .phr{width:100%;border-collapse:collapse}.phr td{padding:7px 4px;border-top:1px solid var(--line);vertical-align:top}.phr button{border:0;background:none;font-size:18px;cursor:pointer}
+  .quizq{font-size:18px;font-weight:600;margin:6px 0 10px}.quizo{display:grid;gap:8px}.quizo button{font:inherit;text-align:left;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:10px;padding:10px;cursor:pointer}.quizo button.right{background:#1f9d55;color:#fff}.quizo button.wrong{background:#d6142b;color:#fff}
+  .advent{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-top:8px}
+  .advent button{aspect-ratio:1;border-radius:10px;border:0;font:inherit;font-weight:800;font-size:18px;color:#fff;cursor:pointer;background:linear-gradient(135deg,#b3001b,#d6142b);box-shadow:inset 0 0 0 2px rgba(255,215,0,.5);transition:transform .2s}
+  .advent button:nth-child(3n){background:linear-gradient(135deg,#0d6e3e,#1f9d55)}.advent button:nth-child(4n){background:linear-gradient(135deg,#6c4cff,#ff5c8a)}
+  .advent button:disabled{filter:grayscale(.8);opacity:.45;cursor:default}.advent button.open{background:#f5c542!important;color:#3b2a00}.advent button.today{animation:pulse 1.4s infinite}
+  .advent button:hover:not(:disabled){transform:scale(1.08) rotate(-3deg)}
+  @keyframes pulse{50%{box-shadow:0 0 0 5px rgba(245,197,66,.55),inset 0 0 0 2px #ffd700}}
+  .advfact{margin-top:10px;padding:12px;border-radius:12px;background:rgba(245,197,66,.15);border:1px dashed #f5c542;display:none}
+  .dform{display:grid;gap:8px;grid-template-columns:1fr 1fr}.dform .full{grid-column:1/-1}.dform input,.dform select,.dform textarea{font:inherit;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:inherit;width:100%;box-sizing:border-box}
+  .dday{margin-top:18px}.dday h3{margin:0 0 6px;font-family:Fraunces,serif}
+  .dent{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:10px 0}.dent img{width:100%;max-height:520px;object-fit:cover;display:block;cursor:zoom-in}.dent .b{padding:10px 12px}.dent .tx{white-space:pre-wrap}
+  .dent .ac{display:flex;gap:6px;justify-content:flex-end}.dent .ac button{border:0;background:none;font-size:17px;cursor:pointer}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
@@ -201,9 +225,10 @@
     </div>
   </div>
 </header>
-<nav class="tabs"><button data-tab="roteiro" class="on">🗺️ Roteiro</button><button data-tab="oque">📌 O que fazer</button><button data-tab="chat">🤖 Chat</button><button data-tab="hoteis">🏨 Hotéis</button><button data-tab="carros">🚗 Carros</button><button data-tab="trens">🚆 Trens</button><button data-tab="passeios">🎟️ Passeios</button><button data-tab="moedas">💶 Moedas</button><button data-tab="tradutor">💬 Tradutor</button></nav>
+<nav class="tabs"><button data-tab="roteiro" class="on">🗺️ Roteiro</button><button data-tab="mapa">📍 Mapa</button><button data-tab="oque">📌 O que fazer</button><button data-tab="chat">🤖 Chat</button><button data-tab="hoteis">🏨 Hotéis</button><button data-tab="carros">🚗 Carros</button><button data-tab="trens">🚆 Trens</button><button data-tab="passeios">🎟️ Passeios</button><button data-tab="kit">🧰 Kit</button><button data-tab="diario">📔 Diário</button><button data-tab="moedas">💶 Moedas</button><button data-tab="tradutor">💬 Tradutor</button></nav>
 
 <main class="wrap">
+  <div class="tool" id="adventbox"><h3 style="margin:0">🎄 Calendário do Advento</h3><div class="muted">Uma porta por dia até o embarque (26/12). Abra a de hoje!</div><div class="advent" id="advent"></div><div class="advfact" id="advfact"></div></div>
 <div class="clocks"><div class="clk" data-tz="America/Sao_Paulo" data-ll="-23.55,-46.63"><div class="c">🇧🇷 Brasil · São Paulo</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Berlin" data-ll="52.52,13.41"><div class="c">🇩🇪 Alemanha · Berlim</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Vienna" data-ll="47.56,13.65"><div class="c">🇦🇹 Áustria · Hallstatt</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Warsaw" data-ll="50.06,19.94"><div class="c">🇵🇱 Polônia · Cracóvia</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Bratislava" data-ll="48.45,18.91"><div class="c">🇸🇰 Eslováquia · B. Štiavnica</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Budapest" data-ll="47.5,19.04"><div class="c">🇭🇺 Hungria · Budapeste</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Prague" data-ll="50.08,14.44"><div class="c">🇨🇿 Tchéquia · Praga</div><div class="h">--:--</div><div class="tp">…</div></div></div>
   <div class="stats">
     <div class="stat"><strong>22</strong><small>noites fora</small></div>
@@ -554,6 +579,76 @@
   <div class="tool" id="tdList"><p class="muted">Carregando…</p></div>
 </main>
 
+<main class="wrap" id="tab-mapa" hidden>
+  <h2>📍 Mapa da rota</h2>
+  <div class="leg"><span><i style="background:#6c4cff"></i>Carro</span><span><i style="background:#ff5c8a;border-top:2px dashed #ff5c8a;height:0"></i>Trem</span><span>🏨 hotel · 🎟️ passeio · ⭐ parada</span></div>
+  <div id="map"></div>
+  <div class="muted" style="margin-top:6px">Toque num marcador para ver detalhes e abrir a rota no Google Maps.</div>
+  <div class="stoplist" id="stoplist"></div>
+</main>
+
+<main class="wrap" id="tab-kit" hidden>
+  <h2>🧰 Kit da viagem</h2>
+  <div class="kitnav"><a href="#k-mala">🧳 Mala</a><a href="#k-vin">🛣️ Vinhetas</a><a href="#k-sos">🆘 Emergência</a><a href="#k-fr">🗣️ Frases</a><a href="#k-quiz">🎲 Quiz</a></div>
+
+  <h3 id="k-mala">🧳 Checklist de mala (inverno)</h3>
+  <div class="tool pack" id="pack"><div class="packbar"><div id="packfill"></div></div></div>
+
+  <h3 id="k-vin">🛣️ Vinhetas e pedágios</h3>
+  <p class="muted">Compre a vinheta digital <b>antes</b> de entrar na autoestrada do país. Fiscalização por câmera e multa alta. Preços aproximados: confira no site oficial.</p>
+  <div class="vin">
+    <div class="tool"><span class="tag flight">🇦🇹 Áustria</span><b>Obrigatória</b> nas autobahns (Munique → Innsbruck → Bad Goisern → Munique).<br>Vinheta digital 1 dia ou 10 dias (~€ 9–13).<br><small class="muted">Datas: 31/12 a 02/01. A digital comprada no site vale na hora.</small><br><a class="act" style="display:inline-block;text-decoration:none" href="https://shop.asfinag.at/" target="_blank" rel="noopener">Comprar (ASFINAG)</a></div>
+    <div class="tool"><span class="tag flight">🇸🇰 Eslováquia</span><b>Obrigatória</b> em rodovias com placa de vinheta.<br>e-známka 1 dia ou 10 dias (~€ 8–12).<br><small class="muted">Data: 10/01 (Štrbské Pleso → Banská Štiavnica). Muitas estradas desse trecho são simples, mas compre para ficar tranquilo.</small><br><a class="act" style="display:inline-block;text-decoration:none" href="https://eznamka.sk/" target="_blank" rel="noopener">Comprar (eznamka.sk)</a></div>
+    <div class="tool"><span class="tag flight">🇭🇺 Hungria</span><b>Obrigatória</b> nas autoestradas (M1, M2…).<br>e-matrica categoria D1, 10 dias (~HUF 6.000–7.000).<br><small class="muted">Datas: 10/01 a 13/01 (entrada e saída de Budapeste).</small><br><a class="act" style="display:inline-block;text-decoration:none" href="https://ematrica.nemzetiutdij.hu/" target="_blank" rel="noopener">Comprar (e-matrica)</a></div>
+    <div class="tool"><span class="tag free">🇵🇱 Polônia</span>Sem vinheta. <b>A4 Katowice ↔ Cracóvia</b> tem pedágio (praça de cobrança; cartão aceito) — ~PLN 15 por sentido.<br><small class="muted">Datas: 06/01 e 13/01.</small></div>
+    <div class="tool"><span class="tag free">🇩🇪 Alemanha</span>Autobahn gratuita para carros. <br><small class="muted">Atenção às zonas ambientais (Umweltzone): carro alugado já vem com o selo.</small></div>
+    <div class="tool"><span class="tag free">🇨🇿 Tchéquia</span>Sem carro em Praga (chegada de trem). Nada a comprar.</div>
+  </div>
+  <div class="tool"><b>⚠️ Carro da Polônia (Carwiz)</b>: confirme a autorização para Eslováquia e Hungria e pergunte se o carro já tem vinheta. Na compra online use a <b>placa exata</b> e o país da placa (PL).</div>
+
+  <h3 id="k-sos">🆘 Emergência</h3>
+  <div class="sos">
+    <a class="big" href="tel:112">📞 112</a>
+    <div class="tool" style="margin:0"><b>112 funciona em toda a Europa</b> (polícia, ambulância, bombeiros), de graça, mesmo sem chip local. Atendem em inglês.</div>
+  </div>
+  <div class="tool"><b>🇧🇷 Embaixadas e consulados do Brasil</b><ul class="hinfo">
+    <li>Alemanha · Embaixada em Berlim · <a href="tel:+4930726280">+49 30 726 280</a> · Consulado-Geral em Munique</li>
+    <li>Áustria · Embaixada em Viena · <a href="tel:+4315120631">+43 1 512 0631</a></li>
+    <li>Polônia · Embaixada em Varsóvia · <a href="tel:+48226174800">+48 22 617 4800</a></li>
+    <li>Eslováquia · Embaixada em Bratislava</li>
+    <li>Hungria · Embaixada em Budapeste · <a href="tel:+3613510060">+36 1 351 0060</a></li>
+    <li>Tchéquia · Embaixada em Praga · <a href="tel:+420224321910">+420 224 321 910</a></li>
+  </ul><div class="muted">Telefones a conferir antes da viagem em <a href="https://www.gov.br/mre/pt-br/assuntos/portal-consular" target="_blank" rel="noopener">Portal Consular (gov.br)</a>. Fora do expediente, as embaixadas têm plantão consular para emergências graves.</div></div>
+  <div class="tool"><b>📋 Outros</b><ul class="hinfo">
+    <li>Seguro viagem: deixe o número da apólice e o telefone 24h no app <a href="#chat">Chat</a> ou na aba <a href="#oque">O que fazer</a></li>
+    <li>Perda de passaporte: boletim na polícia local + embaixada (Autorização de Retorno ao Brasil)</li>
+    <li>Cartão perdido: bloquear pelo app do banco</li>
+    <li>Farmácia: 🇩🇪🇦🇹 Apotheke · 🇵🇱 Apteka · 🇸🇰🇨🇿 Lékárna/Lekáreň · 🇭🇺 Gyógyszertár</li>
+  </ul></div>
+  <div class="tool"><b>🏨 Hotel de hoje</b><div id="sosHotel" class="muted">—</div></div>
+
+  <h3 id="k-fr">🗣️ Frases prontas</h3>
+  <div class="ctry" id="phrC"></div>
+  <div class="tool"><table class="phr" id="phrT"></table><div class="muted">Toque em 🔊 para ouvir a pronúncia (voz do celular).</div></div>
+
+  <h3 id="k-quiz">🎲 Quiz dos destinos</h3>
+  <div class="tool" id="quiz"></div>
+</main>
+
+<main class="wrap" id="tab-diario" hidden>
+  <h2>📔 Diário de viagem</h2>
+  <p class="muted">Fotos e memórias de cada dia. Aberto para quem tiver o link: todos podem ver, incluir, editar e excluir.</p>
+  <div class="tool"><form class="dform" id="dform">
+    <select id="dDay"></select><input id="dPlace" placeholder="Onde? (cidade/lugar)" maxlength="60">
+    <textarea class="full" id="dText" rows="3" placeholder="O que aconteceu hoje?" maxlength="3000"></textarea>
+    <input class="full" type="file" id="dImg" accept="image/*">
+    <input id="dBy" placeholder="Seu nome (opcional)" maxlength="40">
+    <div><button class="act" id="dSave" type="submit">➕ Publicar</button><button class="act" id="dCancel" type="button" style="background:#888" hidden>Cancelar</button></div>
+    <div class="full muted" id="dMsg"></div>
+  </form></div>
+  <div id="dList"><p class="muted">Carregando…</p></div>
+</main>
+
 <main class="wrap" id="tab-chat" hidden>
   <div class="tool chatbox">
     <h2 style="margin-top:0">🤖 Pergunte sobre a viagem</h2>
@@ -660,6 +755,145 @@
       else{editing=id;$('tdTitle').value=it.title;$('tdCat').value=it.cat;$('tdCity').value=it.city||'';$('tdNote').value=it.note||'';$('tdLink').value=it.link||'';$('tdBy').value=it.by||'';$('tdSave').textContent='💾 Salvar alteração';$('tdCancel').hidden=false;$('todof').scrollIntoView({behavior:'smooth',block:'center'});$('tdTitle').focus()}};
     reset();load();
     document.querySelector('.tabs button[data-tab="oque"]').addEventListener('click',load);
+  })();
+
+
+  // ================= EXTRAS =================
+  var $id=function(i){return document.getElementById(i)};
+  function escH(t){return String(t||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+  // ---- Advento ----
+  (function(){
+    var F=['🇩🇪 O Glühwein (vinho quente com especiarias) é a bebida símbolo dos mercados de Natal alemães — a caneca costuma ter depósito (Pfand).',
+    '🇦🇹 "Noite Feliz" (Stille Nacht) foi composta em 1818 em Oberndorf, perto de Salzburgo, a ~1h de Bad Goisern.',
+    '🇦🇹 Hallstatt tem uma "casa dos ossos": crânios pintados e nomeados, porque o cemitério era pequeno demais.',
+    '🇩🇪 Munique: o Glockenspiel da Prefeitura (Marienplatz) toca às 11h e 12h, com bonecos dançando.',
+    '🇵🇱 Na Polônia, a ceia de Natal (Wigilia) tem 12 pratos e começa quando aparece a primeira estrela.',
+    '🇭🇺 O Parlamento de Budapeste tem 691 salas e é o maior prédio da Hungria.',
+    '🇨🇿 O Relógio Astronômico de Praga funciona desde 1410 — é o mais antigo ainda em operação.',
+    '🇸🇰 Banská Štiavnica foi uma das cidades mais ricas do Império pela mineração de prata e ouro.',
+    '🇵🇱 A Mina de Sal de Wieliczka tem capelas inteiras esculpidas em sal — até os lustres!',
+    '🇩🇪 O Portão de Brandemburgo ficou isolado na "faixa da morte" do Muro de Berlim até 1989.',
+    '🇦🇹 Em Innsbruck, o "Telhadinho de Ouro" tem 2.657 telhas de cobre douradas.',
+    '🇵🇱 Zakopane é a "capital de inverno" da Polônia; Kasprowy Wierch fica a 1.987 m.',
+    '🇭🇺 Budapeste nasceu em 1873 da união de Buda, Óbuda e Peste.',
+    '🇨🇿 A Ponte Carlos tem 30 estátuas; tocar a placa de São João Nepomuceno dá sorte.',
+    '🇩🇪 Na Alemanha, as crianças deixam o sapato na porta no dia 6/12 para São Nicolau encher de doces.',
+    '🇸🇰 O vilarejo de Vlkolínec (UNESCO) tem 45 casas de madeira coloridas e ainda é habitado.',
+    '🇵🇱 Em Cracóvia, o trompetista da Basílica de Santa Maria toca o "hejnał" a cada hora, e para no meio da melodia.',
+    '🇭🇺 Széchenyi é um dos maiores complexos termais da Europa: água a ~38 °C mesmo com neve.',
+    '🇦🇹 O Krampus, "parceiro malvado" do Papai Noel, desfila pelas cidades alpinas em dezembro.',
+    '🇨🇿 Os tchecos comem carpa no Natal — e muitos guardam a carpa viva na banheira antes da ceia!',
+    '🇩🇪 A tradição da árvore de Natal decorada nasceu na Alemanha.',
+    '🇵🇱 "Na zdrowie!" é o brinde polonês: "à saúde".',
+    '🇭🇺 O húngaro não é parente do alemão nem das línguas eslavas: é da família do finlandês.',
+    '🇸🇰 O Lago Štrbské Pleso fica a 1.346 m e congela no inverno.',
+    '🇪🇺 Amanhã é o embarque! 22 noites, 6 países e muita neve pela frente. Boa viagem! ✈️',
+    '🎅 Feliz Natal! Amanhã à noite: GRU 23:30 → Frankfurt. Malas prontas?'];
+    var box=$id('adventbox'),g=$id('advent'),out=$id('advfact');
+    var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+    if(now>new Date(2026,11,27)){box.remove();return}
+    var opened=JSON.parse(localStorage.getItem('advent')||'[]');
+    var today=(now.getFullYear()===2026&&now.getMonth()===11)?now.getDate():0;
+    var fact=function(d){return d===24?F[24]:d===25?F[25]:F[(d-1)%24]};
+    for(var d=1;d<=26;d++){(function(d){var b=document.createElement('button');b.textContent=d===26?'✈️':d;
+      if(d>today)b.disabled=true;if(opened.indexOf(d)>=0)b.classList.add('open');if(d===today&&opened.indexOf(d)<0)b.classList.add('today');
+      b.onclick=function(){if(opened.indexOf(d)<0){opened.push(d);localStorage.setItem('advent',JSON.stringify(opened))}b.classList.add('open');b.classList.remove('today');
+        out.style.display='block';out.innerHTML='<b>'+(d===26?'26/12 · Embarque':d+'/12')+'</b><br>'+(d===26?'✈️ Hoje é o dia! LA8070 às 23:30 de Guarulhos. Chegar às 20:30.':fact(d))};
+      g.appendChild(b)})(d)}
+  })();
+
+  // ---- Mapa ----
+  (function(){
+    var S=[['Frankfurt (FRA)',50.0379,8.5622,'✈️','27/12 · chegada do voo'],['Munique · ibis budget',48.1557,11.7177,'🏨','27–31/12'],['Innsbruck · Holiday Inn',47.2622,11.3990,'🏨','31/12 · Réveillon'],['Hallstatt',47.5622,13.6493,'⭐','01/01'],['Bad Goisern · Metzgerwirt',47.6405,13.6199,'🏨','01–02/01'],['Munique Hbf',48.1402,11.5600,'🚆','02/01 · ICE 23:12'],['Berlim · Social Hub',52.5205,13.4166,'🏨','03–05/01'],['Katowice',50.2577,19.0175,'🚆','06/01 05:07 · carro'],['Cracóvia',50.0614,19.9366,'⭐','06–08/01 (hotel a reservar)'],['Auschwitz-Birkenau',50.0266,19.2042,'🎟️','07/01 · 12:30'],['Wieliczka',49.9833,20.0550,'⭐','08/01 (opcional)'],['Zakopane',49.2992,19.9496,'⛷️','08–10/01 (hotel a reservar)'],['Štrbské Pleso',49.1190,20.0620,'⭐','10/01'],['Vlkolínec',49.0380,19.2770,'⭐','10/01'],['Banská Štiavnica',48.4588,18.8931,'⭐','10/01'],['Budapeste · Eurostars Palazzo Zichy',47.4907,19.0666,'🏨','10–13/01'],['Katowice (devolução)',50.4746,19.0800,'🚗','13/01 · aeroporto'],['Praga · Hotel Adler',50.0810,14.4186,'🏨','14–16/01']];
+    var R=[[0,1,'c'],[1,2,'c'],[2,3,'c'],[3,4,'c'],[4,5,'c'],[5,6,'t'],[6,7,'t'],[7,8,'c'],[8,9,'c'],[9,8,'c'],[8,10,'c'],[10,11,'c'],[11,12,'c'],[12,13,'c'],[13,14,'c'],[14,15,'c'],[15,16,'c'],[7,17,'t']];
+    var map,done=false;
+    function init(){if(done){map&&map.invalidateSize();return}done=true;
+      var sc=document.createElement('script');sc.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';sc.onload=function(){
+        map=L.map('map',{scrollWheelZoom:false});L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
+        R.forEach(function(r){var a=S[r[0]],b=S[r[1]];L.polyline([[a[1],a[2]],[b[1],b[2]]],r[2]==='t'?{color:'#ff5c8a',weight:4,dashArray:'8 8'}:{color:'#6c4cff',weight:4}).addTo(map)});
+        var ms=S.map(function(x){var nav='https://www.google.com/maps/dir/?api=1&destination='+x[1]+','+x[2];
+          return L.marker([x[1],x[2]],{icon:L.divIcon({className:'',html:'<div class="mk">'+x[3]+'</div>',iconSize:[28,28],iconAnchor:[14,14]})}).addTo(map).bindPopup('<b>'+x[0]+'</b><br>'+x[4]+'<br><a href="'+nav+'" target="_blank" rel="noopener">🧭 Rota até aqui</a>')});
+        map.fitBounds(S.map(function(x){return[x[1],x[2]]}),{padding:[20,20]});
+        $id('stoplist').innerHTML=S.map(function(x,i){return '<button data-i="'+i+'">'+x[3]+' <b>'+x[0]+'</b> <span class="muted">· '+x[4]+'</span></button>'}).join('');
+        $id('stoplist').onclick=function(e){var b=e.target.closest('button');if(!b)return;var x=S[b.dataset.i];map.setView([x[1],x[2]],12);ms[b.dataset.i].openPopup();$id('map').scrollIntoView({behavior:'smooth'})};
+      };document.body.appendChild(sc)}
+    var tb=document.querySelector('.tabs button[data-tab="mapa"]');tb.addEventListener('click',function(){setTimeout(init,50)});
+    if(location.hash==='#mapa')setTimeout(init,50);
+  })();
+
+  // ---- Checklist de mala ----
+  (function(){
+    var G={'📄 Documentos':['Passaporte (validade 6+ meses)','Seguro viagem (apólice impressa + digital)','CNH + Permissão Internacional para Dirigir (PID)','Cartões de crédito/débito internacionais (avisar o banco)','Um pouco de euro em espécie','Cópias dos vouchers (este site!)'],
+      '🧥 Roupas de inverno':['Casaco impermeável/parka','Segunda pele térmica (blusa e calça)','Fleece ou blusa de lã','Gorro, luvas e cachecol','Meias de lã (várias)','Bota impermeável com sola antiderrapante','Calça de esqui (Zakopane)','Óculos de sol/de neve','Roupa de banho (Széchenyi!)'],
+      '🔌 Eletrônicos':['Adaptador de tomada tipo C/F (europeu)','Carregadores + power bank','Chip/eSIM com dados na Europa','Fones de ouvido'],
+      '💊 Saúde e higiene':['Remédios de uso contínuo (com receita)','Analgésico, antialérgico, remédio para enjoo','Hidratante e protetor labial (frio seca muito)','Protetor solar (neve reflete)','Álcool em gel'],
+      '🚗 Carro e estrada':['Vinhetas compradas (Áustria, Eslováquia, Hungria)','App de mapas com áreas offline baixadas','Suporte de celular para o carro','Cabo USB para o carro'],
+      '🎒 Diversos':['Mochila pequena para Auschwitz (máx. 30×20×10)','Garrafa térmica','Cadeado de mala','Sacos para roupa suja','Travesseiro de pescoço (trens noturnos)']};
+    var box=$id('pack'),st=JSON.parse(localStorage.getItem('pack')||'{}'),h='',n=0;
+    Object.keys(G).forEach(function(k){h+='<div class="todocat">'+k+'</div>';G[k].forEach(function(t){var id='p'+(n++);h+='<label'+(st[id]?' class="ok"':'')+'><input type="checkbox" data-id="'+id+'"'+(st[id]?' checked':'')+'><span>'+t+'</span></label>'})});
+    box.insertAdjacentHTML('beforeend',h+'<div class="muted" id="packtxt"></div>');
+    function upd(){var c=box.querySelectorAll('input:checked').length;$id('packfill').style.width=(c/n*100)+'%';$id('packtxt').textContent=c+' de '+n+' itens prontos'+(c===n?' 🎉':'')}
+    box.addEventListener('change',function(e){var i=e.target;if(!i.dataset.id)return;st[i.dataset.id]=i.checked;i.parentNode.classList.toggle('ok',i.checked);localStorage.setItem('pack',JSON.stringify(st));upd()});upd();
+  })();
+
+  // ---- Hotel de hoje (SOS) ----
+  (function(){
+    var H=[['2026-12-27','2026-12-31','ibis budget München Ost Messe · Bahnhofstraße 4, 85609 Aschheim-Dornach'],['2026-12-31','2027-01-01','Holiday Inn Innsbruck · Bernhard-Höfel-Straße 16, Innsbruck'],['2027-01-01','2027-01-02','Metzgerwirt VIEH HELI · Au 17, 4822 Bad Goisern'],['2027-01-03','2027-01-05','The Social Hub Berlin · Alexanderstraße 40, 10179 Berlin · +49 30 31198339'],['2027-01-10','2027-01-13','Eurostars Palazzo Zichy · Lőrinc pap tér 2, 1088 Budapest · +36 1 235 4000'],['2027-01-14','2027-01-16','Hotel Adler · V Jirchárích 13, 110 00 Praha 1 · +420 222 765 710']];
+    var t=new Date().toISOString().slice(0,10),h=H.find(function(x){return t>=x[0]&&t<x[1]});
+    $id('sosHotel').innerHTML=h?escH(h[2]):'Fora das datas de hotel reservado. Veja a aba <a href="#hoteis">Hotéis</a>.';
+  })();
+
+  // ---- Frases ----
+  (function(){
+    var L={de:['🇩🇪🇦🇹 Alemão','de-DE'],pl:['🇵🇱 Polonês','pl-PL'],sk:['🇸🇰 Eslovaco','sk-SK'],hu:['🇭🇺 Húngaro','hu-HU'],cz:['🇨🇿 Tcheco','cs-CZ']};
+    var P=[['Olá / Bom dia','Hallo / Guten Tag','Dzień dobry','Dobrý deň','Jó napot','Dobrý den'],['Obrigado(a)','Danke','Dziękuję','Ďakujem','Köszönöm','Děkuji'],['Por favor','Bitte','Proszę','Prosím','Kérem','Prosím'],['Desculpe / Com licença','Entschuldigung','Przepraszam','Prepáčte','Elnézést','Promiňte'],['Sim / Não','Ja / Nein','Tak / Nie','Áno / Nie','Igen / Nem','Ano / Ne'],['Quanto custa?','Wie viel kostet das?','Ile to kosztuje?','Koľko to stojí?','Mennyibe kerül?','Kolik to stojí?'],['A conta, por favor','Die Rechnung, bitte','Poproszę rachunek','Účet, prosím','A számlát, kérem','Účet, prosím'],['Fala inglês?','Sprechen Sie Englisch?','Czy mówi Pan/Pani po angielsku?','Hovoríte po anglicky?','Beszél angolul?','Mluvíte anglicky?'],['Onde fica o banheiro?','Wo ist die Toilette?','Gdzie jest toaleta?','Kde je toaleta?','Hol van a mosdó?','Kde je toaleta?'],['Uma cerveja, por favor','Ein Bier, bitte','Jedno piwo, proszę','Jedno pivo, prosím','Egy sört kérek','Jedno pivo, prosím'],['Saúde! (brinde)','Prost!','Na zdrowie!','Na zdravie!','Egészségedre!','Na zdraví!'],['Socorro! / Ajuda!','Hilfe!','Pomocy!','Pomoc!','Segítség!','Pomoc!'],['Não entendo','Ich verstehe nicht','Nie rozumiem','Nerozumiem','Nem értem','Nerozumím'],['Tchau','Tschüss','Do widzenia','Dovidenia','Viszlát','Na shledanou']];
+    var idx={de:1,pl:2,sk:3,hu:4,cz:5},cur='de',bar=$id('phrC'),t=$id('phrT');
+    function draw(){bar.innerHTML=Object.keys(L).map(function(k){return '<button data-k="'+k+'" class="'+(k===cur?'on':'')+'">'+L[k][0]+'</button>'}).join('');
+      t.innerHTML=P.map(function(r,i){return '<tr><td>'+r[0]+'</td><td><b>'+r[idx[cur]]+'</b></td><td><button data-i="'+i+'" title="Ouvir">🔊</button></td></tr>'}).join('')}
+    bar.onclick=function(e){var b=e.target.closest('button');if(b){cur=b.dataset.k;draw()}};
+    t.onclick=function(e){var b=e.target.closest('button');if(!b||!window.speechSynthesis)return;var u=new SpeechSynthesisUtterance(P[b.dataset.i][idx[cur]]);u.lang=L[cur][1];u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)};
+    draw();
+  })();
+
+  // ---- Quiz ----
+  (function(){
+    var Q=[['Qual a moeda da Hungria?',['Florim (HUF)','Euro','Coroa','Zloty'],0],['Em que ano caiu o Muro de Berlim?',['1989','1991','1985','1961'],0],['Qual destes países da viagem usa o euro?',['Eslováquia','Polônia','Hungria','Tchéquia'],0],['Qual rio passa por Budapeste?',['Danúbio','Reno','Vístula','Moldava'],0],['Qual rio passa por Praga?',['Moldava (Vltava)','Danúbio','Elba','Oder'],0],['Onde fica o Castelo de Wawel?',['Cracóvia','Varsóvia','Praga','Viena'],0],['"Stille Nacht" (Noite Feliz) é de qual país?',['Áustria','Alemanha','Suíça','Polônia'],0],['Qual a capital da Eslováquia?',['Bratislava','Košice','Banská Bystrica','Žilina'],0],['O que é "pierogi"?',['Pastel cozido polonês','Sopa húngara','Salsicha alemã','Doce tcheco'],0],['Qual a especiaria símbolo da Hungria?',['Páprica','Canela','Açafrão','Cominho'],0],['Hallstatt fica às margens de…',['Um lago alpino','O Mar Báltico','O Danúbio','O Reno'],0],['Qual o nome da cerveja original de Plzeň (Tchéquia)?',['Pilsner Urquell','Budweiser','Paulaner','Żywiec'],0],['Qual é a montanha mais alta dos Tatras?',['Gerlachovský štít','Kasprowy Wierch','Zugspitze','Rysy'],0],['O "Goulash" é típico de qual país?',['Hungria','Alemanha','Polônia','Áustria'],0],['Qual cidade é a capital da Baviera?',['Munique','Nuremberg','Berlim','Stuttgart'],0],['Quantas vezes por hora toca o "hejnał" em Cracóvia?',['1 (a cada hora)','4','Só ao meio-dia','2'],0]];
+    var box=$id('quiz'),order,i,pts;
+    function start(){order=Q.map(function(_,k){return k}).sort(function(){return Math.random()-.5}).slice(0,10);i=0;pts=0;ask()}
+    function ask(){if(i>=order.length){var best=+localStorage.getItem('quiz-best')||0;if(pts>best)localStorage.setItem('quiz-best',pts);box.innerHTML='<div class="quizq">🏁 '+pts+' de '+order.length+' acertos!</div><div class="muted">Recorde: '+Math.max(pts,best)+'</div><button class="act" id="qAgain">Jogar de novo</button>';$id('qAgain').onclick=start;return}
+      var q=Q[order[i]],opts=q[1].map(function(t,k){return[t,k===q[2]]}).sort(function(){return Math.random()-.5});
+      box.innerHTML='<div class="muted">Pergunta '+(i+1)+'/'+order.length+' · '+pts+' pts</div><div class="quizq">'+q[0]+'</div><div class="quizo">'+opts.map(function(o){return '<button data-r="'+(o[1]?1:0)+'">'+o[0]+'</button>'}).join('')+'</div>';
+      box.querySelector('.quizo').onclick=function(e){var b=e.target.closest('button');if(!b||this.dataset.done)return;this.dataset.done=1;
+        if(b.dataset.r==='1'){b.classList.add('right');pts++}else{b.classList.add('wrong');this.querySelector('[data-r="1"]').classList.add('right')}
+        setTimeout(function(){i++;ask()},1100)}}
+    start();
+  })();
+
+  // ---- Diário ----
+  (function(){
+    var items=[],editing=null,sel=$id('dDay'),msg=$id('dMsg');
+    var W=['dom','seg','ter','qua','qui','sex','sáb'];
+    for(var d=new Date(2026,11,26);d<=new Date(2027,0,17);d.setDate(d.getDate()+1)){var v=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');sel.insertAdjacentHTML('beforeend','<option value="'+v+'">'+W[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)+'</option>')}
+    var tday=new Date().toISOString().slice(0,10);if(sel.querySelector('option[value="'+tday+'"]'))sel.value=tday;
+    function fmtDay(v){var p=v.split('-'),d=new Date(+p[0],p[1]-1,+p[2]);return W[d.getDay()]+', '+d.getDate()+'/'+(d.getMonth()+1)}
+    function api(m,path,b){return fetch('/api/diary'+(path||''),{method:m,headers:{'content-type':'application/json'},body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||r.status);return j})})}
+    function draw(){var L=$id('dList');if(!items.length){L.innerHTML='<p class="muted">Nenhuma memória ainda. A primeira foto da viagem vai aqui! 📸</p>';return}
+      var by={};items.forEach(function(x){(by[x.day]=by[x.day]||[]).push(x)});
+      L.innerHTML=Object.keys(by).sort().reverse().map(function(k){return '<div class="dday"><h3>'+fmtDay(k)+'</h3>'+by[k].sort(function(a,b){return b.ts-a.ts}).map(function(x){
+        return '<div class="dent">'+(x.img?'<img loading="lazy" src="/api/diary/img/'+x.img+'" alt="">':'')+'<div class="b">'+(x.place?'<div class="muted">📍 '+escH(x.place)+'</div>':'')+'<div class="tx">'+escH(x.text)+'</div><div class="ac">'+(x.by?'<span class="muted" style="margin-right:auto;font-size:12px">por '+escH(x.by)+'</span>':'')+'<button data-a="e" data-id="'+x.id+'">✏️</button><button data-a="d" data-id="'+x.id+'">🗑️</button></div></div></div>'}).join('')+'</div>'}).join('')}
+    function load(){api('GET').then(function(j){items=j;draw()}).catch(function(){$id('dList').innerHTML='<p class="muted">⚠️ Sem conexão com o diário.</p>'})}
+    function shrink(file){return new Promise(function(ok,no){var img=new Image();img.onload=function(){var m=1600,w=img.width,h=img.height,r=Math.min(1,m/Math.max(w,h));var c=document.createElement('canvas');c.width=Math.round(w*r);c.height=Math.round(h*r);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);ok(c.toDataURL('image/jpeg',.82))};img.onerror=no;img.src=URL.createObjectURL(file)})}
+    function reset(){editing=null;$id('dform').reset();sel.value=sel.querySelector('option[value="'+tday+'"]')?tday:sel.value;$id('dSave').textContent='➕ Publicar';$id('dCancel').hidden=true;$id('dBy').value=localStorage.getItem('todo-by')||''}
+    $id('dform').onsubmit=function(e){e.preventDefault();var f=$id('dImg').files[0];msg.textContent=f?'Preparando foto…':'Salvando…';
+      (f?shrink(f):Promise.resolve(null)).then(function(img){var b={day:sel.value,place:$id('dPlace').value,text:$id('dText').value,by:$id('dBy').value};if(img)b.img=img;localStorage.setItem('todo-by',b.by);msg.textContent='Enviando…';
+        return editing?api('PUT','/'+editing,b):api('POST','',b)}).then(function(){msg.textContent='✅ Publicado';reset();load()}).catch(function(er){msg.textContent='❌ '+er.message})};
+    $id('dCancel').onclick=reset;
+    $id('dList').onclick=function(e){var im=e.target.closest('img');if(im){window.open(im.src,'_blank');return}
+      var b=e.target.closest('button[data-a]');if(!b)return;var x=items.find(function(i){return i.id===b.dataset.id});if(!x)return;
+      if(b.dataset.a==='d'){if(confirm('Excluir esta memória'+(x.img?' e a foto':'')+'?'))api('DELETE','/'+x.id).then(load)}
+      else{editing=x.id;sel.value=x.day;$id('dPlace').value=x.place||'';$id('dText').value=x.text||'';$id('dBy').value=x.by||'';$id('dSave').textContent='💾 Salvar (foto nova substitui)';$id('dCancel').hidden=false;$id('dform').scrollIntoView({behavior:'smooth',block:'center'})}};
+    reset();load();document.querySelector('.tabs button[data-tab="diario"]').addEventListener('click',load);
   })();
 
   // ---- moedas ----
