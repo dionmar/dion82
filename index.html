@@ -2,12 +2,17 @@
 <html lang="pt-BR">
 <head>
 <meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Eurotrip">
+<link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#6c4cff">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Eurotrip 2026/27 — Roteiro passo a passo</title>
 <style>
   :root{
@@ -193,6 +198,35 @@
   .dday{margin-top:18px}.dday h3{margin:0 0 6px;font-family:Fraunces,serif}
   .dent{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:10px 0}.dent img{width:100%;max-height:520px;object-fit:cover;display:block;cursor:zoom-in}.dent .b{padding:10px 12px}.dent .tx{white-space:pre-wrap}
   .dent .ac{display:flex;gap:6px;justify-content:flex-end}.dent .ac button{border:0;background:none;font-size:17px;cursor:pointer}
+
+  /* ===== visual de app ===== */
+  .tool input[type=checkbox],.todoi input[type=checkbox],.pack input[type=checkbox]{width:22px!important;height:22px;flex:none;margin:2px 0 0;accent-color:var(--acc)}
+  .todoi>div:not(.bx){flex:1;min-width:0;overflow-wrap:anywhere}.todoi .bx{flex:none}
+  .tabs .ic{font-size:18px;line-height:1}.tabs .lb{font-size:13px}
+  input,select,textarea{font-size:16px!important}
+  .tool,.dent,.hcard{border-radius:18px!important}
+  .act{min-height:42px}
+  .tx,.tt,.hinfo li,.meta,.muted{overflow-wrap:anywhere}
+  @media (max-width:700px){
+    body{-webkit-tap-highlight-color:transparent;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+    .wrap{padding-left:14px!important;padding-right:14px!important}
+    .todof,.dform{grid-template-columns:1fr!important}
+    .todof .act,.dform .act{width:100%;margin:6px 0 0!important}
+    .tool{padding:14px!important;box-shadow:0 6px 20px -12px rgba(40,20,120,.35)}
+    h2{font-size:24px}
+    .tabs{gap:0!important;padding:6px 4px calc(6px + env(safe-area-inset-bottom))!important;border-radius:20px 20px 0 0;scroll-snap-type:x mandatory;scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:68px;padding:6px 4px!important;border-radius:14px!important;scroll-snap-align:start;box-shadow:none!important}
+    .tabs button .ic{font-size:22px}.tabs button .lb{font-size:10.5px;font-weight:600;white-space:nowrap}
+    .tabs button.on{background:linear-gradient(135deg,var(--acc),var(--acc2))!important;transform:translateY(-3px)}
+    .ctry{margin:0 -14px;padding:0 14px 6px;scrollbar-width:none}.ctry::-webkit-scrollbar{display:none}
+    .hgrid{grid-template-columns:1fr 1fr!important}
+    .todoi{padding:12px 2px}.todoi .bx button,.todoi .bx a{font-size:20px!important;padding:4px 6px!important}
+    .sos{grid-template-columns:1fr!important}
+    .phr td{font-size:15px}
+    .fab,#top{bottom:calc(86px + env(safe-area-inset-bottom))!important}
+  }
+  @media (display-mode:standalone){header{padding-top:calc(56px + env(safe-area-inset-top))!important}}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
@@ -225,7 +259,7 @@
     </div>
   </div>
 </header>
-<nav class="tabs"><button data-tab="roteiro" class="on">🗺️ Roteiro</button><button data-tab="mapa">📍 Mapa</button><button data-tab="oque">📌 O que fazer</button><button data-tab="chat">🤖 Chat</button><button data-tab="hoteis">🏨 Hotéis</button><button data-tab="carros">🚗 Carros</button><button data-tab="trens">🚆 Trens</button><button data-tab="passeios">🎟️ Passeios</button><button data-tab="kit">🧰 Kit</button><button data-tab="diario">📔 Diário</button><button data-tab="moedas">💶 Moedas</button><button data-tab="tradutor">💬 Tradutor</button></nav>
+<nav class="tabs"><button data-tab="roteiro" class="on"><span class="ic">🗺️</span><span class="lb">Roteiro</span></button><button data-tab="mapa"><span class="ic">📍</span><span class="lb">Mapa</span></button><button data-tab="oque"><span class="ic">📌</span><span class="lb">O que fazer</span></button><button data-tab="chat"><span class="ic">🤖</span><span class="lb">Chat</span></button><button data-tab="hoteis"><span class="ic">🏨</span><span class="lb">Hotéis</span></button><button data-tab="carros"><span class="ic">🚗</span><span class="lb">Carros</span></button><button data-tab="trens"><span class="ic">🚆</span><span class="lb">Trens</span></button><button data-tab="passeios"><span class="ic">🎟️</span><span class="lb">Passeios</span></button><button data-tab="kit"><span class="ic">🧰</span><span class="lb">Kit</span></button><button data-tab="diario"><span class="ic">📔</span><span class="lb">Diário</span></button><button data-tab="moedas"><span class="ic">💶</span><span class="lb">Moedas</span></button><button data-tab="tradutor"><span class="ic">💬</span><span class="lb">Tradutor</span></button></nav>
 
 <main class="wrap">
   <div class="tool" id="adventbox"><h3 style="margin:0">🎄 Calendário do Advento</h3><div class="muted">Uma porta por dia até o embarque (26/12). Abra a de hoje!</div><div class="advent" id="advent"></div><div class="advfact" id="advfact"></div></div>
