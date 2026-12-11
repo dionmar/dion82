@@ -228,6 +228,72 @@
   }
   #tab-tradutor table.phr{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap}
   @media (display-mode:standalone){header{padding-top:calc(56px + env(safe-area-inset-top))!important}}
+
+  /* ===== APP MOBILE (design system) ===== */
+  .m-only{display:none}
+  @media (max-width:700px){
+    :root{--bg:#f4f5f8;--card:#fff;--ink:#1b1d29;--muted:#7a7f8f;--line:#eceef3;--r:22px;--sh:0 8px 24px -14px rgba(20,20,50,.28)}
+    @media (prefers-color-scheme:dark){:root{--bg:#0f0f17;--card:#1b1b27;--ink:#f1f1f6;--muted:#9a9db0;--line:#2a2a3a}}
+    .m-only{display:block}
+    body{background:var(--bg)!important;background-image:none!important;font-family:-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif!important;padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+    h1,h2,h3,.dday h3{font-family:inherit!important;letter-spacing:-.01em}
+    h2{font-size:22px!important;font-weight:800;margin:26px 0 12px}
+    nav.tabs{display:none!important}
+    /* hero */
+    header{padding:calc(14px + env(safe-area-inset-top)) 18px 120px!important;border-radius:0 0 32px 32px;background:linear-gradient(150deg,#7b4dff 0%,#c447c9 55%,#ff5c8a 100%)!important;animation:none!important}
+    header h1,header>.wrap>p,header .xmas,header .route{display:none!important}
+    header .wrap{padding:0!important}
+    .lights{opacity:.6}
+    .appbar{display:flex!important;align-items:center;justify-content:space-between;position:relative;z-index:3}
+    .appbar button{width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;backdrop-filter:blur(8px)}
+    .appbar .ttl{color:#fff;font-weight:700;font-size:15px;opacity:.9}
+    .greet{position:relative;z-index:3;text-align:center;color:#fff;margin-top:18px}.greet small{opacity:.85;font-size:15px}.greet b{display:block;font-size:26px;font-weight:800;margin-top:2px}
+    header .count{position:relative;z-index:3;justify-content:center;margin-top:14px!important}
+    .sky{opacity:.55}
+    .santa{bottom:30px}
+    /* cards */
+    .tool,.dent,.day,.stat,.clk{background:var(--card)!important;border:0!important;border-radius:var(--r)!important;box-shadow:var(--sh)!important;backdrop-filter:none!important}
+    .act,.tool .act,.tool a.act{border-radius:999px!important;font-weight:700}
+    /* next card */
+    .nextc{margin:-96px 0 18px;position:relative;z-index:4;background:var(--card);border-radius:26px;padding:20px;box-shadow:0 18px 40px -18px rgba(60,20,120,.45)}
+    .nextc .lbl{display:flex;justify-content:space-between;font-size:13px;font-weight:700;letter-spacing:.06em;color:#c447c9}.nextc .lbl span:last-child{color:var(--muted);letter-spacing:0;font-weight:600}
+    .nextc .tt{font-size:23px;font-weight:800;margin:8px 0 4px;line-height:1.15}
+    .nextc .sub{color:var(--muted);font-size:15px}
+    .nextc .meta2{color:var(--muted);font-size:15px;margin-top:10px;display:flex;gap:10px;flex-wrap:wrap}
+    .nextc a.cta{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;height:54px;border-radius:999px;color:#fff;text-decoration:none;font-weight:800;font-size:17px;background:linear-gradient(90deg,#7b4dff,#ff5c8a);box-shadow:0 10px 22px -10px #c447c9}
+    .stat2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+    .stat2 div{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px;text-align:center}
+    .stat2 i{font-style:normal;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:20px}
+    .stat2 b{display:block;font-size:30px;font-weight:800;margin-top:4px}.stat2 small{color:var(--muted);font-size:14px}
+    .sect{font-size:19px;font-weight:800;margin:4px 0 12px}
+    .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:18px 10px;margin-bottom:24px}
+    .quick button{border:0;background:none;color:var(--ink);font:inherit;font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:7px;padding:0}
+    .quick i{font-style:normal;width:54px;height:54px;border-radius:17px;display:grid;place-items:center;font-size:25px}
+    .p1{background:#e8f0ff}.p2{background:#fff1e3}.p3{background:#e3f8f3}.p4{background:#f3ebff}.p5{background:#e7f8e9}.p6{background:#ffe8f0}.p7{background:#fff7d9}.p8{background:#ffe9e9}
+    @media (prefers-color-scheme:dark){.p1,.p2,.p3,.p4,.p5,.p6,.p7,.p8{background:#262636}}
+    .stats{display:none!important}
+    /* bottom nav */
+    .bnav{display:grid!important;grid-template-columns:repeat(5,1fr);align-items:end;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -18px rgba(0,0,0,.3)}
+    .bnav button{border:0;background:none;font:inherit;font-size:11.5px;font-weight:600;color:#a3a7b5;display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 0}
+    .bnav button.on{color:#c447c9}
+    .bnav .fabc{justify-self:center;width:62px;height:62px;border-radius:50%;margin-top:-34px;color:#fff;background:linear-gradient(135deg,#7b4dff,#ff5c8a);box-shadow:0 10px 22px -8px #c447c9;justify-content:center;border:4px solid var(--bg)}
+    .fab{bottom:calc(100px + env(safe-area-inset-bottom))!important}
+    /* drawer */
+    .dmask{position:fixed;inset:0;background:rgba(10,10,25,.45);z-index:80;opacity:0;pointer-events:none;transition:.25s}
+    .drawer{display:flex!important;flex-direction:column;position:fixed;top:0;bottom:0;left:0;width:82vw;max-width:340px;background:var(--card);z-index:81;transform:translateX(-102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding:calc(18px + env(safe-area-inset-top)) 0 0;overflow-y:auto}
+    body.dopen .drawer{transform:none}body.dopen .dmask{opacity:1;pointer-events:auto}
+    .drawer .dh{display:flex;align-items:center;gap:14px;padding:6px 20px 18px;border-bottom:1px solid var(--line)}
+    .drawer .dh img{width:58px;height:58px;border-radius:50%}
+    .drawer .dh b{font-size:19px;display:block}.drawer .dh .chip{display:inline-block;margin-top:4px;font-size:12px;background:var(--bg);border-radius:8px;padding:3px 8px;color:var(--muted)}
+    .drawer .dh button{margin-left:auto;align-self:flex-start;border:0;background:none;color:var(--muted)}
+    .drawer h6{font-size:12px;letter-spacing:.09em;color:#a3a7b5;margin:20px 22px 4px;font-weight:800}
+    .drawer .it{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;font:inherit;color:var(--ink);text-align:left;padding:11px 20px}
+    .drawer .it i{font-style:normal;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:none}
+    .drawer .it span{flex:1;min-width:0}.drawer .it b{display:block;font-weight:600;font-size:16px}.drawer .it small{color:var(--muted);font-size:13.5px}
+    .drawer .it svg{color:#b8bcc8;flex:none}
+    .drawer .foot{margin:auto 16px calc(16px + env(safe-area-inset-bottom));padding:14px;border-radius:18px;background:#f6effe;color:#7b4dff;font-size:13.5px;text-align:center}
+    @media (prefers-color-scheme:dark){.drawer .foot{background:#262636}}
+  }
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
@@ -251,6 +317,8 @@
 </svg></div>
   <svg class="sky" viewBox="0 0 1200 160" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Pontos icônicos da viagem"><g fill="rgba(255,255,255,.32)"><g class="lm" transform="translate(20,0)"><title>Berlim · Portão de Brandemburgo</title><rect x="0" y="95" width="130" height="10"/><rect x="5" y="85" width="120" height="12"/><path d="M45 85 h40 v-10 h-40z"/><path d="M58 75 l7 -10 l7 10z"/><rect x="8" y="105" width="8" height="55"/><rect x="29" y="105" width="8" height="55"/><rect x="50" y="105" width="8" height="55"/><rect x="71" y="105" width="8" height="55"/><rect x="92" y="105" width="8" height="55"/><rect x="113" y="105" width="8" height="55"/></g><g class="lm" transform="translate(180,0)"><title>Munique · Frauenkirche</title><rect x="0" y="70" width="22" height="90"/><rect x="34" y="70" width="22" height="90"/><ellipse cx="11" cy="66" rx="12" ry="16"/><ellipse cx="45" cy="66" rx="12" ry="16"/><rect x="9" y="42" width="4" height="10"/><rect x="43" y="42" width="4" height="10"/><rect x="18" y="110" width="20" height="50"/></g><g class="lm" transform="translate(260,0)"><title>Hallstatt · Alpes austríacos</title><path d="M0 160 L60 60 L85 95 L120 40 L175 160z" fill="rgba(255,255,255,.22)"/><path d="M50 77 L60 60 L70 77 L64 72 L58 79z M110 57 L120 40 L132 60 L124 55 L116 62z" fill="rgba(255,255,255,.55)"/><rect x="80" y="118" width="14" height="42"/><path d="M80 118 L87 88 L94 118z"/><rect x="55" y="138" width="22" height="22"/><path d="M53 138 L66 128 L79 138z"/><rect x="100" y="140" width="20" height="20"/><path d="M98 140 L110 130 L122 140z"/></g><g class="lm" transform="translate(445,0)"><title>Zakopane · Montes Tatra</title><path d="M0 160 L45 95 L95 160z"/><path d="M38 105 l6 -3 M40 112 l14 -6" stroke="rgba(255,255,255,.6)" stroke-width="2"/><circle cx="47" cy="98" r="3"/></g><g class="lm" transform="translate(545,0)"><title>Cracóvia · Basílica de Santa Maria</title><rect x="0" y="60" width="18" height="100"/><path d="M-2 60 L9 15 L20 60z"/><rect x="28" y="80" width="16" height="80"/><path d="M28 80 q8 -14 16 0z"/><rect x="5" y="120" width="35" height="40"/></g><g class="lm" transform="translate(610,0)"><title>Budapeste · Parlamento</title><rect x="0" y="110" width="200" height="50"/><path d="M8 110 l4 -22 l4 22z"/><path d="M32 110 l4 -22 l4 22z"/><path d="M56 110 l4 -22 l4 22z"/><path d="M80 110 l4 -22 l4 22z"/><path d="M128 110 l4 -22 l4 22z"/><path d="M152 110 l4 -22 l4 22z"/><path d="M176 110 l4 -22 l4 22z"/><path d="M200 110 l4 -22 l4 22z"/><rect x="80" y="80" width="40" height="30"/><path d="M78 82 Q100 30 122 82z"/><rect x="98" y="34" width="4" height="16"/></g><g class="lm" transform="translate(830,0)"><title>Praga · Igreja de Týn e Ponte Carlos</title><rect x="0" y="70" width="16" height="90"/><rect x="26" y="70" width="16" height="90"/><path d="M-2 70 L8 25 L18 70z M24 70 L34 25 L44 70z"/><path d="M2 70 l2 -10 l2 10z"/><path d="M8 70 l2 -10 l2 10z"/><path d="M14 70 l2 -10 l2 10z"/><path d="M20 70 l2 -10 l2 10z"/><path d="M26 70 l2 -10 l2 10z"/><path d="M32 70 l2 -10 l2 10z"/><path d="M38 70 l2 -10 l2 10z"/><path d="M50 130 h150 v8 h-150z"/><path d="M55 160 v-22 h28 v22 q-14 -16 -28 0z"/><path d="M91 160 v-22 h28 v22 q-14 -16 -28 0z"/><path d="M127 160 v-22 h28 v22 q-14 -16 -28 0z"/><path d="M163 160 v-22 h28 v22 q-14 -16 -28 0z"/><rect x="185" y="105" width="14" height="25"/><path d="M183 105 L192 85 L201 105z"/></g><g class="lm" transform="translate(1075,0)"><title>Feliz Natal!</title><path d="M30 0 l4 9 l10 0 l-8 6 l3 10 l-9 -6 l-9 6 l3 -10 l-8 -6 l10 0z" fill="#ffd54a" class="star"/><path d="M30 20 L55 60 L42 60 L65 95 L48 95 L75 135 L-15 135 L12 95 L-5 95 L18 60 L5 60z" fill="rgba(80,200,120,.55)"/><rect x="24" y="135" width="12" height="25" fill="rgba(140,90,60,.8)"/><circle class="orn o0" cx="25" cy="50" r="3.2"/><circle class="orn o1" cx="38" cy="70" r="3.2"/><circle class="orn o2" cx="18" cy="85" r="3.2"/><circle class="orn o0" cx="45" cy="110" r="3.2"/><circle class="orn o1" cx="10" cy="118" r="3.2"/><circle class="orn o2" cx="30" cy="100" r="3.2"/><circle class="orn o0" cx="58" cy="125" r="3.2"/><circle class="orn o1" cx="0" cy="128" r="3.2"/></g><g class="lm" transform="translate(1150,0)"><title></title><rect x="0" y="140" width="22" height="20" fill="rgba(255,92,138,.75)"/><rect x="9" y="140" width="4" height="20" fill="#ffd54a"/><rect x="28" y="146" width="16" height="14" fill="rgba(108,140,255,.8)"/><rect x="34" y="146" width="4" height="14" fill="#ffd54a"/></g></g><rect y="157" width="1200" height="3" fill="rgba(255,255,255,.5)"/></svg>
   <div class="wrap">
+    <div class="appbar m-only" style="display:none"><button id="mMenu" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span class="ttl">Eurotrip 2026/27</span><button aria-label="Chat" data-go="chat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></button></div>
+    <div class="greet m-only"><small id="mHello">Olá,</small><b>Dion &amp; Paula</b></div>
     <h1>Eurotrip 2026/27 — Roteiro passo a passo</h1>
     <p>26 dez 2026 → 17 jan 2027 · montado a partir das reservas (LATAM, trens e hotéis)</p>
     <div class="xmas">🎄 Natal na estrada · Réveillon nos Alpes · Ano novo pela Europa Central ✨</div>
@@ -263,6 +331,16 @@
 <nav class="tabs"><button data-tab="roteiro" class="on"><span class="ic">🗺️</span><span class="lb">Roteiro</span></button><button data-tab="mapa"><span class="ic">📍</span><span class="lb">Mapa</span></button><button data-tab="oque"><span class="ic">📌</span><span class="lb">O que fazer</span></button><button data-tab="chat"><span class="ic">🤖</span><span class="lb">Chat</span></button><button data-tab="hoteis"><span class="ic">🏨</span><span class="lb">Hotéis</span></button><button data-tab="carros"><span class="ic">🚗</span><span class="lb">Carros</span></button><button data-tab="trens"><span class="ic">🚆</span><span class="lb">Trens</span></button><button data-tab="passeios"><span class="ic">🎟️</span><span class="lb">Passeios</span></button><button data-tab="kit"><span class="ic">🧰</span><span class="lb">Kit</span></button><button data-tab="diario"><span class="ic">📔</span><span class="lb">Diário</span></button><button data-tab="moedas"><span class="ic">💶</span><span class="lb">Moedas</span></button><button data-tab="tradutor"><span class="ic">💬</span><span class="lb">Tradutor</span></button></nav>
 
 <main class="wrap">
+<div class="m-only">
+  <div class="nextc" id="nextc"></div>
+  <div class="stat2" id="stat2"></div>
+  <div class="sect">Acesso rápido</div>
+  <div class="quick">
+    <button data-go="hoteis"><i class="p1">🏨</i>Hotéis</button><button data-go="trens"><i class="p2">🚆</i>Trens</button><button data-go="carros"><i class="p3">🚗</i>Carros</button><button data-go="passeios"><i class="p4">🎟️</i>Passeios</button>
+    <button data-go="moedas"><i class="p5">💶</i>Moedas</button><button data-go="tradutor"><i class="p6">💬</i>Tradutor</button><button data-go="kit"><i class="p7">🧰</i>Kit</button><button data-go="diario"><i class="p8">📔</i>Diário</button>
+  </div>
+  <div class="sect">Próximos dias</div>
+</div>
   <div class="tool" id="adventbox"><h3 style="margin:0">🎄 Calendário do Advento</h3><div class="muted">Uma porta por dia até o embarque (26/12). Abra a de hoje!</div><div class="advent" id="advent"></div><div class="advfact" id="advfact"></div></div>
 <div class="clocks"><div class="clk" data-tz="America/Sao_Paulo" data-ll="-23.55,-46.63"><div class="c">🇧🇷 Brasil · São Paulo</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Berlin" data-ll="52.52,13.41"><div class="c">🇩🇪 Alemanha · Berlim</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Vienna" data-ll="47.56,13.65"><div class="c">🇦🇹 Áustria · Hallstatt</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Warsaw" data-ll="50.06,19.94"><div class="c">🇵🇱 Polônia · Cracóvia</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Bratislava" data-ll="48.45,18.91"><div class="c">🇸🇰 Eslováquia · B. Štiavnica</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Budapest" data-ll="47.5,19.04"><div class="c">🇭🇺 Hungria · Budapeste</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Prague" data-ll="50.08,14.44"><div class="c">🇨🇿 Tchéquia · Praga</div><div class="h">--:--</div><div class="tp">…</div></div></div>
   <div class="stats">
@@ -931,6 +1009,43 @@
     reset();load();document.querySelector('.tabs button[data-tab="diario"]').addEventListener('click',load);
   })();
 
+
+  // ---- app mobile ----
+  (function(){
+    var go=function(t){var b=document.querySelector('.tabs button[data-tab="'+t+'"]');if(b)b.click();document.body.classList.remove('dopen')};
+    document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}});
+    var open=function(){document.body.classList.add('dopen')},close=function(){document.body.classList.remove('dopen')};
+    $id('mMenu').onclick=open;$id('bMenu').onclick=open;$id('dClose').onclick=close;$id('dmask').onclick=close;
+    function sync(){var m=document.querySelector('main.wrap:not([hidden])'),t=m&&m.id?m.id.slice(4):'roteiro';
+      document.querySelectorAll('.bnav [data-go]').forEach(function(b){b.classList.toggle('on',b.dataset.go===t&&!b.classList.contains('fabc'))});
+      document.querySelectorAll('.drawer .it').forEach(function(b){b.style.background=b.dataset.go===t?'var(--bg)':''})}
+    document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){setTimeout(sync,0)})});sync();
+    var h=+new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo',hour:'numeric',hour12:false});
+    $id('mHello').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+',';
+    var E=[['2026-12-26T23:30-03:00','✈️','Voo LA8070 · GRU → Frankfurt','Reserva LATAM OMDWOG','Chegar ao aeroporto às 20:30','#roteiro','Ver roteiro'],
+      ['2026-12-27T20:00+01:00','🏨','Check-in ibis budget München Ost','Bahnhofstraße 4, Aschheim','4 noites','docs/hotel-munique-ibis.pdf','Abrir voucher'],
+      ['2026-12-31T15:00+01:00','🏨','Holiday Inn Innsbruck · Réveillon','Bernhard-Höfel-Straße 16','1 noite','docs/hotel-innsbruck-holiday-inn.pdf','Abrir voucher'],
+      ['2027-01-01T15:00+01:00','🏨','Metzgerwirt · Bad Goisern','Au 17 · lago de Hallstatt','Café da manhã incluído','docs/hotel-bad-goisern-metzgerwirt.pdf','Abrir voucher'],
+      ['2027-01-02T23:12+01:00','🚆','ICE 906 · München Hbf → Berlim','Plataforma 17 · chega 06:29','Sem reserva de assento','docs/trem-munique-berlim.pdf','Abrir bilhete'],
+      ['2027-01-03T15:00+01:00','🏨','Check-in The Social Hub Berlin','Alexanderstraße 40','2 noites','docs/hotel-berlim-social-hub.pdf','Abrir voucher'],
+      ['2027-01-05T22:11+01:00','🚆','EC 431 · Berlim → Katowice','Plataforma 11 · chega 05:07','Vagão 16 · assentos 62 e 68','docs/trem-berlim-katowice.pdf','Abrir bilhete'],
+      ['2027-01-06T06:00+01:00','🚗','Retirar carro Carwiz · Katowice','Polônia → Eslováquia → Hungria','~1.200 km até 13/01','docs/carro-carwiz-polonia.pdf','Abrir reserva'],
+      ['2027-01-07T12:30+01:00','🎟️','Auschwitz-Birkenau · visita guiada','Sair de Cracóvia até 10:45','Levar passaporte','docs/passeio-auschwitz-ingressos.pdf','Abrir ingressos'],
+      ['2027-01-10T15:00+01:00','🏨','Eurostars Palazzo Zichy · Budapeste','Lőrinc pap tér 2','3 noites · café incluído','docs/hotel-budapeste-eurostars.pdf','Abrir voucher'],
+      ['2027-01-13T19:30+01:00','🚗','Devolver carro · Aeroporto Katowice','Tanque no mesmo nível','Depois táxi até a estação','docs/carro-carwiz-polonia.pdf','Abrir reserva'],
+      ['2027-01-13T21:59+01:00','🚆','EN 417 · Katowice → Praga','Chega 07:36','Vagão 344 · leitos 65 e 66','docs/trem-katowice-praga.pdf','Abrir bilhete'],
+      ['2027-01-14T15:00+01:00','🏨','Check-in Hotel Adler · Praga','V Jirchárích 13','Chegar até 17:00','docs/hotel-praga-adler.pdf','Abrir voucher']];
+    function rel(ms){var m=Math.round(ms/6e4);if(m<60)return 'em '+m+' min';var h=Math.round(m/60);if(h<48)return 'em '+h+' h';return 'em '+Math.round(h/24)+' dias'}
+    function drawNext(){var now=Date.now(),n=E.find(function(e){return new Date(e[0]).getTime()>now-36e5});var box=$id('nextc');
+      if(!n){box.innerHTML='<div class="lbl"><span>🏁 VIAGEM CONCLUÍDA</span></div><div class="tt">Que viagem! 🎉</div><a class="cta" href="#diario" data-go="diario">Ver o diário</a>';return}
+      var d=new Date(n[0]),tz=n[0].endsWith('-03:00')?'America/Sao_Paulo':'Europe/Berlin';
+      var when=d.toLocaleString('pt-BR',{timeZone:tz,weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+      box.innerHTML='<div class="lbl"><span>'+n[1]+' PRÓXIMO COMPROMISSO</span><span>'+rel(d-now)+'</span></div><div class="tt">'+n[2]+'</div><div class="sub">'+n[3]+'</div><div class="meta2"><span>🗓️ '+when+'</span><span>•</span><span>'+n[4]+'</span></div><a class="cta" href="'+n[5]+'"'+(n[5][0]==='#'?' data-go="'+n[5].slice(1)+'"':' target="_blank"')+'>▶ '+n[6]+'</a>'}
+    var dd=Math.ceil((new Date('2026-12-26T23:30-03:00')-Date.now())/864e5);
+    $id('stat2').innerHTML=(dd>0?'<div><i class="p1">🗓️</i><b>'+dd+'</b><small>dias para embarcar</small></div>':'<div><i class="p1">🗓️</i><b>'+Math.min(22,1-dd)+'/22</b><small>dia da viagem</small></div>')+'<div><i class="p3">🌍</i><b>6</b><small>países</small></div><div><i class="p2">🚆</i><b>3</b><small>trens noturnos</small></div><div><i class="p6">🏨</i><b>22</b><small>noites fora</small></div>';
+    drawNext();setInterval(drawNext,6e4);
+  })();
+
   // ---- moedas ----
   var rates={EUR:1,PLN:4.25,HUF:395,CZK:25,BRL:6.3}, src='aproximadas (offline)';
   try{var c=JSON.parse(localStorage.getItem('fx-rates'));if(c){rates=c.r;src='salvas em '+c.d}}catch(e){}
@@ -1029,6 +1144,22 @@ document.querySelectorAll('.cp').forEach(function(b){b.onclick=function(){naviga
   document.getElementById('micFx').onclick=function(){var v=sel.value.split('|');listen(this,v[1],v[0],'pt','pt-BR')};
 })();
 </script>
+<div class="dmask m-only" id="dmask"></div>
+<aside class="drawer m-only" style="display:none" aria-label="Menu">
+  <div class="dh"><img src="apple-touch-icon.png" alt=""><div><b>Eurotrip 2026/27</b><span class="chip">Dion &amp; Paula · viajantes</span></div><button id="dClose" aria-label="Fechar"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <h6>VIAGEM</h6><button class="it" data-go="roteiro"><i class="p1">🗺️</i><span><b>Roteiro</b><small>Dia a dia, passo a passo</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="it" data-go="mapa"><i class="p3">📍</i><span><b>Mapa</b><small>Rota, hotéis e paradas</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="it" data-go="chat"><i class="p4">🤖</i><span><b>Chat</b><small>Pergunte qualquer coisa da viagem</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  <h6>RESERVAS</h6><button class="it" data-go="hoteis"><i class="p1">🏨</i><span><b>Hotéis</b><small>Endereços, check-in e vouchers</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="it" data-go="trens"><i class="p2">🚆</i><span><b>Trens</b><small>Bilhetes, vagões e assentos</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="it" data-go="carros"><i class="p3">🚗</i><span><b>Carros</b><small>Retirada e devolução</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="it" data-go="passeios"><i class="p4">🎟️</i><span><b>Passeios</b><small>Ingressos e vouchers</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  <h6>FERRAMENTAS</h6><button class="it" data-go="moedas"><i class="p5">💶</i><span><b>Moedas</b><small>EUR, PLN, HUF, CZK e BRL</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="it" data-go="tradutor"><i class="p6">💬</i><span><b>Tradutor</b><small>Texto e voz</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="it" data-go="kit"><i class="p7">🧰</i><span><b>Kit da viagem</b><small>Mala, vinhetas, emergência, frases, quiz</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  <h6>COMPARTILHADO</h6><button class="it" data-go="oque"><i class="p8">📌</i><span><b>O que fazer</b><small>Dicas por país, todos editam</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="it" data-go="diario"><i class="p2">📔</i><span><b>Diário</b><small>Fotos e memórias de cada dia</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  <div class="foot">📲 Instale: Compartilhar → <b>Adicionar à Tela de Início</b></div>
+</aside>
+<nav class="bnav m-only" style="display:none">
+  <button data-go="roteiro"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
+  <button data-go="hoteis"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>Hotéis</button>
+  <button class="fabc" data-go="chat" aria-label="Chat"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></button>
+  <button data-go="mapa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Mapa</button>
+  <button id="bMenu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+</nav>
 <button class="fab" id="fab" aria-label="Voltar ao topo">↑</button>
 <script>
 (function(){
