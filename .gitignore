@@ -7,3 +7,4 @@
 *.webp
 .env
 !docs/*.pdf
+!apple-touch-icon.png
