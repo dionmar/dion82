@@ -304,7 +304,11 @@
 a.nav2{display:inline-block;text-decoration:none;background:#2fa37a!important}a.waze{background:#33ccff!important}
 .chatimg{max-width:180px;border-radius:12px;display:block;margin-bottom:6px}
 </style>
-<style>.rfr{cursor:pointer;font-size:20px;font-weight:700}.rfr.spin{animation:rf .8s linear infinite}@keyframes rf{to{transform:rotate(360deg)}}.thm{cursor:pointer}.thm-d{position:fixed;top:14px;right:14px;z-index:60;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.18);backdrop-filter:blur(8px);font-size:20px}@media (max-width:700px){.thm-d{display:none}}</style>
+<style>.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.acts .act{display:flex!important;align-items:center;justify-content:center;gap:6px;margin:0!important;padding:10px 12px!important;min-height:44px;border:0;border-radius:14px!important;font:700 14px/1.2 system-ui,-apple-system,sans-serif!important;text-decoration:none!important;color:#fff!important;background:#6c4cff!important;cursor:pointer;white-space:nowrap;box-sizing:border-box}
+.acts .act.pri{grid-column:1/-1;order:-1;background:linear-gradient(90deg,#6c4cff,#ff5c8a)!important}
+.acts .act.nav2{background:#2fa37a!important}.acts .act.waze{background:#1fb6e8!important}.acts .act.gr{background:#8a86a3!important}
+.rfr{cursor:pointer;font-size:20px;font-weight:700}.rfr.spin{animation:rf .8s linear infinite}@keyframes rf{to{transform:rotate(360deg)}}.thm{cursor:pointer}.thm-d{position:fixed;top:14px;right:14px;z-index:60;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.18);backdrop-filter:blur(8px);font-size:20px}@media (max-width:700px){.thm-d{display:none}}</style>
 </head>
 <body>
 <div class="dmask m-only" id="dmask"></div>
@@ -1283,6 +1287,9 @@ document.querySelectorAll('.cp').forEach(function(b){b.onclick=function(){naviga
     g.href='https://www.google.com/maps/dir/?api=1&travelmode=driving&destination='+q;g.textContent='🧭 Rota';
     var w=document.createElement('a');w.className='act nav2 waze';w.target='_blank';w.rel='noopener';w.href='https://waze.com/ul?q='+q+'&navigate=yes';w.textContent='Waze';
     a.after(' ',g,' ',w)});
+  document.querySelectorAll('.tool').forEach(function(t){var l=[].filter.call(t.children,function(e){return e.matches('a.act,button.act.cp')});if(l.length<2)return;
+    var d=document.createElement('div');d.className='acts';t.insertBefore(d,l[0]);l.forEach(function(e){e.removeAttribute('style');if(e.matches('a[href^="docs/"]'))e.classList.add('pri');if(e.matches('.cp'))e.classList.add('gr');d.appendChild(e)});
+    [].slice.call(t.childNodes).forEach(function(n){if(n.nodeType===3&&!n.textContent.trim()&&n.previousSibling===d)n.remove()})});
   // alertas
   var E=[['2026-12-26T23:30-03:00','✈️','Voo LA8070 GRU → Frankfurt','Estar no aeroporto às 20:30 com passaportes'],
     ['2026-12-27T20:00+01:00','🏨','Check-in ibis München','Bahnhofstraße 4, Aschheim'],
