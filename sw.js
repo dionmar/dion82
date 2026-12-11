@@ -1,4 +1,4 @@
-const V='eurotrip-v1';
+const V='eurotrip-v2';
 const PRE=['/','/manifest.json','/favicon.svg','/apple-touch-icon.png','/docs/carro-alamo-alemanha.pdf','/docs/carro-carwiz-polonia.pdf','/docs/hotel-bad-goisern-metzgerwirt.pdf','/docs/hotel-berlim-social-hub.pdf','/docs/hotel-budapeste-eurostars.pdf','/docs/hotel-innsbruck-holiday-inn.pdf','/docs/hotel-munique-ibis.pdf','/docs/hotel-praga-adler.pdf','/docs/passeio-auschwitz-fatura.pdf','/docs/passeio-auschwitz-ingressos.pdf','/docs/trem-berlim-katowice.pdf','/docs/trem-katowice-praga.pdf','/docs/trem-munique-berlim.pdf'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(PRE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
