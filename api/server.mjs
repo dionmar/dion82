@@ -159,13 +159,20 @@ http.createServer(async (req, res) => {
   if (limited(ip)) { res.writeHead(429); return res.end("Muitas perguntas nesta hora, tente mais tarde."); }
   if (!hasKey) { res.writeHead(503); return res.end("IA não configurada"); }
   let body = "";
-  for await (const c of req) { body += c; if (body.length > 100e3) { res.writeHead(413); return res.end(); } }
-  let msgs;
-  try { msgs = JSON.parse(body).messages; } catch { res.writeHead(400); return res.end(); }
+  for await (const c of req) { body += c; if (body.length > 2.5e6) { res.writeHead(413); return res.end(); } }
+  let msgs, img;
+  try { const j = JSON.parse(body); msgs = j.messages; img = j.image; } catch { res.writeHead(400); return res.end(); }
+  if (!img && body.length > 100e3) { res.writeHead(413); return res.end(); }
   msgs = (Array.isArray(msgs) ? msgs : []).slice(-20)
     .filter(m => (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.trim())
     .map(m => ({ role: m.role, content: m.content.slice(0, 4000) }));
   if (!msgs.length || msgs[msgs.length - 1].role !== "user") { res.writeHead(400); return res.end(); }
+  if (typeof img === "string") {
+    const im = img.match(/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$/);
+    if (!im) { res.writeHead(400); return res.end(); }
+    const last = msgs[msgs.length - 1];
+    last.content = [{ type: "image", source: { type: "base64", media_type: "image/" + im[1], data: im[2] } }, { type: "text", text: last.content }];
+  }
 
   res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-cache", "x-accel-buffering": "no" });
   const send = o => res.write(`data: ${JSON.stringify(o)}\n\n`);

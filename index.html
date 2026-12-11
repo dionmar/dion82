@@ -296,6 +296,12 @@
   }
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+#alerts .al{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid #eee}#alerts .al:first-child{border-top:0}#alerts .al b{display:block}#alerts .al .in{margin-left:auto;font-weight:700;color:#6c4cff;white-space:nowrap;font-size:13px}
+#snow .sw{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid #eee;font-size:14px}#snow .sw:first-child{border-top:0}.warn{color:#c0392b;font-weight:700}
+a.nav2{display:inline-block;text-decoration:none;background:#2fa37a!important}a.waze{background:#33ccff!important}
+.chatimg{max-width:180px;border-radius:12px;display:block;margin-bottom:6px}
+</style>
 </head>
 <body>
 <div class="dmask m-only" id="dmask"></div>
@@ -357,6 +363,8 @@
   </div>
   <div class="sect">Próximos dias</div>
 </div>
+  <div class="tool" id="alertbox"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">🔔 Alertas das próximas 24h</h3><button class="act" id="notifBtn" style="font-size:13px;padding:6px 12px">Ativar notificações</button></div><div id="alerts"></div></div>
+  <div class="tool" id="snowbox"><h3 style="margin:0">❄️ Neve e estradas (próximos 7 dias)</h3><div class="muted">Previsão nos trechos de montanha do roteiro.</div><div id="snow" class="muted">Carregando…</div></div>
   <div class="tool" id="adventbox"><h3 style="margin:0">🎄 Calendário do Advento</h3><div class="muted">Uma porta por dia até o embarque (26/12). Abra a de hoje!</div><div class="advent" id="advent"></div><div class="advfact" id="advfact"></div></div>
 <div class="clocks"><div class="clk" data-tz="America/Sao_Paulo" data-ll="-23.55,-46.63"><div class="c">🇧🇷 Brasil · São Paulo</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Berlin" data-ll="52.52,13.41"><div class="c">🇩🇪 Alemanha · Berlim</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Vienna" data-ll="47.56,13.65"><div class="c">🇦🇹 Áustria · Hallstatt</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Warsaw" data-ll="50.06,19.94"><div class="c">🇵🇱 Polônia · Cracóvia</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Bratislava" data-ll="48.45,18.91"><div class="c">🇸🇰 Eslováquia · B. Štiavnica</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Budapest" data-ll="47.5,19.04"><div class="c">🇭🇺 Hungria · Budapeste</div><div class="h">--:--</div><div class="tp">…</div></div><div class="clk" data-tz="Europe/Prague" data-ll="50.08,14.44"><div class="c">🇨🇿 Tchéquia · Praga</div><div class="h">--:--</div><div class="tp">…</div></div></div>
   <div class="stats">
@@ -784,7 +792,7 @@
     <p class="muted" id="chatMode">Escreva ou toque no microfone e fale.</p>
     <div id="chatLog" class="chatlog"></div>
     <div class="chips" id="chips"></div>
-    <div class="chatin"><button class="act mic" id="chatMic" title="Falar">🎤</button><input id="chatQ" placeholder="Ex.: que horas sai o trem para Katowice?"><button class="act" id="chatSend">➤</button></div>
+    <div class="chatin"><button class="act mic" id="chatMic" title="Falar">🎤</button><button class="act mic" id="chatCam" title="Foto de cardápio ou placa">📷</button><input type="file" id="camIn" accept="image/*" capture="environment" hidden><input id="chatQ" placeholder="Ex.: que horas sai o trem para Katowice?"><button class="act" id="chatSend">➤</button></div>
     <label class="muted"><input type="checkbox" id="chatTts" checked style="width:auto"> 🔊 Ler respostas em voz alta</label>
   </div>
 </main>
@@ -1224,11 +1232,68 @@ document.querySelectorAll('.cp').forEach(function(b){b.onclick=function(){naviga
     }).then(function(){hist.push({role:'assistant',content:acc});speak(acc)}).catch(function(){var r=local(text);b.classList.remove('typing');b.innerHTML=md('(sem IA agora, resultado da busca)\n\n'+r);hist.push({role:'assistant',content:r})});
   }
   document.getElementById('chatSend').onclick=function(){ask(q.value)};
+  var camIn=document.getElementById('camIn');document.getElementById('chatCam').onclick=function(){if(!ai){mode.textContent='A câmera tradutora precisa da IA online.';return}camIn.click()};
+  camIn.onchange=function(){var f=camIn.files[0];camIn.value='';if(!f)return;var im=new Image();im.onload=function(){var k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);
+    var data=c.toDataURL('image/jpeg',0.8),text=q.value.trim()||'Traduza esta foto para o português. Se for cardápio, explique cada prato e diga quais valem a pena; se for placa ou aviso, explique o que significa.';q.value='';
+    add('u','<img class="chatimg" src="'+data+'">'+esc(text));var b=add('a typing',''),acc='',h2=hist.slice();h2.push({role:'user',content:text});
+    fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:h2,image:data})}).then(function(res){if(!res.ok)throw res.status;var rd=res.body.getReader(),dec=new TextDecoder(),buf='';
+      return (function pump(){return rd.read().then(function(x){if(x.done)return;buf+=dec.decode(x.value,{stream:true});var parts=buf.split('\n\n');buf=parts.pop();
+        parts.forEach(function(p){if(p.indexOf('data: ')!==0)return;var o=JSON.parse(p.slice(6));if(o.t){acc+=o.t;b.classList.remove('typing');b.innerHTML=md(acc);log.scrollTop=log.scrollHeight}if(o.error){acc+=o.error;b.innerHTML=md(acc)}});return pump()})})()})
+    .then(function(){hist.push({role:'user',content:'[foto enviada] '+text});hist.push({role:'assistant',content:acc})}).catch(function(){b.classList.remove('typing');b.textContent='Não consegui analisar a foto agora. Tente de novo.'})};im.src=URL.createObjectURL(f)};
   q.addEventListener('keydown',function(e){if(e.key==='Enter')ask(q.value)});
   ['Qual o próximo passo de hoje?','Que horas sai o trem para Katowice?','Endereço do hotel em Praga','Onde devolvo o carro na Polônia?','Que horas é Auschwitz?'].forEach(function(t){var c=document.createElement('button');c.textContent=t;c.onclick=function(){ask(t)};document.getElementById('chips').appendChild(c)});
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=document.getElementById('chatMic');
   mic.onclick=function(){if(!SR){mode.textContent='Seu navegador não suporta voz. Use Chrome (Android) ou Safari (iPhone).';return}
     var r=new SR();r.lang='pt-BR';mic.classList.add('rec');r.onresult=function(e){ask(e.results[0][0].transcript)};r.onerror=function(e){if(e.error==='not-allowed')mode.textContent='Permita o microfone nas configurações do navegador.'};r.onend=function(){mic.classList.remove('rec')};r.start()};
+})();
+</script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  // offline
+  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(function(){});
+  // navegação: Google Maps rota + Waze ao lado de cada "📍"
+  document.querySelectorAll('a[href*="google.com/maps/search/?api=1&query="]').forEach(function(a){
+    var q=a.href.split('query=')[1];var g=document.createElement('a');g.className='act nav2';g.target='_blank';g.rel='noopener';
+    g.href='https://www.google.com/maps/dir/?api=1&travelmode=driving&destination='+q;g.textContent='🧭 Rota';
+    var w=document.createElement('a');w.className='act nav2 waze';w.target='_blank';w.rel='noopener';w.href='https://waze.com/ul?q='+q+'&navigate=yes';w.textContent='Waze';
+    a.after(' ',g,' ',w)});
+  // alertas
+  var E=[['2026-12-26T23:30-03:00','✈️','Voo LA8070 GRU → Frankfurt','Estar no aeroporto às 20:30 com passaportes'],
+    ['2026-12-27T20:00+01:00','🏨','Check-in ibis München','Bahnhofstraße 4, Aschheim'],
+    ['2026-12-31T11:00+01:00','🧳','Check-out ibis München','Seguir para Innsbruck'],
+    ['2026-12-31T15:00+01:00','🏨','Check-in Holiday Inn Innsbruck','Réveillon!'],
+    ['2027-01-01T11:00+01:00','🧳','Check-out Innsbruck','Estrada até Bad Goisern: veja a neve'],
+    ['2027-01-02T23:12+01:00','🚆','ICE 906 München → Berlim','Chegar às 22:40 · plataforma 17'],
+    ['2027-01-05T12:00+01:00','🧳','Check-out Social Hub Berlin','Trem só às 22:11'],
+    ['2027-01-05T22:11+01:00','🚆','EC 431 Berlim → Katowice','Chegar às 21:40 · vagão 16'],
+    ['2027-01-06T06:00+01:00','🚗','Retirar carro Carwiz Katowice','Conferir vinhetas SK/HU'],
+    ['2027-01-07T10:45+01:00','🚗','Sair de Cracóvia para Auschwitz','Visita 12:30 · levar passaporte'],
+    ['2027-01-10T15:00+01:00','🏨','Check-in Eurostars Budapeste','Lőrinc pap tér 2'],
+    ['2027-01-13T12:00+01:00','🧳','Check-out Eurostars Budapeste','Devolver carro em Katowice até 19:30'],
+    ['2027-01-13T19:30+01:00','🚗','Devolver carro · Aeroporto Katowice','Tanque no mesmo nível'],
+    ['2027-01-13T21:59+01:00','🚆','EN 417 Katowice → Praga','Vagão 344 · leitos 65 e 66'],
+    ['2027-01-14T15:00+01:00','🏨','Check-in Hotel Adler Praga','Chegar até 17:00']];
+  function rel(ms){var m=Math.round(ms/6e4);if(m<60)return m+' min';return Math.floor(m/60)+'h'+String(m%60).padStart(2,'0')}
+  function sent(){try{return JSON.parse(localStorage.getItem('notif-sent'))||{}}catch(e){return {}}}
+  function notify(t,b,k){var s=sent();if(s[k])return;s[k]=1;localStorage.setItem('notif-sent',JSON.stringify(s));
+    if(!window.Notification||Notification.permission!=='granted')return;
+    (navigator.serviceWorker&&navigator.serviceWorker.ready?navigator.serviceWorker.ready.then(function(r){return r.showNotification(t,{body:b,icon:'/apple-touch-icon.png'})}):Promise.reject()).catch(function(){try{new Notification(t,{body:b})}catch(e){}})}
+  function draw(){var now=Date.now(),list=E.filter(function(e){var d=new Date(e[0])-now;return d>-18e5&&d<864e5});
+    $('alerts').innerHTML=list.length?list.map(function(e){var d=new Date(e[0])-now;return '<div class="al"><span style="font-size:22px">'+e[1]+'</span><div><b>'+e[2]+'</b><span class="muted">'+e[3]+'</span></div><span class="in">'+(d>0?'em '+rel(d):'agora')+'</span></div>'}).join(''):'<div class="muted">Nada nas próximas 24 horas. 😌</div>';
+    E.forEach(function(e){var d=new Date(e[0])-now;if(d>0&&d<2*36e5)notify(e[1]+' '+e[2]+' em '+rel(d),e[3],e[0]+'2h');if(d>0&&d<18e5)notify(e[1]+' '+e[2]+' em '+rel(d),e[3],e[0]+'30')})}
+  var nb=$('notifBtn');function nbs(){if(!window.Notification){nb.textContent='Instale o app para notificar';nb.disabled=true}else if(Notification.permission==='granted'){nb.textContent='✓ Notificações ativas';nb.disabled=true}}
+  nb.onclick=function(){if(window.Notification)Notification.requestPermission().then(nbs)};nbs();
+  draw();setInterval(draw,6e4);
+  // neve
+  var P=[['Innsbruck → Bad Goisern',47.27,11.39],['Hallstatt',47.56,13.65],['Zakopane',49.30,19.95],['Štrbské Pleso (Tatras)',49.12,20.06],['Vlkolínec',49.04,19.28]];
+  fetch('https://api.open-meteo.com/v1/forecast?latitude='+P.map(function(x){return x[1]}).join(',')+'&longitude='+P.map(function(x){return x[2]}).join(',')+'&daily=snowfall_sum,temperature_2m_min&forecast_days=7&timezone=Europe%2FBerlin').then(function(r){return r.json()}).then(function(j){
+    if(!Array.isArray(j))j=[j];var any=false;
+    $('snow').innerHTML=P.map(function(p,i){var d=j[i].daily,mx=0,di=0,tot=0,mn=99;d.snowfall_sum.forEach(function(v,k){tot+=v||0;if(v>mx){mx=v;di=k}});d.temperature_2m_min.forEach(function(v){if(v<mn)mn=v});
+      var w=mx>=5;if(w)any=true;var day=new Date(d.time[di]+'T12:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit'});
+      return '<div class="sw"><span>'+p[0]+'</span><span'+(w?' class="warn"':'')+'>'+(tot<0.5?'sem neve':'❄️ '+Math.round(tot)+' cm'+(mx>=1?' (pico '+day+')':''))+' · mín '+Math.round(mn)+'°</span></div>'}).join('')+
+      '<div class="muted" style="margin-top:8px">'+(any?'⚠️ <b>Neve forte prevista.</b> Pneus de inverno são obrigatórios na Áustria/Eslováquia; leve correntes, dirija devagar e confira <a href="https://www.oeamtc.at/verkehrsservice/" target="_blank" rel="noopener">ÖAMTC</a> / <a href="https://www.zjazdnost.sk/" target="_blank" rel="noopener">zjazdnost.sk</a>.':'Estradas sem alerta de neve forte. Ainda assim, pneus de inverno são obrigatórios na região.')+'</div>'
+  }).catch(function(){$('snow').textContent='Sem conexão para a previsão.'});
 })();
 </script>
 </body>
