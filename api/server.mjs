@@ -38,6 +38,11 @@ const TODO = process.env.TODO_FILE || "/data/todo.json";
 let todos = [];
 try { todos = JSON.parse(fs.readFileSync(TODO, "utf8")); } catch {}
 const saveTodos = () => { try { fs.writeFileSync(TODO + ".tmp", JSON.stringify(todos)); fs.renameSync(TODO + ".tmp", TODO); } catch (e) { console.error("todo save", e.message); } };
+// ===== Checklist de mala compartilhado =====
+const PACK = process.env.PACK_FILE || "/data/pack.json";
+let pack = {};
+try { pack = JSON.parse(fs.readFileSync(PACK, "utf8")); } catch {}
+const savePack = () => { try { fs.writeFileSync(PACK + ".tmp", JSON.stringify(pack)); fs.renameSync(PACK + ".tmp", PACK); } catch (e) { console.error("pack save", e.message); } };
 const COUNTRIES = ["de", "at", "pl", "sk", "hu", "cz"];
 const CATS = ["passeio", "restaurante", "lugar", "compras", "outro"];
 const str = (v, n) => (typeof v === "string" ? v.trim().slice(0, n) : "");
@@ -99,6 +104,19 @@ async function readJson(req, max = 20e3) {
 
 http.createServer(async (req, res) => {
   const ipOf = () => req.headers["x-forwarded-for"]?.split(",")[0] || req.socket.remoteAddress;
+  if (req.url === "/api/pack") {
+    const json = (code, o) => { res.writeHead(code, { "content-type": "application/json", "cache-control": "no-store" }); res.end(JSON.stringify(o)); };
+    if (req.method === "GET") return json(200, pack);
+    if (req.method === "PUT") {
+      if (limited("p:" + ipOf(), 600)) return json(429, {});
+      let b = ""; for await (const c of req) { b += c; if (b.length > 2000) return json(413, {}); }
+      try { b = JSON.parse(b); } catch { return json(400, {}); }
+      if (!/^p\d{1,3}$/.test(b.id || "")) return json(400, {});
+      if (b.done) pack[b.id] = { by: String(b.by || "").slice(0, 30), ts: Date.now() }; else delete pack[b.id];
+      savePack(); return json(200, pack);
+    }
+    return json(405, {});
+  }
   const dm = req.url.match(/^\/api\/diary(?:\/(img\/)?([a-z0-9]+(?:\.(?:jpg|png|webp))?))?$/);
   if (dm) {
     const json = (code, o) => { res.writeHead(code, { "content-type": "application/json", "cache-control": "no-store" }); res.end(JSON.stringify(o)); };

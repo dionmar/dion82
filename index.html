@@ -992,7 +992,11 @@ a.nav2{display:inline-block;text-decoration:none;background:#2fa37a!important}a.
     Object.keys(G).forEach(function(k){h+='<div class="todocat">'+k+'</div>';G[k].forEach(function(t){var id='p'+(n++);h+='<label'+(st[id]?' class="ok"':'')+'><input type="checkbox" data-id="'+id+'"'+(st[id]?' checked':'')+'><span>'+t+'</span></label>'})});
     box.insertAdjacentHTML('beforeend',h+'<div class="muted" id="packtxt"></div>');
     function upd(){var c=box.querySelectorAll('input:checked').length;$id('packfill').style.width=(c/n*100)+'%';$id('packtxt').textContent=c+' de '+n+' itens prontos'+(c===n?' 🎉':'')}
-    box.addEventListener('change',function(e){var i=e.target;if(!i.dataset.id)return;st[i.dataset.id]=i.checked;i.parentNode.classList.toggle('ok',i.checked);localStorage.setItem('pack',JSON.stringify(st));upd()});upd();
+    function paint(o){st={};Object.keys(o).forEach(function(k){if(o[k])st[k]=o[k]});localStorage.setItem('pack',JSON.stringify(st));box.querySelectorAll('input[data-id]').forEach(function(i){var v=!!st[i.dataset.id];i.checked=v;i.parentNode.classList.toggle('ok',v);var b=st[i.dataset.id]&&st[i.dataset.id].by;i.parentNode.title=b?'marcado por '+b:''});upd()}
+    function pull(){fetch('/api/pack',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(o){if(o)paint(o)}).catch(function(){})}
+    box.addEventListener('change',function(e){var i=e.target;if(!i.dataset.id)return;i.parentNode.classList.toggle('ok',i.checked);upd();
+      fetch('/api/pack',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({id:i.dataset.id,done:i.checked,by:localStorage.getItem('todo-by')||''})}).then(function(r){return r.json()}).then(paint).catch(function(){st[i.dataset.id]=i.checked;localStorage.setItem('pack',JSON.stringify(st))})});
+    upd();pull();setInterval(function(){if(!document.hidden)pull()},15000);document.addEventListener('visibilitychange',function(){if(!document.hidden)pull()});
   })();
 
   // ---- Hotel de hoje (SOS) ----
