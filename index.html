@@ -1320,7 +1320,7 @@ document.querySelectorAll('.cp').forEach(function(b){b.onclick=function(){naviga
 <script>
 (function(){
   var Q='(prefers-color-scheme:dark)',mq=matchMedia(Q),rules=[];
-  [].forEach.call(document.styleSheets,function(sh){try{[].forEach.call(sh.cssRules,function(r){if(r.media&&/prefers-color-scheme:\s*dark/.test(r.media.mediaText))rules.push(r)})}catch(e){}});
+  function walk(l){[].forEach.call(l,function(r){if(r.media){if(/prefers-color-scheme:\s*dark/.test(r.media.mediaText))rules.push(r);else if(r.cssRules)walk(r.cssRules)}})}[].forEach.call(document.styleSheets,function(sh){try{walk(sh.cssRules)}catch(e){}});
   function dark(){var t=localStorage.getItem('theme');return t?t==='dark':mq.matches}
   function apply(){var d=dark(),t=localStorage.getItem('theme');
     rules.forEach(function(r){r.media.mediaText=t?(d?'all':'not all'):Q});
