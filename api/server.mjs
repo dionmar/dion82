@@ -183,7 +183,7 @@ http.createServer(async (req, res) => {
   if (!img && body.length > 100e3) { res.writeHead(413); return res.end(); }
   msgs = (Array.isArray(msgs) ? msgs : []).slice(-20)
     .filter(m => (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.trim())
-    .map(m => ({ role: m.role, content: m.content.slice(0, 4000) }));
+    .map(m => ({ role: m.role, content: m.content.slice(0, 6000) }));
   if (!msgs.length || msgs[msgs.length - 1].role !== "user") { res.writeHead(400); return res.end(); }
   if (typeof img === "string") {
     const im = img.match(/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$/);

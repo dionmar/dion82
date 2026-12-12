@@ -304,7 +304,8 @@
 a.nav2{display:inline-block;text-decoration:none;background:#2fa37a!important}a.waze{background:#33ccff!important}
 .chatimg{max-width:180px;border-radius:12px;display:block;margin-bottom:6px}
 </style>
-<style>.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+<style>.menucta{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;text-align:left;width:100%;margin:0 0 14px;padding:14px 16px;border:0;border-radius:20px;color:#fff;cursor:pointer;background:linear-gradient(120deg,#ff8a3d,#ff5c8a 55%,#c447c9);box-shadow:0 10px 24px -12px rgba(255,92,138,.7);font:inherit}.menucta span{grid-row:span 2;font-size:30px}.menucta b{font-size:17px}.menucta small{opacity:.9;font-size:13px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .acts .act{display:flex!important;align-items:center;justify-content:center;gap:6px;margin:0!important;padding:10px 12px!important;min-height:44px;border:0;border-radius:14px!important;font:700 14px/1.2 system-ui,-apple-system,sans-serif!important;text-decoration:none!important;color:#fff!important;background:#6c4cff!important;cursor:pointer;white-space:nowrap;box-sizing:border-box}
 .acts .act.pri{grid-column:1/-1;order:-1;background:linear-gradient(90deg,#6c4cff,#ff5c8a)!important}
 .acts .act.nav2{background:#2fa37a!important}.cmchip{display:inline-block;margin:6px 0 2px;padding:4px 10px;border-radius:999px;background:#1a9e4a;color:#fff!important;font:700 12px/1.3 system-ui,sans-serif;text-decoration:none!important}.acts .act.cmap{background:#1a9e4a!important;grid-column:1/-1}.acts .act.waze{background:#1fb6e8!important}.acts .act.gr{background:#8a86a3!important}
@@ -382,6 +383,7 @@ a.nav2{display:inline-block;text-decoration:none;background:#2fa37a!important}a.
   <div class="nextc" id="nextc"></div>
   <div class="stat2" id="stat2"></div>
   <div class="sect">Acesso rápido</div>
+ <button class="menucta" onclick="menuCam()"><span>📷</span><b>Traduzir cardápio</b><small>Foto do cardápio → tradução, ingredientes e preço em R$</small></button>
   <div class="quick">
     <button data-go="hoteis"><i class="p1">🏨</i>Hotéis</button><button data-go="trens"><i class="p2">🚆</i>Trens</button><button data-go="carros"><i class="p3">🚗</i>Carros</button><button data-go="passeios"><i class="p4">🎟️</i>Passeios</button>
     <button data-go="moedas"><i class="p5">💶</i>Moedas</button><button data-go="tradutor"><i class="p6">💬</i>Tradutor</button><button data-go="kit"><i class="p7">🧰</i>Kit</button><button data-go="diario"><i class="p8">📔</i>Diário</button>
@@ -817,7 +819,7 @@ a.nav2{display:inline-block;text-decoration:none;background:#2fa37a!important}a.
     <p class="muted" id="chatMode">Escreva ou toque no microfone e fale.</p>
     <div id="chatLog" class="chatlog"></div>
     <div class="chips" id="chips"></div>
-    <div class="chatin"><button class="act mic" id="chatMic" title="Falar">🎤</button><button class="act mic" id="chatCam" title="Foto de cardápio ou placa">📷</button><input type="file" id="camIn" accept="image/*" capture="environment" hidden><input id="chatQ" placeholder="Ex.: que horas sai o trem para Katowice?"><button class="act" id="chatSend">➤</button></div>
+    <div class="chatin"><button class="act mic" id="chatMic" title="Falar">🎤</button><button class="act mic" id="chatCam" title="Foto de cardápio ou placa">📷</button><input type="file" id="camIn" accept="image/*" hidden><input id="chatQ" placeholder="Ex.: que horas sai o trem para Katowice?"><button class="act" id="chatSend">➤</button></div>
     <label class="muted"><input type="checkbox" id="chatTts" checked style="width:auto"> 🔊 Ler respostas em voz alta</label>
   </div>
 </main>
@@ -837,6 +839,7 @@ a.nav2{display:inline-block;text-decoration:none;background:#2fa37a!important}a.
 </main>
 
 <main class="wrap" id="tab-tradutor" hidden>
+  <button class="menucta" onclick="menuCam()"><span>📷</span><b>Traduzir cardápio</b><small>Foto do cardápio → tradução, ingredientes e preço em R$</small></button>
   <div class="tool">
     <h2 style="margin-top:0">Tradutor</h2>
     <div class="cur"><label>Traduzir para</label><select id="tlang">
@@ -1261,6 +1264,10 @@ document.querySelectorAll('.cp').forEach(function(b){b.onclick=function(){naviga
     }).then(function(){hist.push({role:'assistant',content:acc});speak(acc)}).catch(function(){var r=local(text);b.classList.remove('typing');b.innerHTML=md('(sem IA agora, resultado da busca)\n\n'+r);hist.push({role:'assistant',content:r})});
   }
   document.getElementById('chatSend').onclick=function(){ask(q.value)};
+  window.menuCam=function(){var r={};try{r=JSON.parse(localStorage.getItem('fx-rates')).r}catch(e){}r=Object.assign({PLN:4.25,HUF:395,CZK:25,BRL:6.3},r||{});
+    var b=r.BRL,f=function(c){return (b/r[c]).toFixed(c==='HUF'?4:2)};
+    q.value='Isto é um cardápio de restaurante. Responda em português, organizado por seção do cardápio. Para CADA item: nome original, tradução, o que é (ingredientes/preparo em poucas palavras) e o preço local com o valor em R$ (câmbio: 1 EUR = R$ '+b.toFixed(2)+'; 1 PLN = R$ '+f('PLN')+'; 1 HUF = R$ '+f('HUF')+'; 1 CZK = R$ '+f('CZK')+'). Marque ⭐ os pratos típicos que valem a pena e 🌶️/🐷/🥜 quando picante, com porco ou com alérgenos comuns. Avise ⚠️ sobre taxas escondidas (couvert, pão ou água cobrados, serviço incluso ou não). No fim, diga se os preços parecem normais ou caros para a região.';
+    var t=document.querySelector('.tabs button[data-tab="chat"]');if(t)t.click();document.getElementById('chatCam').click()};
   var camIn=document.getElementById('camIn');document.getElementById('chatCam').onclick=function(){if(!ai){mode.textContent='A câmera tradutora precisa da IA online.';return}camIn.click()};
   camIn.onchange=function(){var f=camIn.files[0];camIn.value='';if(!f)return;var im=new Image();im.onload=function(){var k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);
     var data=c.toDataURL('image/jpeg',0.8),text=q.value.trim()||'Traduza esta foto para o português. Se for cardápio, explique cada prato e diga quais valem a pena; se for placa ou aviso, explique o que significa.';q.value='';
