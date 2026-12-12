@@ -43,6 +43,28 @@ const PACK = process.env.PACK_FILE || "/data/pack.json";
 let pack = {};
 try { pack = JSON.parse(fs.readFileSync(PACK, "utf8")); } catch {}
 const savePack = () => { try { fs.writeFileSync(PACK + ".tmp", JSON.stringify(pack)); fs.renameSync(PACK + ".tmp", PACK); } catch (e) { console.error("pack save", e.message); } };
+// ===== Divisão de gastos =====
+const GASTO = process.env.GASTO_FILE || "/data/gastos.json";
+let gastos = [];
+try { gastos = JSON.parse(fs.readFileSync(GASTO, "utf8")); } catch {}
+const saveGastos = () => { try { fs.writeFileSync(GASTO + ".tmp", JSON.stringify(gastos)); fs.renameSync(GASTO + ".tmp", GASTO); } catch (e) { console.error("gasto save", e.message); } };
+const CURS = ["EUR", "PLN", "HUF", "CZK", "BRL"], GCATS = ["comida", "hospedagem", "transporte", "passeio", "compras", "outro"];
+function cleanGasto(b, old = {}) {
+  const g = { ...old }, num = (v, mx) => { v = Number(v); return isFinite(v) && v >= 0 && v <= mx ? Math.round(v * 100) / 100 : null; };
+  if (b.desc !== undefined) g.desc = String(b.desc || "").trim().slice(0, 100);
+  if (b.amount !== undefined) g.amount = num(b.amount, 1e8);
+  if (b.brl !== undefined) g.brl = num(b.brl, 1e7);
+  if (b.cur !== undefined) g.cur = CURS.includes(b.cur) ? b.cur : "EUR";
+  if (b.cat !== undefined) g.cat = GCATS.includes(b.cat) ? b.cat : "outro";
+  if (b.paid !== undefined) g.paid = b.paid === "Paula" ? "Paula" : "Dion";
+  if (b.split !== undefined) g.split = ["meio", "pagador", "outro"].includes(b.split) ? b.split : "meio";
+  if (b.day !== undefined) g.day = /^\d{4}-\d{2}-\d{2}$/.test(b.day) ? b.day : new Date().toISOString().slice(0, 10);
+  return g;
+}
+function gastoText() {
+  if (!gastos.length) return "";
+  return "\n\n### ABA gastos (divisão de gastos)\n" + gastos.map(g => `- ${g.day} ${g.desc}: ${g.amount} ${g.cur} (R$ ${g.brl}) · ${g.cat} · pago por ${g.paid} · ${g.split}`).join("\n");
+}
 const COUNTRIES = ["de", "at", "pl", "sk", "hu", "cz"];
 const CATS = ["passeio", "restaurante", "lugar", "compras", "outro"];
 const str = (v, n) => (typeof v === "string" ? v.trim().slice(0, n) : "");
@@ -148,6 +170,27 @@ http.createServer(async (req, res) => {
     if (req.method === "DELETE") { const [d] = diary.splice(i, 1); if (d.img) try { fs.unlinkSync(`${IMGDIR}/${d.img}`); } catch {} saveDiary(); return json(200, { ok: true }); }
     return json(405, {});
   }
+  const gm = req.url.match(/^\/api\/gastos(?:\/([a-z0-9]+))?$/);
+  if (gm) {
+    const json = (code, o) => { res.writeHead(code, { "content-type": "application/json", "cache-control": "no-store" }); res.end(JSON.stringify(o)); };
+    if (req.method === "GET") return json(200, gastos);
+    if (limited("g:" + ipOf(), 400)) return json(429, { error: "muitas alterações" });
+    let b; try { b = await readJson(req); } catch { return json(400, { error: "json" }); }
+    const id = gm[1];
+    const ok = g => g.desc && g.amount != null && g.brl != null;
+    if (req.method === "POST" && !id) {
+      const g = cleanGasto({ cur: "EUR", cat: "outro", paid: "Dion", split: "meio", day: "", ...b });
+      if (!ok(g)) return json(400, { error: "preencha descrição e valor" });
+      if (gastos.length >= 3000) return json(400, { error: "lista cheia" });
+      g.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); g.ts = Date.now();
+      gastos.push(g); saveGastos(); return json(200, g);
+    }
+    const i = gastos.findIndex(g => g.id === id);
+    if (i < 0) return json(404, { error: "não encontrado" });
+    if (req.method === "PUT") { const g = cleanGasto(b, gastos[i]); if (!ok(g)) return json(400, { error: "dados" }); gastos[i] = g; saveGastos(); return json(200, g); }
+    if (req.method === "DELETE") { gastos.splice(i, 1); saveGastos(); return json(200, { ok: true }); }
+    return json(405, {});
+  }
   const m = req.url.match(/^\/api\/todo(?:\/([a-z0-9]+))?$/);
   if (m) {
     const json = (code, o) => { res.writeHead(code, { "content-type": "application/json", "cache-control": "no-store" }); res.end(JSON.stringify(o)); };
@@ -203,7 +246,7 @@ http.createServer(async (req, res) => {
       fallbacks: "default",
       output_config: { effort: "low" },
       system: [
-        { type: "text", text: SYSTEM_RULES + "\n\n===== ROTEIRO (conteúdo do site) =====\n" + siteText() + todoText() + diaryText(), cache_control: { type: "ephemeral" } },
+        { type: "text", text: SYSTEM_RULES + "\n\n===== ROTEIRO (conteúdo do site) =====\n" + siteText() + todoText() + diaryText() + gastoText(), cache_control: { type: "ephemeral" } },
         { type: "text", text: `Agora (horário de Brasília): ${now}.` },
       ],
       messages: msgs,

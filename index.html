@@ -304,7 +304,11 @@
 a.nav2{display:inline-block;text-decoration:none;background:#2fa37a!important}a.waze{background:#33ccff!important}
 .chatimg{max-width:180px;border-radius:12px;display:block;margin-bottom:6px}
 </style>
-<style>.menucta{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;text-align:left;width:100%;margin:0 0 14px;padding:14px 16px;border:0;border-radius:20px;color:#fff;cursor:pointer;background:linear-gradient(120deg,#ff8a3d,#ff5c8a 55%,#c447c9);box-shadow:0 10px 24px -12px rgba(255,92,138,.7);font:inherit}.menucta span{grid-row:span 2;font-size:30px}.menucta b{font-size:17px}.menucta small{opacity:.9;font-size:13px}
+<style>.gsum .big{font-size:30px;font-weight:800;margin:2px 0}.gsum .bal{margin:10px 0;padding:12px 14px;border-radius:14px;background:linear-gradient(120deg,#6c4cff,#ff5c8a);color:#fff;font-weight:700}
+.gsum .row{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:4px 0}.gbar{height:7px;border-radius:4px;background:var(--line);overflow:hidden;margin:2px 0 6px}.gbar div{height:100%;background:linear-gradient(90deg,#6c4cff,#ff5c8a)}
+.gseg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.gseg span{font-size:13px;opacity:.75;width:100%}.gseg button{flex:1;font:inherit;font-size:14px;padding:9px 8px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:inherit;cursor:pointer}.gseg button.on{background:#6c4cff;color:#fff;border-color:#6c4cff}
+.gday{font-size:12px;text-transform:uppercase;letter-spacing:.05em;opacity:.7;margin:14px 0 2px;display:flex;justify-content:space-between}.gi{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.gi .ic{font-size:20px}.gi .tx{flex:1;min-width:0}.gi .tx b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}.gi .v{text-align:right;white-space:nowrap}.gi .v b{display:block;color:var(--ink)}.gi .bx button{border:0;background:none;font-size:16px;cursor:pointer;padding:2px}
+.menucta{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;text-align:left;width:100%;margin:0 0 14px;padding:14px 16px;border:0;border-radius:20px;color:#fff;cursor:pointer;background:linear-gradient(120deg,#ff8a3d,#ff5c8a 55%,#c447c9);box-shadow:0 10px 24px -12px rgba(255,92,138,.7);font:inherit}.menucta span{grid-row:span 2;font-size:30px}.menucta b{font-size:17px}.menucta small{opacity:.9;font-size:13px}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .acts .act{display:flex!important;align-items:center;justify-content:center;gap:6px;margin:0!important;padding:10px 12px!important;min-height:44px;border:0;border-radius:14px!important;font:700 14px/1.2 system-ui,-apple-system,sans-serif!important;text-decoration:none!important;color:#fff!important;background:#6c4cff!important;cursor:pointer;white-space:nowrap;box-sizing:border-box}
 .acts .act.pri{grid-column:1/-1;order:-1;background:linear-gradient(90deg,#6c4cff,#ff5c8a)!important}
@@ -317,7 +321,7 @@ a.nav2{display:inline-block;text-decoration:none;background:#2fa37a!important}a.
   <div class="dh"><img src="apple-touch-icon.png" alt=""><div><b>Eurotrip 2026/27</b><span class="chip">Dion &amp; Paula · viajantes</span></div><button id="dClose" aria-label="Fechar"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <h6>VIAGEM</h6><button class="it" data-go="roteiro"><i class="p1">🗺️</i><span><b>Roteiro</b><small>Dia a dia, passo a passo</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="it" data-go="mapa"><i class="p3">📍</i><span><b>Mapa</b><small>Rota, hotéis e paradas</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="it" data-go="chat"><i class="p4">🤖</i><span><b>Chat</b><small>Pergunte qualquer coisa da viagem</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
   <h6>RESERVAS</h6><button class="it" data-go="hoteis"><i class="p1">🏨</i><span><b>Hotéis</b><small>Endereços, check-in e vouchers</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="it" data-go="trens"><i class="p2">🚆</i><span><b>Trens</b><small>Bilhetes, vagões e assentos</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="it" data-go="carros"><i class="p3">🚗</i><span><b>Carros</b><small>Retirada e devolução</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="it" data-go="passeios"><i class="p4">🎟️</i><span><b>Passeios</b><small>Ingressos e vouchers</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
-  <h6>FERRAMENTAS</h6><button class="it" data-go="moedas"><i class="p5">💶</i><span><b>Moedas</b><small>EUR, PLN, HUF, CZK e BRL</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="it" data-go="tradutor"><i class="p6">💬</i><span><b>Tradutor</b><small>Texto e voz</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="it" data-go="kit"><i class="p7">🧰</i><span><b>Kit da viagem</b><small>Mala, vinhetas, emergência, frases, quiz</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  <h6>FERRAMENTAS</h6><button class="it" data-go="gastos"><i class="p3">💸</i><span><b>Gastos</b><small>Quem pagou, quanto e quem deve</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="it" data-go="moedas"><i class="p5">💶</i><span><b>Moedas</b><small>EUR, PLN, HUF, CZK e BRL</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="it" data-go="tradutor"><i class="p6">💬</i><span><b>Tradutor</b><small>Texto e voz</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="it" data-go="kit"><i class="p7">🧰</i><span><b>Kit da viagem</b><small>Mala, vinhetas, emergência, frases, quiz</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
   <h6>COMPARTILHADO</h6><button class="it" data-go="oque"><i class="p8">📌</i><span><b>O que fazer</b><small>Dicas por país, todos editam</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="it" data-go="diario"><i class="p2">📔</i><span><b>Diário</b><small>Fotos e memórias de cada dia</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
   <div class="foot">📲 Instale: Compartilhar → <b>Adicionar à Tela de Início</b></div>
 </aside>
@@ -376,7 +380,7 @@ a.nav2{display:inline-block;text-decoration:none;background:#2fa37a!important}a.
     </div>
   </div>
 </header>
-<nav class="tabs"><button data-tab="roteiro" class="on"><span class="ic">🗺️</span><span class="lb">Roteiro</span></button><button data-tab="mapa"><span class="ic">📍</span><span class="lb">Mapa</span></button><button data-tab="oque"><span class="ic">📌</span><span class="lb">O que fazer</span></button><button data-tab="chat"><span class="ic">🤖</span><span class="lb">Chat</span></button><button data-tab="hoteis"><span class="ic">🏨</span><span class="lb">Hotéis</span></button><button data-tab="carros"><span class="ic">🚗</span><span class="lb">Carros</span></button><button data-tab="trens"><span class="ic">🚆</span><span class="lb">Trens</span></button><button data-tab="passeios"><span class="ic">🎟️</span><span class="lb">Passeios</span></button><button data-tab="kit"><span class="ic">🧰</span><span class="lb">Kit</span></button><button data-tab="diario"><span class="ic">📔</span><span class="lb">Diário</span></button><button data-tab="moedas"><span class="ic">💶</span><span class="lb">Moedas</span></button><button data-tab="tradutor"><span class="ic">💬</span><span class="lb">Tradutor</span></button></nav>
+<nav class="tabs"><button data-tab="roteiro" class="on"><span class="ic">🗺️</span><span class="lb">Roteiro</span></button><button data-tab="mapa"><span class="ic">📍</span><span class="lb">Mapa</span></button><button data-tab="oque"><span class="ic">📌</span><span class="lb">O que fazer</span></button><button data-tab="chat"><span class="ic">🤖</span><span class="lb">Chat</span></button><button data-tab="hoteis"><span class="ic">🏨</span><span class="lb">Hotéis</span></button><button data-tab="carros"><span class="ic">🚗</span><span class="lb">Carros</span></button><button data-tab="trens"><span class="ic">🚆</span><span class="lb">Trens</span></button><button data-tab="passeios"><span class="ic">🎟️</span><span class="lb">Passeios</span></button><button data-tab="kit"><span class="ic">🧰</span><span class="lb">Kit</span></button><button data-tab="diario"><span class="ic">📔</span><span class="lb">Diário</span></button><button data-tab="gastos"><span class="ic">💸</span><span class="lb">Gastos</span></button><button data-tab="moedas"><span class="ic">💶</span><span class="lb">Moedas</span></button><button data-tab="tradutor"><span class="ic">💬</span><span class="lb">Tradutor</span></button></nav>
 
 <main class="wrap">
 <div class="m-only">
@@ -822,6 +826,25 @@ a.nav2{display:inline-block;text-decoration:none;background:#2fa37a!important}a.
     <div class="chatin"><button class="act mic" id="chatMic" title="Falar">🎤</button><button class="act mic" id="chatCam" title="Foto de cardápio ou placa">📷</button><input type="file" id="camIn" accept="image/*" hidden><input id="chatQ" placeholder="Ex.: que horas sai o trem para Katowice?"><button class="act" id="chatSend">➤</button></div>
     <label class="muted"><input type="checkbox" id="chatTts" checked style="width:auto"> 🔊 Ler respostas em voz alta</label>
   </div>
+</main>
+
+<main class="wrap" id="tab-gastos" hidden>
+  <div class="tool gsum" id="gsum"></div>
+  <div class="tool">
+    <h3 style="margin-top:0" id="gfTitle">➕ Novo gasto</h3>
+    <form class="todof" id="gform">
+      <input class="full" id="gDesc" placeholder="Descrição (ex.: jantar em Kazimierz)" maxlength="100" required>
+      <input id="gAmt" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Valor" required>
+      <select id="gCur"><option>EUR</option><option>PLN</option><option>HUF</option><option>CZK</option><option>BRL</option></select>
+      <select id="gCat"><option value="comida">🍽️ Comida</option><option value="hospedagem">🏨 Hospedagem</option><option value="transporte">🚗 Transporte</option><option value="passeio">🎟️ Passeios</option><option value="compras">🛍️ Compras</option><option value="outro">☕ Outros</option></select>
+      <input id="gDay" type="date">
+      <div class="full gseg" id="gPaid"><span>Quem pagou?</span><button type="button" data-v="Dion" class="on">Dion</button><button type="button" data-v="Paula">Paula</button></div>
+      <div class="full gseg" id="gSplit"><span>De quem é?</span><button type="button" data-v="meio" class="on">Dos dois (½)</button><button type="button" data-v="pagador">Só de quem pagou</button><button type="button" data-v="outro">Só do outro</button></div>
+      <div class="full muted" id="gConv"></div>
+      <div class="full"><button class="act" type="submit" id="gSave">➕ Adicionar</button><button class="act" type="button" id="gCancel" style="background:#8a86a3;display:none">Cancelar</button></div>
+    </form>
+  </div>
+  <div class="tool"><h3 style="margin-top:0">📋 Lançamentos</h3><div id="gList" class="muted">Carregando…</div></div>
 </main>
 
 <main class="wrap" id="tab-moedas" hidden>
@@ -1360,6 +1383,46 @@ document.querySelectorAll('.cp').forEach(function(b){b.onclick=function(){naviga
   document.querySelectorAll('.rfr').forEach(function(b){b.onclick=function(){b.classList.add('spin');var go=function(){location.reload()};
     if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(function(r){return r&&r.update()}).then(go,go);else go()}});
   mq.addEventListener&&mq.addEventListener('change',apply);apply();
+})();
+</script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},list=[],edit=null,CI={comida:'🍽️',hospedagem:'🏨',transporte:'🚗',passeio:'🎟️',compras:'🛍️',outro:'☕'},CN={comida:'Comida',hospedagem:'Hospedagem',transporte:'Transporte',passeio:'Passeios',compras:'Compras',outro:'Outros'};
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function rates(){var r={EUR:1,PLN:4.25,HUF:395,CZK:25,BRL:6.3};try{Object.assign(r,JSON.parse(localStorage.getItem('fx-rates')).r)}catch(e){}return r}
+  function toBRL(v,c){var r=rates();return Math.round(v/r[c]*r.BRL*100)/100}
+  function R(v){return 'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function L(v,c){return v.toLocaleString('pt-BR',{maximumFractionDigits:c==='HUF'?0:2})+' '+c}
+  function today(){return new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Berlin'})}
+  function seg(id){var b=$(id);b.onclick=function(e){if(e.target.dataset.v){b.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===e.target)});upd()}};return {get:function(){return b.querySelector('.on').dataset.v},set:function(v){b.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x.dataset.v===v)})}}}
+  var paid=seg('gPaid'),split=seg('gSplit');
+  function upd(){var v=parseFloat($('gAmt').value),c=$('gCur').value;$('gConv').textContent=isNaN(v)||c==='BRL'?'':'≈ '+R(toBRL(v,c))+' pelo câmbio atual'}
+  $('gAmt').oninput=upd;$('gCur').onchange=function(){localStorage.setItem('g-cur',this.value);upd()};
+  function reset(){edit=null;$('gform').reset();$('gCur').value=localStorage.getItem('g-cur')||'EUR';$('gDay').value=today();paid.set(localStorage.getItem('g-paid')||'Dion');split.set('meio');$('gSave').textContent='➕ Adicionar';$('gCancel').style.display='none';$('gfTitle').textContent='➕ Novo gasto';upd()}
+  $('gCancel').onclick=reset;
+  $('gform').onsubmit=function(e){e.preventDefault();var v=parseFloat($('gAmt').value),c=$('gCur').value;if(!(v>=0))return;
+    var b={desc:$('gDesc').value,amount:v,cur:c,brl:toBRL(v,c),cat:$('gCat').value,paid:paid.get(),split:split.get(),day:$('gDay').value||today()};localStorage.setItem('g-paid',b.paid);
+    if(edit){var o=list.find(function(x){return x.id===edit});if(o&&o.amount===v&&o.cur===c)b.brl=o.brl}
+    $('gSave').disabled=true;fetch('/api/gastos'+(edit?'/'+edit:''),{method:edit?'PUT':'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw j.error||'erro';return j})})
+      .then(function(){reset();load()}).catch(function(x){alert('Não salvou: '+x)}).then(function(){$('gSave').disabled=false})};
+  $('gList').onclick=function(e){var bt=e.target.closest('button[data-a]');if(!bt)return;var g=list.find(function(x){return x.id===bt.dataset.id});if(!g)return;
+    if(bt.dataset.a==='del'){if(!confirm('Excluir "'+g.desc+'"?'))return;fetch('/api/gastos/'+g.id,{method:'DELETE'}).then(load);return}
+    edit=g.id;$('gDesc').value=g.desc;$('gAmt').value=g.amount;$('gCur').value=g.cur;$('gCat').value=g.cat;$('gDay').value=g.day;paid.set(g.paid);split.set(g.split);
+    $('gSave').textContent='💾 Salvar';$('gCancel').style.display='';$('gfTitle').textContent='✏️ Editar gasto';upd();$('gform').scrollIntoView({behavior:'smooth',block:'center'})};
+  function draw(){var tot=0,pd={Dion:0,Paula:0},owe=0,cat={},day={};
+    list.forEach(function(g){var v=g.brl;tot+=v;pd[g.paid]+=v;var sh=g.split==='meio'?v/2:g.split==='outro'?v:0;owe+=g.paid==='Dion'?sh:-sh;cat[g.cat]=(cat[g.cat]||0)+v;(day[g.day]=day[g.day]||[]).push(g)});
+    var bal=Math.abs(owe)<0.01?'✅ Tudo certo, ninguém deve nada':(owe>0?'Paula deve '+R(owe)+' ao Dion':'Dion deve '+R(-owe)+' à Paula');
+    var ks=Object.keys(cat).sort(function(a,b){return cat[b]-cat[a]});
+    $('gsum').innerHTML='<div class="muted">Total da viagem</div><div class="big">'+R(tot)+'</div><div class="bal">⚖️ '+bal+'</div>'+
+      '<div class="row"><span>Dion pagou</span><b>'+R(pd.Dion)+'</b></div><div class="row"><span>Paula pagou</span><b>'+R(pd.Paula)+'</b></div>'+
+      (ks.length?'<div class="gday" style="margin-top:14px"><span>Por categoria</span></div>'+ks.map(function(k){return '<div class="row"><span>'+CI[k]+' '+CN[k]+'</span><b>'+R(cat[k])+'</b></div><div class="gbar"><div style="width:'+(cat[k]/tot*100)+'%"></div></div>'}).join(''):'');
+    var ds=Object.keys(day).sort().reverse();
+    $('gList').innerHTML=ds.length?ds.map(function(d){var it=day[d].sort(function(a,b){return b.ts-a.ts}),s=it.reduce(function(a,g){return a+g.brl},0);
+      return '<div class="gday"><span>'+new Date(d+'T12:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'})+'</span><span>'+R(s)+'</span></div>'+it.map(function(g){
+        return '<div class="gi"><span class="ic">'+CI[g.cat]+'</span><div class="tx"><b>'+esc(g.desc)+'</b><span class="muted" style="font-size:12px">'+g.paid+' pagou · '+(g.split==='meio'?'dividido':g.split==='pagador'?'só de '+g.paid:'só de '+(g.paid==='Dion'?'Paula':'Dion'))+'</span></div><div class="v"><b>'+(g.cur==='BRL'?R(g.amount):L(g.amount,g.cur))+'</b>'+(g.cur==='BRL'?'':'<span class="muted" style="font-size:12px">'+R(g.brl)+'</span>')+'</div><div class="bx"><button data-a="edit" data-id="'+g.id+'" title="Editar">✏️</button><button data-a="del" data-id="'+g.id+'" title="Excluir">🗑️</button></div></div>'}).join('')}).join(''):'Nenhum gasto ainda. Adicione o primeiro acima. ✈️'}
+  function load(){fetch('/api/gastos',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){list=j;localStorage.setItem('g-cache',JSON.stringify(j));draw()}).catch(function(){try{list=JSON.parse(localStorage.getItem('g-cache'))||[]}catch(e){}draw()})}
+  reset();load();setInterval(function(){if(!document.hidden&&!$('tab-gastos').hidden)load()},20000);
+  document.querySelectorAll('[data-tab="gastos"],[data-go="gastos"]').forEach(function(b){b.addEventListener('click',load)});
 })();
 </script>
 </body>
