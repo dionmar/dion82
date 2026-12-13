@@ -1636,5 +1636,14 @@ document.querySelectorAll('.cp').forEach(function(b){b.onclick=function(){naviga
   document.querySelectorAll('[data-tab="gastos"],[data-go="gastos"]').forEach(function(b){b.addEventListener('click',load)});
 })();
 </script>
+<script>
+(function(){var n=document.querySelector('.bnav');if(!n)return;var vv=window.visualViewport,b=document.body;
+function fix(){if(!vv)return;var off=Math.round(window.innerHeight-vv.height-vv.offsetTop);n.style.transform=(off>0&&!b.classList.contains('kb'))?'translateY('+(-off)+'px)':''}
+document.addEventListener('focusin',function(e){if(e.target.matches('input:not([type=checkbox]):not([type=radio]),textarea,select'))b.classList.add('kb')});
+document.addEventListener('focusout',function(){setTimeout(function(){if(!document.activeElement||!document.activeElement.matches('input,textarea,select')){b.classList.remove('kb');window.scrollTo(window.scrollX,window.scrollY);fix()}},120)});
+if(vv){vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix)}window.addEventListener('scroll',fix,{passive:true});
+})();
+</script>
+<style>body.kb .bnav{display:none!important}.bnav{will-change:transform;-webkit-transform:translateZ(0)}</style>
 </body>
 </html>
