@@ -417,14 +417,14 @@ a.nav2{display:inline-block;text-decoration:none;background:#2fa37a!important}a.
 
   <!-- ============ IDA ============ -->
   <h2>1. Ida: São Paulo → Frankfurt</h2>
-  <p class="sub">Reserva LATAM <span class="code">OMDWOG</span></p>
+  <p class="sub">Reservas LATAM · <b>Dion Diogo Mar</b> <span class="code">CZOSLR</span> (ida e volta, Gold) · <b>Paula Morado Silva</b> <span class="code">OMDWOG</span> (ida)</p>
 
   <div class="day">
     <div class="date"><div class="d">26</div><div class="m">dez</div><div class="w">sáb</div></div>
     <div class="steps">
-      <label class="step todo"><input type="checkbox"><div><span class="tag todo">Antes</span><span class="t">Completar documentação no app LATAM</span><div class="meta">O app mostra o aviso “Complete sua documentação” na reserva OMDWOG.</div></div></label>
+      <label class="step todo"><input type="checkbox"><div><span class="tag todo">Antes</span><span class="t">Completar documentação no app LATAM</span><div class="meta">Pendente só para a Paula: o app mostra “Complete sua documentação” na reserva OMDWOG (dados do passaporte). A reserva do Dion (CZOSLR) não mostra pendência.</div></div></label>
       <label class="step"><input type="checkbox"><div><span class="t">Chegar a Guarulhos (GRU) com ~3h de antecedência</span><div class="meta">Voo internacional às 23:30 — estar no aeroporto por volta das 20:30.</div></div></label>
-      <label class="step flight"><input type="checkbox"><div><span class="tag flight">Voo</span><span class="t">LA8070 · GRU 23:30 → FRA 15:25 (+1)</span><div class="meta">Voo direto São Paulo → Frankfurt.</div></div></label>
+      <label class="step flight"><input type="checkbox"><div><span class="tag flight">Voo</span><span class="t">LA8070 · GRU 23:30 → FRA 15:25 (+1)</span><div class="meta">Voo direto São Paulo → Frankfurt · Dion <span class="code">CZOSLR</span> · Paula <span class="code">OMDWOG</span>. O cartão de embarque fica disponível no app ~48h antes. Dion é Gold: usar o bônus LATAM Pass na escolha de assentos.</div></div></label>
     </div>
   </div>
 
@@ -628,14 +628,14 @@ a.nav2{display:inline-block;text-decoration:none;background:#2fa37a!important}a.
 
   <!-- ============ VOLTA ============ -->
   <h2>7. Volta: Praga → Madri → São Paulo</h2>
-  <p class="sub">Reserva LATAM <span class="code">OLXMGX</span></p>
+  <p class="sub">Reservas LATAM · <b>Dion Diogo Mar</b> <span class="code">CZOSLR</span> · <b>Paula Morado Silva</b> <span class="code">OLXMGX</span> (volta)</p>
 
   <div class="day">
     <div class="date"><div class="d">16</div><div class="m">jan</div><div class="w">sáb</div></div>
     <div class="steps">
       <label class="step hotel"><input type="checkbox"><div><span class="tag hotel">Check-out</span><span class="t">Hotel Adler até 11:00</span></div></label>
       <label class="step"><input type="checkbox"><div><span class="t">Ir ao aeroporto de Praga (PRG) até ~13:40</span><div class="meta">Voo europeu às 15:40.</div></div></label>
-      <label class="step flight"><input type="checkbox"><div><span class="tag flight">Voo</span><span class="t">LA1648 · PRG 15:40 → MAD 18:45</span><div class="meta">Operado pela Iberia.</div></div></label>
+      <label class="step flight"><input type="checkbox"><div><span class="tag flight">Voo</span><span class="t">LA1648 · PRG 15:40 → MAD 18:45</span><div class="meta">Operado pela Iberia · Dion <span class="code">CZOSLR</span> · Paula <span class="code">OLXMGX</span>. Troca de avião em Madri com 4h de espera.</div></div></label>
       <label class="step"><input type="checkbox"><div><span class="t">Troca de avião em Madri — espera de 4h</span></div></label>
       <label class="step flight"><input type="checkbox"><div><span class="tag flight">Voo</span><span class="t">LA8065 · MAD 22:45 → GRU 05:20 (+1)</span></div></label>
     </div>
@@ -653,7 +653,7 @@ a.nav2{display:inline-block;text-decoration:none;background:#2fa37a!important}a.
   <p class="sub">O que ainda não aparece nas reservas</p>
   <div class="pend">
     <ul>
-      <li><b>Documentação LATAM</b> da reserva OMDWOG.</li>
+      <li><b>Documentação LATAM</b> da Paula (reserva OMDWOG).</li>
       <li><b>Permissão Internacional para Dirigir (PID)</b>: o voucher da Carwiz diz que é <b>obrigatória na Polônia</b>. Tirar no Detran antes de viajar. Levar também a CNH física (a digital não é aceita).</li>
       <li><b>Carro da Alamo</b>: comprar a vinheta da Áustria; perguntar no balcão se pode entrar na Áustria (31/12–02/01).</li>
       <li><b>Hospedagem</b>: Cracóvia (2, 1891 Garni reservado), Zakopane (2), Budapeste (3, reservado).</li>
@@ -1308,7 +1308,7 @@ if(location.hash==='#scout')setTimeout(init,300);
     document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){setTimeout(sync,0)})});sync();
     var h=+new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo',hour:'numeric',hour12:false});
     $id('mHello').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+',';
-    var E=[['2026-12-26T23:30-03:00','✈️','Voo LA8070 · GRU → Frankfurt','Reserva LATAM OMDWOG','Chegar ao aeroporto às 20:30','#roteiro','Ver roteiro'],
+    var E=[['2026-12-26T23:30-03:00','✈️','Voo LA8070 · GRU → Frankfurt','Dion CZOSLR · Paula OMDWOG','Chegar ao aeroporto às 20:30','#roteiro','Ver roteiro'],
       ['2026-12-27T20:00+01:00','🏨','Check-in ibis budget München Ost','Bahnhofstraße 4, Aschheim','4 noites','docs/hotel-munique-ibis.pdf','Abrir voucher'],
       ['2026-12-31T15:00+01:00','🏨','Holiday Inn Innsbruck · Réveillon','Bernhard-Höfel-Straße 16','1 noite','docs/hotel-innsbruck-holiday-inn.pdf','Abrir voucher'],
       ['2027-01-01T15:00+01:00','🏨','Metzgerwirt · Bad Goisern','Au 17 · lago de Hallstatt','Café da manhã incluído','docs/hotel-bad-goisern-metzgerwirt.pdf','Abrir voucher'],
