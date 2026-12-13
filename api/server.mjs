@@ -44,6 +44,7 @@ let pack = {};
 try { pack = JSON.parse(fs.readFileSync(PACK, "utf8")); } catch {}
 const savePack = () => { try { fs.writeFileSync(PACK + ".tmp", JSON.stringify(pack)); fs.renameSync(PACK + ".tmp", PACK); } catch (e) { console.error("pack save", e.message); } };
 // ===== Divisão de gastos =====
+const VAULT = process.env.VAULT_DIR || "/data/vault";
 const GASTO = process.env.GASTO_FILE || "/data/gastos.json";
 let gastos = [];
 try { gastos = JSON.parse(fs.readFileSync(GASTO, "utf8")); } catch {}
@@ -168,6 +169,35 @@ http.createServer(async (req, res) => {
     if (i < 0) return json(404, { error: "não encontrado" });
     if (req.method === "PUT") { diary[i] = clean(b, diary[i]); if (b.img) { try { diary[i].img = saveImg(diary[i].id + Date.now().toString(36), b.img) || diary[i].img; } catch {} } saveDiary(); return json(200, diary[i]); }
     if (req.method === "DELETE") { const [d] = diary.splice(i, 1); if (d.img) try { fs.unlinkSync(`${IMGDIR}/${d.img}`); } catch {} saveDiary(); return json(200, { ok: true }); }
+    return json(405, {});
+  }
+  const vm = req.url.match(/^\/api\/vault(?:\/(status|[a-z0-9]{6,20}))?$/);
+  if (vm) {
+    const json = (code, o) => { res.writeHead(code, { "content-type": "application/json", "cache-control": "no-store" }); res.end(JSON.stringify(o)); };
+    if (limited("v:" + ipOf(), 300)) return json(429, { error: "muitas tentativas" });
+    let auth = null; try { auth = JSON.parse(fs.readFileSync(VAULT + "/auth.json", "utf8")); } catch {}
+    if (vm[1] === "status") return json(200, { exists: !!auth });
+    const tok = String(req.headers["x-vault"] || "");
+    if (!/^[a-f0-9]{64}$/.test(tok)) return json(401, { error: "senha" });
+    if (!auth) {
+      if (req.method !== "POST") return json(404, { error: "cofre vazio" });
+      fs.mkdirSync(VAULT, { recursive: true }); auth = { tok }; fs.writeFileSync(VAULT + "/auth.json", JSON.stringify(auth));
+    }
+    if (auth.tok !== tok) { if (limited("vf:" + ipOf(), 15)) return json(429, { error: "muitas senhas erradas, tente em 1h" }); return json(401, { error: "senha incorreta" }); }
+    let idx = []; try { idx = JSON.parse(fs.readFileSync(VAULT + "/index.json", "utf8")); } catch {}
+    const saveIdx = () => { fs.writeFileSync(VAULT + "/index.json.tmp", JSON.stringify(idx)); fs.renameSync(VAULT + "/index.json.tmp", VAULT + "/index.json"); };
+    const id = vm[1], b64 = /^[A-Za-z0-9+/=]+$/;
+    if (req.method === "GET" && !id) return json(200, idx);
+    if (req.method === "GET") { try { return json(200, JSON.parse(fs.readFileSync(`${VAULT}/${id}.json`, "utf8"))); } catch { return json(404, {}); } }
+    if (req.method === "POST" && !id) {
+      let b; try { b = await readJson(req, 9e6); } catch { return json(413, { error: "arquivo grande demais (máx. ~6 MB)" }); }
+      if (![b.iv, b.data, b.miv, b.meta].every(x => typeof x === "string" && b64.test(x)) || b.meta.length > 4000) return json(400, { error: "dados" });
+      if (idx.length >= 60) return json(400, { error: "cofre cheio" });
+      const nid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      fs.writeFileSync(`${VAULT}/${nid}.json`, JSON.stringify({ iv: b.iv, data: b.data }));
+      const e = { id: nid, ts: Date.now(), size: b.data.length, miv: b.miv, meta: b.meta }; idx.push(e); saveIdx(); return json(200, e);
+    }
+    if (req.method === "DELETE" && id) { idx = idx.filter(e => e.id !== id); saveIdx(); try { fs.unlinkSync(`${VAULT}/${id}.json`); } catch {} return json(200, { ok: true }); }
     return json(405, {});
   }
   const gm = req.url.match(/^\/api\/gastos(?:\/([a-z0-9]+))?$/);
