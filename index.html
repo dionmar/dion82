@@ -1785,7 +1785,7 @@ if(vv){vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix)}windo
 var CITY=[["2026-12-26","São Paulo",-23.43,-46.47,"America/Sao_Paulo"],["2026-12-27","Frankfurt → Munique",48.14,11.58,"Europe/Berlin"],["2026-12-28","Munique",48.14,11.58,"Europe/Berlin"],["2026-12-31","Innsbruck",47.27,11.39,"Europe/Vienna"],["2027-01-01","Hallstatt · Bad Goisern",47.56,13.65,"Europe/Vienna"],["2027-01-03","Berlim",52.52,13.41,"Europe/Berlin"],["2027-01-06","Cracóvia",50.06,19.94,"Europe/Warsaw"],["2027-01-08","Zakopane",49.30,19.95,"Europe/Warsaw"],["2027-01-10","Budapeste",47.50,19.04,"Europe/Budapest"],["2027-01-13","Katowice",50.26,19.02,"Europe/Warsaw"],["2027-01-14","Praga",50.08,14.44,"Europe/Prague"],["2027-01-16","Praga → São Paulo",50.08,14.44,"Europe/Prague"]];
 var MO={dez:11,jan:0},days=[],idx=0,$=function(i){return document.getElementById(i)};
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function build(){days=[];document.querySelectorAll('#tab-roteiro .day').forEach(function(el){
+function build(){days=[];document.querySelectorAll('main .day').forEach(function(el){
   var d=(el.querySelector('.date .d')||{}).textContent||'',m=((el.querySelector('.date .m')||{}).textContent||'').trim().slice(0,3).toLowerCase();
   if(!(m in MO))return;var y=MO[m]===11?2026:2027,p=d.split(/[–-]/).map(function(x){return parseInt(x)});if(isNaN(p[0]))return;
   var a=p[0],b=p[1]||p[0];for(var k=a;k<=b;k++)days.push({date:iso(new Date(y,MO[m],k)),el:el,range:b>a?(a+'–'+b+' '+m):''})});}
