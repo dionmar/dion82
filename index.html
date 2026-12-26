@@ -496,7 +496,8 @@ a.nav2{display:inline-block;text-decoration:none;background:#2fa37a!important}a.
 
   <div class="day">
     <div class="date"><div class="d">4</div><div class="m">jan</div><div class="w">seg</div></div>
-    <div class="steps"><div class="free-days"><span class="tag free">Livre</span>Dia inteiro em Berlim.</div></div>
+    <div class="steps"><div class="free-days"><span class="tag free">Livre</span>Dia inteiro em Berlim.</div>
+      <label class="step todo"><input type="checkbox" data-k="ramones"><div><span class="tag todo">Confirmar</span><span class="t">🎸 Ramones Museum Berlin</span><div class="meta"><b>Fechado para mudança de endereço</b> (aviso no site oficial, visto em 26/12). O novo local ainda não foi divulgado: conferir o site antes de ir. Alternativa do próprio museu: tour "Get in the Van" pela Berlim punk, numa van Ford 1972, todo dia às 11h, com reserva e poucas vagas. Tel. +49 171 6877336.<br><a href="https://www.ramonesmuseum.com/" target="_blank" rel="noopener">🌐 Site oficial e reserva do tour</a></div></div></label></div>
   </div>
 
   <div class="day">
@@ -750,6 +751,7 @@ a.nav2{display:inline-block;text-decoration:none;background:#2fa37a!important}a.
     <a class="act" style="display:inline-block;text-decoration:none" href="https://www.google.com/maps/search/?api=1&query=Fabryka%20Emalia%20Oskara%20Schindlera%20Lipowa%204%20Krak%C3%B3w" target="_blank" rel="noopener">📍 Mapa</a> <a class="act" style="display:inline-block;text-decoration:none;background:var(--flight)" href="docs/passeio-schindler-ingressos.pdf" target="_blank">🎟️ Ingressos</a> <a class="act" style="display:inline-block;text-decoration:none;background:#8a86a3" href="docs/passeio-schindler-recibo.pdf" target="_blank">📄 Recibo</a></div>
   <div class="tool"><span class="tag todo">A comprar</span><ul>
     <li><b>Passe de esqui</b> · Zakopane / Białka Tatrzańska · 08–09/01</li>
+    <li><b>Ramones Museum / tour "Get in the Van"</b> · Berlim · 04/01, 11h · <a href="https://www.ramonesmuseum.com/" target="_blank" rel="noopener">reservar</a> (museu fechado para mudança)</li>
     <li><b>Banhos Széchenyi</b> · Budapeste · 12/01 (opcional)</li>
     <li><b>Mina de Sal de Wieliczka</b> · 08/01 (opcional)</li></ul>
     <p class="muted">Quando comprar, me mande o voucher que eu coloco aqui.</p></div>
@@ -1272,7 +1274,8 @@ if(location.hash==='#cofre')setTimeout(init,300);
 </main>
 
 <script>
-  const boxes=[...document.querySelectorAll('.step input')];
+  const boxes=[...document.querySelectorAll('.step input:not([data-k])')];
+  document.querySelectorAll('.step input[data-k]').forEach(b=>{const k='step-'+b.dataset.k,f=()=>b.closest('.step').classList.toggle('done',b.checked);b.checked=localStorage.getItem(k)==='1';f();b.addEventListener('change',()=>{localStorage.setItem(k,b.checked?'1':'0');f()})});
   const KEY='eurotrip2027-roteiro-v6';
   const saved=JSON.parse(localStorage.getItem(KEY)||'[]');
   function update(){
