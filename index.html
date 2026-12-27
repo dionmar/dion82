@@ -1547,26 +1547,26 @@ if(location.hash==='#cofre')setTimeout(init,300);
   document.getElementById('trev').onclick=function(){tr(sel.value.split('|')[0],'pt')};
   document.getElementById('tsay').onclick=function(){say(tout.textContent,outLang==='pt'?'pt-BR':sel.value.split('|')[1])};
 
-  var L=[['Polonês','pl-PL'],['Eslovaco','sk-SK'],['Húngaro','hu-HU'],['Tcheco','cs-CZ'],['Alemão','de-DE']];
+  var L=[['Alemão','de-DE'],['Polonês','pl-PL'],['Eslovaco','sk-SK'],['Húngaro','hu-HU'],['Tcheco','cs-CZ']];
   var P=[
-    ['Olá / Bom dia','Dzień dobry','Dobrý deň','Jó napot','Dobrý den','Guten Tag'],
-    ['Tchau','Do widzenia','Dovidenia','Viszontlátásra','Na shledanou','Auf Wiedersehen'],
-    ['Obrigado','Dziękuję','Ďakujem','Köszönöm','Děkuji','Danke'],
-    ['Por favor','Proszę','Prosím','Kérem','Prosím','Bitte'],
-    ['Sim / Não','Tak / Nie','Áno / Nie','Igen / Nem','Ano / Ne','Ja / Nein'],
-    ['Desculpe','Przepraszam','Prepáčte','Elnézést','Promiňte','Entschuldigung'],
-    ['Fala inglês?','Czy mówi pan po angielsku?','Hovoríte po anglicky?','Beszél angolul?','Mluvíte anglicky?','Sprechen Sie Englisch?'],
-    ['Quanto custa?','Ile to kosztuje?','Koľko to stojí?','Mennyibe kerül?','Kolik to stojí?','Was kostet das?'],
-    ['Posso pagar com cartão?','Czy mogę zapłacić kartą?','Môžem platiť kartou?','Fizethetek kártyával?','Můžu platit kartou?','Kann ich mit Karte zahlen?'],
-    ['A conta, por favor','Poproszę rachunek','Účet, prosím','A számlát, kérem','Účet, prosím','Die Rechnung, bitte'],
-    ['Onde fica o banheiro?','Gdzie jest toaleta?','Kde je toaleta?','Hol van a mosdó?','Kde je toaleta?','Wo ist die Toilette?'],
-    ['Água','Woda','Voda','Víz','Voda','Wasser'],
-    ['Cerveja','Piwo','Pivo','Sör','Pivo','Bier'],
-    ['Saúde! (brinde)','Na zdrowie!','Na zdravie!','Egészségedre!','Na zdraví!','Prost!'],
-    ['Posto de gasolina','Stacja benzynowa','Čerpacia stanica','Benzinkút','Čerpací stanice','Tankstelle'],
-    ['Estacionamento','Parking','Parkovisko','Parkoló','Parkoviště','Parkplatz'],
-    ['Estação de trem','Dworzec kolejowy','Železničná stanica','Vasútállomás','Nádraží','Bahnhof'],
-    ['Socorro!','Pomocy!','Pomoc!','Segítség!','Pomoc!','Hilfe!']
+    ['Olá / Bom dia','Guten Tag','Dzień dobry','Dobrý deň','Jó napot','Dobrý den'],
+    ['Tchau','Auf Wiedersehen','Do widzenia','Dovidenia','Viszontlátásra','Na shledanou'],
+    ['Obrigado','Danke','Dziękuję','Ďakujem','Köszönöm','Děkuji'],
+    ['Por favor','Bitte','Proszę','Prosím','Kérem','Prosím'],
+    ['Sim / Não','Ja / Nein','Tak / Nie','Áno / Nie','Igen / Nem','Ano / Ne'],
+    ['Desculpe','Entschuldigung','Przepraszam','Prepáčte','Elnézést','Promiňte'],
+    ['Fala inglês?','Sprechen Sie Englisch?','Czy mówi pan po angielsku?','Hovoríte po anglicky?','Beszél angolul?','Mluvíte anglicky?'],
+    ['Quanto custa?','Was kostet das?','Ile to kosztuje?','Koľko to stojí?','Mennyibe kerül?','Kolik to stojí?'],
+    ['Posso pagar com cartão?','Kann ich mit Karte zahlen?','Czy mogę zapłacić kartą?','Môžem platiť kartou?','Fizethetek kártyával?','Můžu platit kartou?'],
+    ['A conta, por favor','Die Rechnung, bitte','Poproszę rachunek','Účet, prosím','A számlát, kérem','Účet, prosím'],
+    ['Onde fica o banheiro?','Wo ist die Toilette?','Gdzie jest toaleta?','Kde je toaleta?','Hol van a mosdó?','Kde je toaleta?'],
+    ['Água','Wasser','Woda','Voda','Víz','Voda'],
+    ['Cerveja','Bier','Piwo','Pivo','Sör','Pivo'],
+    ['Saúde! (brinde)','Prost!','Na zdrowie!','Na zdravie!','Egészségedre!','Na zdraví!'],
+    ['Posto de gasolina','Tankstelle','Stacja benzynowa','Čerpacia stanica','Benzinkút','Čerpací stanice'],
+    ['Estacionamento','Parkplatz','Parking','Parkovisko','Parkoló','Parkoviště'],
+    ['Estação de trem','Bahnhof','Dworzec kolejowy','Železničná stanica','Vasútállomás','Nádraží'],
+    ['Socorro!','Hilfe!','Pomocy!','Pomoc!','Segítség!','Pomoc!']
   ];
   var t=document.getElementById('phr'),h='<tr><th>Português</th>'+L.map(function(l){return '<th>'+l[0]+'</th>'}).join('')+'</tr>';
   P.forEach(function(r){h+='<tr><td><b>'+r[0]+'</b></td>'+r.slice(1).map(function(x,i){return '<td class="say" data-l="'+L[i][1]+'">'+x+'</td>'}).join('')+'</tr>'});
