@@ -674,6 +674,12 @@ a.nav2{display:inline-block;text-decoration:none;background:#2fa37a!important}a.
     <div class="hgrid"><div><small>Check-in</small>27/12 a partir das 15:00</div><div><small>Check-out</small>31/12 até 11:00</div><div><small>Quarto</small>Quarto standard com cama de casal + beliche</div><div><small>Refeição</small>Sem café da manhã</div></div>
     <ul class="hinfo"><li>Toalhas e roupa de cama podem ter custo adicional</li><li>Estacionamento coberto pago · guarda-volumes pago</li><li>Sem valores pendentes no voucher</li><li>Cancelamento grátis até 26/12 às 20:00 (Brasília)</li></ul>
     <div class="muted"><a href="tel:+4989435493420">📞 +49 89 435493420</a> · <a href="mailto:h5626@accor.com">✉️ h5626@accor.com</a></div><div class="muted">Reserva Decolar <span class="code">299570365900 · hotel QVRDFZJT</span></div>
+    <div id="ptBox" style="margin:12px 0;padding:14px;border:2px solid var(--flight);border-radius:16px">
+      <b>🔑 Quarto e código da porta</b>
+      <div id="ptView" hidden><div style="font-size:30px;font-weight:800;letter-spacing:.08em;margin:6px 0" id="ptTxt"></div><button class="act" id="ptEdit" style="background:#8a86a3">✏️ Alterar</button></div>
+      <div id="ptForm"><div style="display:flex;gap:8px;margin:8px 0"><input id="ptQ" inputmode="numeric" autocomplete="off" placeholder="Quarto" aria-label="Número do quarto" style="width:38%;min-width:0;padding:10px;font-size:16px;border:1px solid var(--line);border-radius:12px"><input id="ptC" inputmode="numeric" autocomplete="off" placeholder="Código" aria-label="Código da porta" style="flex:1;min-width:0;padding:10px;font-size:16px;border:1px solid var(--line);border-radius:12px"></div><button class="act" id="ptSave">Salvar neste celular</button></div>
+      <div class="muted">Fica só neste celular, não vai para o site. Funciona sem internet.</div>
+    </div>
     <a class="act" style="display:inline-block;text-decoration:none" href="https://www.google.com/maps/search/?api=1&query=ibis%20budget%20M%C3%BCnchen%20Ost%20Messe" target="_blank" rel="noopener">📍 Mapa</a> <button class="act cp" style="background:#8a86a3" data-a="Bahnhofstraße 4, München, Deutschland">📋 Copiar endereço</button> <a class="act" style="display:inline-block;text-decoration:none;background:var(--flight)" href="docs/hotel-munique-ibis.pdf" target="_blank">📄 Voucher</a></div>
   <div class="tool hcard"><span class="tag hotel">31 dez–1 jan · Réveillon</span> <span class="muted">🇦🇹 Innsbruck</span>
     <h3 style="margin:6px 0 2px">Holiday Inn Innsbruck</h3><div style="font-size:18px">Bernhard-Höfel-Straße 16, 6020 Innsbruck, Österreich</div>
@@ -1143,6 +1149,7 @@ if(location.hash==='#cofre')setTimeout(init,300);
 </script>
 
 <main class="wrap" id="tab-hoje" hidden>
+<div id="ptHoje" class="hj-c" hidden></div>
 <style>
 #tab-hoje .hj-h{background:linear-gradient(135deg,var(--acc,#6c4cff),var(--acc2,#ff5c8a));color:#fff;border-radius:22px;padding:18px;margin:8px 0 14px}
 #tab-hoje .hj-h h2{margin:2px 0;font-family:Fraunces,Georgia,serif;font-size:26px;color:#fff}
@@ -1894,6 +1901,30 @@ function draw(){var q=$('pepQ').value.toLowerCase(),cs=['Todos'].concat(IT.map(f
   var g={};IT.forEach(function(i){if(cat!=='Todos'&&i.c!==cat)return;if(q&&i.n.toLowerCase().indexOf(q)<0)return;(g[i.c]=g[i.c]||[]).push(i)});
   $('pepL').innerHTML=Object.keys(g).map(function(c){return '<div style="font-weight:700;margin:12px 0 4px">'+c+' <small style="color:var(--muted,#777)">('+g[c].length+')</small></div><div class="pc">'+g[c].map(function(i){return '<div class="pr"><div>'+i.n+(i.w?'<div class="wn">'+i.w+'</div>':'')+'</div><div style="text-align:right">'+(i.old?'<s>'+i.old+'</s>':'')+'<b>'+i.p+'</b></div></div>'}).join('')+'</div>'}).join('')||'<div class="pc">Nada encontrado.</div>'}
 $('pepQ').oninput=draw;draw();
+})();
+</script>
+<script>
+(function(){
+  // quarto e código da porta: só no aparelho (localStorage), nunca no código do site
+  var K='eurotrip-porta-ibis',FIM=Date.parse('2026-12-31T11:00+01:00'),$=function(i){return document.getElementById(i)};
+  function get(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}}
+  function show(edit){
+    var d=get(),ok=!!(d&&d.c);
+    $('ptView').hidden=!ok||!!edit;$('ptForm').hidden=ok&&!edit;
+    if(ok)$('ptTxt').textContent=(d.q?d.q+' · ':'')+d.c;
+    var h=$('ptHoje');h.hidden=Date.now()>FIM;
+    h.innerHTML='<h3>🔑 PORTA DO IBIS</h3><div></div>';
+    var v=h.lastChild;
+    if(ok){v.style.cssText='font-size:26px;font-weight:800;letter-spacing:.06em';v.textContent=(d.q?'Quarto '+d.q+' · ':'')+d.c}
+    else v.textContent='Salve o código em Hotéis → ibis budget.';
+  }
+  $('ptSave').onclick=function(){
+    var c=$('ptC').value.trim(),q=$('ptQ').value.trim();if(!c){$('ptC').focus();return}
+    try{localStorage.setItem(K,JSON.stringify({q:q,c:c}))}catch(e){alert('Não foi possível salvar neste celular.');return}
+    show();
+  };
+  $('ptEdit').onclick=function(){var d=get()||{};$('ptQ').value=d.q||'';$('ptC').value=d.c||'';show(true)};
+  show();
 })();
 </script>
 </body>
